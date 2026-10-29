@@ -34,6 +34,8 @@ New model + backfill, migration `20260906120000_estudio_archivo_multiple`: `Estu
 
 **Production (Aiven) migration state — up to date as of 2026-09-10**: all migrations through `20260906120000_estudio_archivo_multiple` have been applied to Aiven (`npx prisma migrate deploy`), including the batch that was long pending: `20260817170811_turno_eliminado_at`, `20260821100057_turno_es_sesion_consulta`, `20260821152517_turno_monto`, `20260822195351_plantilla_evolucion`, `20260904120000_turno_serie_recurrente`, `20260904150000_serie_turno_patron_mensual`, `20260904200000_serie_turno_patron_personalizado`, `20260906120000_estudio_archivo_multiple`. Before adding a new migration, re-check with `npx prisma migrate status` against production; deploy with `npx prisma migrate deploy` — never run automatically by an agent.
 
+New model + additive column, migration `20261029120000_whatsapp_notificaciones` (**not yet applied to Aiven**): `NotificacionWhatsapp` (one row per WhatsApp template send attempt for a turno; unique `(turnoId, tipo, turnoInicio)` is the idempotency/claim key; FKs to `Turno` and `Consultorio` with `onDelete: Cascade`, so the hard `DELETE` of a paciente keeps working) and `Paciente.whatsappOptInAt DateTime?` (consent; `null` = never messaged). Hand-written SQL (same pre-existing drift as above, `migrate dev` wanted a reset), applied locally with `prisma migrate deploy`, verified with `prisma migrate diff --from-config-datasource --to-schema` → empty. See "Notificaciones de turnos por WhatsApp" in `docs/architecture.md`.
+
 Main entities (original draft, generic names, not the real schema):
 
 - User

@@ -137,3 +137,8 @@ export type EstudioArchivo = Prisma.EstudioArchivoModel
  * 
  */
 export type FichaSeccionEstado = Prisma.FichaSeccionEstadoModel
+/**
+ * Model NotificacionWhatsapp
+ * 
+ */
+export type NotificacionWhatsapp = Prisma.NotificacionWhatsappModel

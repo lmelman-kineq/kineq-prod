@@ -3151,6 +3151,23 @@ describe('auth, roles y aislamiento por consultorio', () => {
         creadoId = res.body.id
       })
 
+      it('acepta el payload del formulario (nombre completo, apellido vacío) y crea su profesional', async () => {
+        const res = await request(app)
+          .post('/api/usuarios')
+          .set('Cookie', cookies.adminA)
+          .send({ nombre: 'Gabriela Ariadna Prueba', apellido: '', email: `nombre-completo-${RUN_ID}@test.local`, password: PASSWORD, rol: 'PROFESIONAL', profesionalId: null })
+
+        try {
+          expect(res.status).toBe(201)
+          expect(res.body).toMatchObject({ nombre: 'Gabriela Ariadna Prueba', apellido: '' })
+          const profesional = await prisma.profesional.findUnique({ where: { id: res.body.profesionalId } })
+          expect(profesional).toMatchObject({ consultorioId: consultorioAId, nombre: 'Gabriela Ariadna Prueba', apellido: '' })
+        } finally {
+          if (res.body?.id) await prisma.usuario.delete({ where: { id: res.body.id } })
+          if (res.body?.profesionalId) await prisma.profesional.delete({ where: { id: res.body.profesionalId } })
+        }
+      })
+
       it('rechaza email duplicado con 409', async () => {
         const res = await request(app)
           .post('/api/usuarios')

@@ -86,3 +86,50 @@ Distinto del punto anterior: un PDF generado *on demand* (nunca persistido, nunc
 ## Título de la app
 
 **Actualización (implementado)**: `frontend/index.html` tenía `<title>frontend</title>` (el default de Vite, nunca actualizado) — visible como el nombre de la pestaña del navegador en todo ambiente, dev y producción. Cambiado a `<title>Kineq</title>`. No hay ningún `document.title` dinámico en el resto del frontend que lo sobrescriba en tiempo de ejecución.
+## Notificaciones de turnos por WhatsApp (implementado — apagado por defecto)
+
+WhatsApp Cloud API oficial de Meta, llamada directa desde el backend (sin Make/Twilio). Archivos: `backend/src/whatsapp.ts` (config, teléfonos, plantillas, cliente HTTP), `backend/src/whatsappNotificaciones.ts` (procesador + `GET /cron/whatsapp`), `backend/src/whatsappPrueba.ts` (envío manual). Sin cambios en frontend ni en las rutas de turnos.
+
+**Cómo decide qué enviar**: no hay hooks en crear/editar/cancelar turno. Cada ejecución del procesador detecta a partir del estado vigente de `Turno`:
+
+| Tipo | Se detecta cuando | Plantilla (default, `es_AR`) | Parámetros |
+|---|---|---|---|
+| `RESERVA` | `ASIGNADO`, creado desde `WHATSAPP_EVENTOS_DESDE`, futuro. Serie: la 1ra al crearla, cada una de las demás cuando faltan ≤ 7 días | `kineq_turno_reservado` | paciente, fecha, hora, profesional, consultorio |
+| `RECORDATORIO_24H` | `ASIGNADO` y `inicio − 24 h` cayó en los últimos 30 min | `kineq_recordatorio_24h_es` | paciente, fecha, hora, profesional, consultorio |
+| `RECORDATORIO_2H` | ídem con `inicio − 2 h` | `kineq_recordatorio_2h_es` | paciente, hora, profesional, consultorio |
+| `CANCELACION` | `CANCELADO` desde `WHATSAPP_EVENTOS_DESDE`, todavía futuro | `kineq_turno_cancelado_es` | paciente, fecha, hora, consultorio |
+
+Fecha/hora se formatean en `Consultorio.zonaHoraria` (ej. "martes 3 de noviembre", "14:30"). Nunca datos clínicos ni obra social.
+
+**Reglas**: solo pacientes activos con `Paciente.whatsappOptInAt` (consentimiento; `null` = nunca se envía, aunque tenga teléfono). No se avisan reservas/cancelaciones anteriores al opt-in (sin ráfaga retroactiva al habilitar). Reserva con menos anticipación que el recordatorio → ese recordatorio no se envía. Reprogramar: los recordatorios siguen al horario nuevo; no se reenvía la confirmación de reserva (no hay plantilla de reprogramación). Edición irrelevante: nada. Eliminar (`eliminadoAt`), pasar a otro estado o archivar al paciente (que cancela sus turnos sin aviso de cancelación): el turno deja de detectarse o se descarta al revalidar. Un `DELETE` físico de paciente arrastra las filas por cascada. Horario de silencio 22–8 hora local: no se envía nada; lo que vence durante el silencio (ej. el de 24 h de un turno de las 7:30, el de 2 h de uno de las 9:30) sale en la primera corrida después de las 8:00, siempre que el turno no haya empezado. Solo se pierde el de 2 h de un turno que empieza antes de las 8:00 (ya no tiene sentido).
+
+**Eventos sin ventana de antigüedad**: reservas y cancelaciones se avisan si ocurrieron después de `WHATSAPP_EVENTOS_DESDE` (marca de activación, obligatoria para la automatización) y el turno sigue futuro y en ese estado — no se pierden por un cron poco frecuente, el silencio nocturno o una pausa del procesador, y nunca se mandan cancelaciones/reservas históricas. El procesador ve estados, no cada transición: crear y cancelar entre dos corridas manda solo la cancelación; cancelar y reabrir entre dos corridas no manda nada (no cambió nada). Límite conocido: si la cancelación ya se avisó y el turno se reabre (`CANCELADO → ASIGNADO`), no hay aviso de reapertura (no hay plantilla; el unique impide repetir la reserva) — el recordatorio de 24 h sí sale y lo deja claro; mientras tanto, avisar desde el consultorio.
+
+**Series**: la 1ra ocurrencia se confirma al crear la serie; cada una de las siguientes, cuando falta ≤ 7 días, además de sus recordatorios. No se confirman todas juntas: hasta 60 plantillas seguidas al mismo número chocan con el límite de Meta por destinatario (131056) y con los topes de Marketing (131049). Para informar el cronograma completo de una vez haría falta una plantilla de serie (no existe hoy).
+
+**Idempotencia y fallos** (tabla `NotificacionWhatsapp`, unique `(turnoId, tipo, turnoInicio)`): el envío se reclama insertando la fila; ejecuciones repetidas o concurrentes chocan contra el unique. Justo antes de llamar a Meta se relee el turno (mismo consultorio, mismo horario, estado elegible, consentimiento, teléfono válido, allowlist). Estados: `ACEPTADA` (Meta devolvió `wamid`; **no** significa entregado ni leído — no hay webhook de estados), `PENDIENTE` (error temporal, hasta 3 intentos con backoff 5/10 min), `FALLIDA` (permanente: plantilla no aprobada, parámetros, límite de marketing 131049...), `INCIERTA` (timeout o función interrumpida: **nunca se reintenta sola**, revisar a mano), `DESCARTADA` (no correspondía al revalidar; motivo en `ultimoError`). Error de token (401/190) corta el lote.
+
+**Plantillas Marketing**: hoy Meta las clasifica como Marketing. No se bloquea por eso y el payload no manda `category`, pero Marketing tiene otra tarifa y Meta puede no entregar si el usuario ya recibió demasiados mensajes de marketing (código 131049, se registra `FALLIDA`). Para pasar a versiones Utility solo hay que cambiar `WHATSAPP_TEMPLATE_*`.
+
+### Variables de entorno
+
+Ver `backend/.env.example`. Flags separados, todos fail-closed: `WHATSAPP_ENABLED` (cualquier envío real), `WHATSAPP_AUTOMATION_ENABLED` (procesador), `WHATSAPP_TEST_MODE` (allowlist `WHATSAPP_ALLOWED_RECIPIENTS`; se apaga solo con `false`). Credenciales `WHATSAPP_ACCESS_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_GRAPH_API_VERSION`. `CRON_SECRET` (≥ 16 caracteres) para la ruta de cron. El token nunca llega al frontend, a logs ni a `ultimoError`; los teléfonos se loguean enmascarados.
+
+### Activación (pasos manuales, en orden — cada uno requiere aprobación explícita)
+
+1. **Migración, ANTES de desplegar el código**: `20261029120000_whatsapp_notificaciones` (aditiva: tabla nueva + columna nullable en `Paciente`). El cliente Prisma nuevo lee `Paciente.whatsappOptInAt` en toda consulta de pacientes: desplegar `kineq-api` sin la migración rompe todo lo que lista o abre pacientes, aunque WhatsApp esté apagado. Orden: `npx prisma migrate status` (contra Aiven) → `npx prisma migrate deploy` → deploy. Verificada reproduciendo el historial completo desde cero en una base local descartable: resultado idéntico al schema. `migrate deploy` aplica además cualquier migración anterior que falte en Aiven (revisar el `status`). El envío manual de prueba (`whatsapp:prueba`) no usa la base: no necesita la migración en ningún lado.
+2. **Prueba manual** (cuando Meta apruebe las plantillas): en `backend/.env` local, credenciales + `WHATSAPP_ALLOWED_RECIPIENTS`. `npm run whatsapp:prueba -- RESERVA` muestra el payload sin enviar; con `WHATSAPP_ENABLED=true`, `npm run whatsapp:prueba -- RESERVA --enviar` envía uno real. El destino siempre tiene que estar en la allowlist.
+3. **Procesador en modo prueba**: paciente de prueba con el teléfono autorizado y `whatsappOptInAt` seteado a mano (no hay UI todavía: `UPDATE Paciente SET whatsappOptInAt = NOW(3) WHERE id = ...`), `WHATSAPP_AUTOMATION_ENABLED=true`, `WHATSAPP_TEST_MODE=true`, `WHATSAPP_EVENTOS_DESDE=<ahora, ISO UTC>`. Invocar: `curl -H "Authorization: Bearer $CRON_SECRET" https://<backend>/cron/whatsapp`.
+4. **Producción real**: `WHATSAPP_TEST_MODE=false` + definir cómo se registra el consentimiento de cada paciente. No está hecho.
+
+### Vercel Cron (preparado, NO activado)
+
+`kineq-api` no tiene `vercel.json`. El plan (Hobby/Pro) no se puede verificar desde el repo: revisarlo en el dashboard. Para activar, crear `backend/vercel.json`:
+
+```json
+{ "crons": [{ "path": "/cron/whatsapp", "schedule": "*/5 * * * *" }] }
+```
+
+- **Pro**: `*/5 * * * *` (cada 5 min, en UTC) encaja con la tolerancia default de 30 min.
+- **Hobby**: solo una vez por día (`0 12 * * *`); una expresión más frecuente hace fallar el deploy. Con una sola corrida diaria, los recordatorios de 24 h/2 h solo salen si su ventana coincide con esa corrida, así que en la práctica no sirven. Opciones: pasar a Pro, invocar la ruta a mano con curl, o subir mucho `WHATSAPP_TOLERANCIA_MINUTOS` (y aceptar avisos corridos de hora). No usar `setInterval` (serverless).
+- Vercel manda `Authorization: Bearer $CRON_SECRET` si la variable existe en el proyecto. La ruta no confía en el User-Agent. Las corridas superpuestas o duplicadas las absorbe el unique.

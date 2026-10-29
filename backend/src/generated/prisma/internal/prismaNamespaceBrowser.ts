@@ -74,7 +74,8 @@ export const ModelName = {
   FichaMedicacion: 'FichaMedicacion',
   FichaEstudioComplementario: 'FichaEstudioComplementario',
   EstudioArchivo: 'EstudioArchivo',
-  FichaSeccionEstado: 'FichaSeccionEstado'
+  FichaSeccionEstado: 'FichaSeccionEstado',
+  NotificacionWhatsapp: 'NotificacionWhatsapp'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -147,6 +148,7 @@ export const PacienteScalarFieldEnum = {
   activo: 'activo',
   fotoPathname: 'fotoPathname',
   fotoMimeType: 'fotoMimeType',
+  whatsappOptInAt: 'whatsappOptInAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -509,6 +511,26 @@ export const FichaSeccionEstadoScalarFieldEnum = {
 export type FichaSeccionEstadoScalarFieldEnum = (typeof FichaSeccionEstadoScalarFieldEnum)[keyof typeof FichaSeccionEstadoScalarFieldEnum]
 
 
+export const NotificacionWhatsappScalarFieldEnum = {
+  id: 'id',
+  consultorioId: 'consultorioId',
+  turnoId: 'turnoId',
+  tipo: 'tipo',
+  turnoInicio: 'turnoInicio',
+  estado: 'estado',
+  intentos: 'intentos',
+  proximoIntentoAt: 'proximoIntentoAt',
+  reclamadaAt: 'reclamadaAt',
+  ultimoError: 'ultimoError',
+  wamid: 'wamid',
+  aceptadaAt: 'aceptadaAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type NotificacionWhatsappScalarFieldEnum = (typeof NotificacionWhatsappScalarFieldEnum)[keyof typeof NotificacionWhatsappScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -731,4 +753,12 @@ export const EstudioArchivoOrderByRelevanceFieldEnum = {
 } as const
 
 export type EstudioArchivoOrderByRelevanceFieldEnum = (typeof EstudioArchivoOrderByRelevanceFieldEnum)[keyof typeof EstudioArchivoOrderByRelevanceFieldEnum]
+
+
+export const NotificacionWhatsappOrderByRelevanceFieldEnum = {
+  ultimoError: 'ultimoError',
+  wamid: 'wamid'
+} as const
+
+export type NotificacionWhatsappOrderByRelevanceFieldEnum = (typeof NotificacionWhatsappOrderByRelevanceFieldEnum)[keyof typeof NotificacionWhatsappOrderByRelevanceFieldEnum]
 

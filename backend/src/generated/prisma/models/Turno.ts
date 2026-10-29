@@ -412,6 +412,7 @@ export type TurnoWhereInput = {
   grupo?: Prisma.XOR<Prisma.GrupoEvolucionNullableScalarRelationFilter, Prisma.GrupoEvolucionWhereInput> | null
   serie?: Prisma.XOR<Prisma.SerieTurnoNullableScalarRelationFilter, Prisma.SerieTurnoWhereInput> | null
   evoluciones?: Prisma.EvolucionListRelationFilter
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappListRelationFilter
 }
 
 export type TurnoOrderByWithRelationInput = {
@@ -446,6 +447,7 @@ export type TurnoOrderByWithRelationInput = {
   grupo?: Prisma.GrupoEvolucionOrderByWithRelationInput
   serie?: Prisma.SerieTurnoOrderByWithRelationInput
   evoluciones?: Prisma.EvolucionOrderByRelationAggregateInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappOrderByRelationAggregateInput
   _relevance?: Prisma.TurnoOrderByRelevanceInput
 }
 
@@ -484,6 +486,7 @@ export type TurnoWhereUniqueInput = Prisma.AtLeast<{
   grupo?: Prisma.XOR<Prisma.GrupoEvolucionNullableScalarRelationFilter, Prisma.GrupoEvolucionWhereInput> | null
   serie?: Prisma.XOR<Prisma.SerieTurnoNullableScalarRelationFilter, Prisma.SerieTurnoWhereInput> | null
   evoluciones?: Prisma.EvolucionListRelationFilter
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappListRelationFilter
 }, "id">
 
 export type TurnoOrderByWithAggregationInput = {
@@ -570,6 +573,7 @@ export type TurnoCreateInput = {
   grupo?: Prisma.GrupoEvolucionCreateNestedOneWithoutTurnosInput
   serie?: Prisma.SerieTurnoCreateNestedOneWithoutTurnosInput
   evoluciones?: Prisma.EvolucionCreateNestedManyWithoutTurnoInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutTurnoInput
 }
 
 export type TurnoUncheckedCreateInput = {
@@ -597,6 +601,7 @@ export type TurnoUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   evoluciones?: Prisma.EvolucionUncheckedCreateNestedManyWithoutTurnoInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutTurnoInput
 }
 
 export type TurnoUpdateInput = {
@@ -623,6 +628,7 @@ export type TurnoUpdateInput = {
   grupo?: Prisma.GrupoEvolucionUpdateOneWithoutTurnosNestedInput
   serie?: Prisma.SerieTurnoUpdateOneWithoutTurnosNestedInput
   evoluciones?: Prisma.EvolucionUpdateManyWithoutTurnoNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutTurnoNestedInput
 }
 
 export type TurnoUncheckedUpdateInput = {
@@ -650,6 +656,7 @@ export type TurnoUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   evoluciones?: Prisma.EvolucionUncheckedUpdateManyWithoutTurnoNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutTurnoNestedInput
 }
 
 export type TurnoCreateManyInput = {
@@ -849,6 +856,11 @@ export type TurnoSumOrderByAggregateInput = {
 export type TurnoNullableScalarRelationFilter = {
   is?: Prisma.TurnoWhereInput | null
   isNot?: Prisma.TurnoWhereInput | null
+}
+
+export type TurnoScalarRelationFilter = {
+  is?: Prisma.TurnoWhereInput
+  isNot?: Prisma.TurnoWhereInput
 }
 
 export type TurnoCreateNestedManyWithoutConsultorioInput = {
@@ -1173,6 +1185,20 @@ export type TurnoUncheckedUpdateManyWithoutGrupoNestedInput = {
   deleteMany?: Prisma.TurnoScalarWhereInput | Prisma.TurnoScalarWhereInput[]
 }
 
+export type TurnoCreateNestedOneWithoutNotificacionesWhatsappInput = {
+  create?: Prisma.XOR<Prisma.TurnoCreateWithoutNotificacionesWhatsappInput, Prisma.TurnoUncheckedCreateWithoutNotificacionesWhatsappInput>
+  connectOrCreate?: Prisma.TurnoCreateOrConnectWithoutNotificacionesWhatsappInput
+  connect?: Prisma.TurnoWhereUniqueInput
+}
+
+export type TurnoUpdateOneRequiredWithoutNotificacionesWhatsappNestedInput = {
+  create?: Prisma.XOR<Prisma.TurnoCreateWithoutNotificacionesWhatsappInput, Prisma.TurnoUncheckedCreateWithoutNotificacionesWhatsappInput>
+  connectOrCreate?: Prisma.TurnoCreateOrConnectWithoutNotificacionesWhatsappInput
+  upsert?: Prisma.TurnoUpsertWithoutNotificacionesWhatsappInput
+  connect?: Prisma.TurnoWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TurnoUpdateToOneWithWhereWithoutNotificacionesWhatsappInput, Prisma.TurnoUpdateWithoutNotificacionesWhatsappInput>, Prisma.TurnoUncheckedUpdateWithoutNotificacionesWhatsappInput>
+}
+
 export type TurnoCreateWithoutConsultorioInput = {
   ordenEnSerie?: number | null
   inicio: Date | string
@@ -1196,6 +1222,7 @@ export type TurnoCreateWithoutConsultorioInput = {
   grupo?: Prisma.GrupoEvolucionCreateNestedOneWithoutTurnosInput
   serie?: Prisma.SerieTurnoCreateNestedOneWithoutTurnosInput
   evoluciones?: Prisma.EvolucionCreateNestedManyWithoutTurnoInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutTurnoInput
 }
 
 export type TurnoUncheckedCreateWithoutConsultorioInput = {
@@ -1222,6 +1249,7 @@ export type TurnoUncheckedCreateWithoutConsultorioInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   evoluciones?: Prisma.EvolucionUncheckedCreateNestedManyWithoutTurnoInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutTurnoInput
 }
 
 export type TurnoCreateOrConnectWithoutConsultorioInput = {
@@ -1302,6 +1330,7 @@ export type TurnoCreateWithoutPacienteInput = {
   grupo?: Prisma.GrupoEvolucionCreateNestedOneWithoutTurnosInput
   serie?: Prisma.SerieTurnoCreateNestedOneWithoutTurnosInput
   evoluciones?: Prisma.EvolucionCreateNestedManyWithoutTurnoInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutTurnoInput
 }
 
 export type TurnoUncheckedCreateWithoutPacienteInput = {
@@ -1328,6 +1357,7 @@ export type TurnoUncheckedCreateWithoutPacienteInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   evoluciones?: Prisma.EvolucionUncheckedCreateNestedManyWithoutTurnoInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutTurnoInput
 }
 
 export type TurnoCreateOrConnectWithoutPacienteInput = {
@@ -1379,6 +1409,7 @@ export type TurnoCreateWithoutProfesionalInput = {
   grupo?: Prisma.GrupoEvolucionCreateNestedOneWithoutTurnosInput
   serie?: Prisma.SerieTurnoCreateNestedOneWithoutTurnosInput
   evoluciones?: Prisma.EvolucionCreateNestedManyWithoutTurnoInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutTurnoInput
 }
 
 export type TurnoUncheckedCreateWithoutProfesionalInput = {
@@ -1405,6 +1436,7 @@ export type TurnoUncheckedCreateWithoutProfesionalInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   evoluciones?: Prisma.EvolucionUncheckedCreateNestedManyWithoutTurnoInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutTurnoInput
 }
 
 export type TurnoCreateOrConnectWithoutProfesionalInput = {
@@ -1456,6 +1488,7 @@ export type TurnoCreateWithoutEspecialidadInput = {
   grupo?: Prisma.GrupoEvolucionCreateNestedOneWithoutTurnosInput
   serie?: Prisma.SerieTurnoCreateNestedOneWithoutTurnosInput
   evoluciones?: Prisma.EvolucionCreateNestedManyWithoutTurnoInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutTurnoInput
 }
 
 export type TurnoUncheckedCreateWithoutEspecialidadInput = {
@@ -1482,6 +1515,7 @@ export type TurnoUncheckedCreateWithoutEspecialidadInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   evoluciones?: Prisma.EvolucionUncheckedCreateNestedManyWithoutTurnoInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutTurnoInput
 }
 
 export type TurnoCreateOrConnectWithoutEspecialidadInput = {
@@ -1533,6 +1567,7 @@ export type TurnoCreateWithoutObraSocialInput = {
   grupo?: Prisma.GrupoEvolucionCreateNestedOneWithoutTurnosInput
   serie?: Prisma.SerieTurnoCreateNestedOneWithoutTurnosInput
   evoluciones?: Prisma.EvolucionCreateNestedManyWithoutTurnoInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutTurnoInput
 }
 
 export type TurnoUncheckedCreateWithoutObraSocialInput = {
@@ -1559,6 +1594,7 @@ export type TurnoUncheckedCreateWithoutObraSocialInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   evoluciones?: Prisma.EvolucionUncheckedCreateNestedManyWithoutTurnoInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutTurnoInput
 }
 
 export type TurnoCreateOrConnectWithoutObraSocialInput = {
@@ -1610,6 +1646,7 @@ export type TurnoCreateWithoutSerieInput = {
   obraSocial?: Prisma.ObraSocialCreateNestedOneWithoutTurnosInput
   grupo?: Prisma.GrupoEvolucionCreateNestedOneWithoutTurnosInput
   evoluciones?: Prisma.EvolucionCreateNestedManyWithoutTurnoInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutTurnoInput
 }
 
 export type TurnoUncheckedCreateWithoutSerieInput = {
@@ -1636,6 +1673,7 @@ export type TurnoUncheckedCreateWithoutSerieInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   evoluciones?: Prisma.EvolucionUncheckedCreateNestedManyWithoutTurnoInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutTurnoInput
 }
 
 export type TurnoCreateOrConnectWithoutSerieInput = {
@@ -1687,6 +1725,7 @@ export type TurnoCreateWithoutEvolucionesInput = {
   obraSocial?: Prisma.ObraSocialCreateNestedOneWithoutTurnosInput
   grupo?: Prisma.GrupoEvolucionCreateNestedOneWithoutTurnosInput
   serie?: Prisma.SerieTurnoCreateNestedOneWithoutTurnosInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutTurnoInput
 }
 
 export type TurnoUncheckedCreateWithoutEvolucionesInput = {
@@ -1713,6 +1752,7 @@ export type TurnoUncheckedCreateWithoutEvolucionesInput = {
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutTurnoInput
 }
 
 export type TurnoCreateOrConnectWithoutEvolucionesInput = {
@@ -1754,6 +1794,7 @@ export type TurnoUpdateWithoutEvolucionesInput = {
   obraSocial?: Prisma.ObraSocialUpdateOneWithoutTurnosNestedInput
   grupo?: Prisma.GrupoEvolucionUpdateOneWithoutTurnosNestedInput
   serie?: Prisma.SerieTurnoUpdateOneWithoutTurnosNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutTurnoNestedInput
 }
 
 export type TurnoUncheckedUpdateWithoutEvolucionesInput = {
@@ -1780,6 +1821,7 @@ export type TurnoUncheckedUpdateWithoutEvolucionesInput = {
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutTurnoNestedInput
 }
 
 export type TurnoCreateWithoutGrupoInput = {
@@ -1805,6 +1847,7 @@ export type TurnoCreateWithoutGrupoInput = {
   obraSocial?: Prisma.ObraSocialCreateNestedOneWithoutTurnosInput
   serie?: Prisma.SerieTurnoCreateNestedOneWithoutTurnosInput
   evoluciones?: Prisma.EvolucionCreateNestedManyWithoutTurnoInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutTurnoInput
 }
 
 export type TurnoUncheckedCreateWithoutGrupoInput = {
@@ -1831,6 +1874,7 @@ export type TurnoUncheckedCreateWithoutGrupoInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   evoluciones?: Prisma.EvolucionUncheckedCreateNestedManyWithoutTurnoInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutTurnoInput
 }
 
 export type TurnoCreateOrConnectWithoutGrupoInput = {
@@ -1857,6 +1901,128 @@ export type TurnoUpdateWithWhereUniqueWithoutGrupoInput = {
 export type TurnoUpdateManyWithWhereWithoutGrupoInput = {
   where: Prisma.TurnoScalarWhereInput
   data: Prisma.XOR<Prisma.TurnoUpdateManyMutationInput, Prisma.TurnoUncheckedUpdateManyWithoutGrupoInput>
+}
+
+export type TurnoCreateWithoutNotificacionesWhatsappInput = {
+  ordenEnSerie?: number | null
+  inicio: Date | string
+  duracionMinutos?: number
+  numeroSesion?: number | null
+  esSesionConsulta?: boolean
+  inicioModulo?: boolean
+  monto?: number | null
+  notas?: string | null
+  estado?: $Enums.EstadoTurno
+  inicioAtencion?: Date | string | null
+  finAtencion?: Date | string | null
+  canceladoAt?: Date | string | null
+  eliminadoAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  consultorio: Prisma.ConsultorioCreateNestedOneWithoutTurnosInput
+  paciente: Prisma.PacienteCreateNestedOneWithoutTurnosInput
+  profesional: Prisma.ProfesionalCreateNestedOneWithoutTurnosInput
+  especialidad: Prisma.EspecialidadCreateNestedOneWithoutTurnosInput
+  obraSocial?: Prisma.ObraSocialCreateNestedOneWithoutTurnosInput
+  grupo?: Prisma.GrupoEvolucionCreateNestedOneWithoutTurnosInput
+  serie?: Prisma.SerieTurnoCreateNestedOneWithoutTurnosInput
+  evoluciones?: Prisma.EvolucionCreateNestedManyWithoutTurnoInput
+}
+
+export type TurnoUncheckedCreateWithoutNotificacionesWhatsappInput = {
+  id?: number
+  consultorioId: number
+  pacienteId: number
+  profesionalId: number
+  especialidadId: number
+  obraSocialId?: number | null
+  grupoId?: number | null
+  serieId?: number | null
+  ordenEnSerie?: number | null
+  inicio: Date | string
+  duracionMinutos?: number
+  numeroSesion?: number | null
+  esSesionConsulta?: boolean
+  inicioModulo?: boolean
+  monto?: number | null
+  notas?: string | null
+  estado?: $Enums.EstadoTurno
+  inicioAtencion?: Date | string | null
+  finAtencion?: Date | string | null
+  canceladoAt?: Date | string | null
+  eliminadoAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  evoluciones?: Prisma.EvolucionUncheckedCreateNestedManyWithoutTurnoInput
+}
+
+export type TurnoCreateOrConnectWithoutNotificacionesWhatsappInput = {
+  where: Prisma.TurnoWhereUniqueInput
+  create: Prisma.XOR<Prisma.TurnoCreateWithoutNotificacionesWhatsappInput, Prisma.TurnoUncheckedCreateWithoutNotificacionesWhatsappInput>
+}
+
+export type TurnoUpsertWithoutNotificacionesWhatsappInput = {
+  update: Prisma.XOR<Prisma.TurnoUpdateWithoutNotificacionesWhatsappInput, Prisma.TurnoUncheckedUpdateWithoutNotificacionesWhatsappInput>
+  create: Prisma.XOR<Prisma.TurnoCreateWithoutNotificacionesWhatsappInput, Prisma.TurnoUncheckedCreateWithoutNotificacionesWhatsappInput>
+  where?: Prisma.TurnoWhereInput
+}
+
+export type TurnoUpdateToOneWithWhereWithoutNotificacionesWhatsappInput = {
+  where?: Prisma.TurnoWhereInput
+  data: Prisma.XOR<Prisma.TurnoUpdateWithoutNotificacionesWhatsappInput, Prisma.TurnoUncheckedUpdateWithoutNotificacionesWhatsappInput>
+}
+
+export type TurnoUpdateWithoutNotificacionesWhatsappInput = {
+  ordenEnSerie?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  inicio?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  duracionMinutos?: Prisma.IntFieldUpdateOperationsInput | number
+  numeroSesion?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  esSesionConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  inicioModulo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  monto?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  notas?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estado?: Prisma.EnumEstadoTurnoFieldUpdateOperationsInput | $Enums.EstadoTurno
+  inicioAtencion?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  finAtencion?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  canceladoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  consultorio?: Prisma.ConsultorioUpdateOneRequiredWithoutTurnosNestedInput
+  paciente?: Prisma.PacienteUpdateOneRequiredWithoutTurnosNestedInput
+  profesional?: Prisma.ProfesionalUpdateOneRequiredWithoutTurnosNestedInput
+  especialidad?: Prisma.EspecialidadUpdateOneRequiredWithoutTurnosNestedInput
+  obraSocial?: Prisma.ObraSocialUpdateOneWithoutTurnosNestedInput
+  grupo?: Prisma.GrupoEvolucionUpdateOneWithoutTurnosNestedInput
+  serie?: Prisma.SerieTurnoUpdateOneWithoutTurnosNestedInput
+  evoluciones?: Prisma.EvolucionUpdateManyWithoutTurnoNestedInput
+}
+
+export type TurnoUncheckedUpdateWithoutNotificacionesWhatsappInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  consultorioId?: Prisma.IntFieldUpdateOperationsInput | number
+  pacienteId?: Prisma.IntFieldUpdateOperationsInput | number
+  profesionalId?: Prisma.IntFieldUpdateOperationsInput | number
+  especialidadId?: Prisma.IntFieldUpdateOperationsInput | number
+  obraSocialId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  grupoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  serieId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  ordenEnSerie?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  inicio?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  duracionMinutos?: Prisma.IntFieldUpdateOperationsInput | number
+  numeroSesion?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  esSesionConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  inicioModulo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  monto?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  notas?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estado?: Prisma.EnumEstadoTurnoFieldUpdateOperationsInput | $Enums.EstadoTurno
+  inicioAtencion?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  finAtencion?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  canceladoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  evoluciones?: Prisma.EvolucionUncheckedUpdateManyWithoutTurnoNestedInput
 }
 
 export type TurnoCreateManyConsultorioInput = {
@@ -1907,6 +2073,7 @@ export type TurnoUpdateWithoutConsultorioInput = {
   grupo?: Prisma.GrupoEvolucionUpdateOneWithoutTurnosNestedInput
   serie?: Prisma.SerieTurnoUpdateOneWithoutTurnosNestedInput
   evoluciones?: Prisma.EvolucionUpdateManyWithoutTurnoNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutTurnoNestedInput
 }
 
 export type TurnoUncheckedUpdateWithoutConsultorioInput = {
@@ -1933,6 +2100,7 @@ export type TurnoUncheckedUpdateWithoutConsultorioInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   evoluciones?: Prisma.EvolucionUncheckedUpdateManyWithoutTurnoNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutTurnoNestedInput
 }
 
 export type TurnoUncheckedUpdateManyWithoutConsultorioInput = {
@@ -2008,6 +2176,7 @@ export type TurnoUpdateWithoutPacienteInput = {
   grupo?: Prisma.GrupoEvolucionUpdateOneWithoutTurnosNestedInput
   serie?: Prisma.SerieTurnoUpdateOneWithoutTurnosNestedInput
   evoluciones?: Prisma.EvolucionUpdateManyWithoutTurnoNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutTurnoNestedInput
 }
 
 export type TurnoUncheckedUpdateWithoutPacienteInput = {
@@ -2034,6 +2203,7 @@ export type TurnoUncheckedUpdateWithoutPacienteInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   evoluciones?: Prisma.EvolucionUncheckedUpdateManyWithoutTurnoNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutTurnoNestedInput
 }
 
 export type TurnoUncheckedUpdateManyWithoutPacienteInput = {
@@ -2109,6 +2279,7 @@ export type TurnoUpdateWithoutProfesionalInput = {
   grupo?: Prisma.GrupoEvolucionUpdateOneWithoutTurnosNestedInput
   serie?: Prisma.SerieTurnoUpdateOneWithoutTurnosNestedInput
   evoluciones?: Prisma.EvolucionUpdateManyWithoutTurnoNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutTurnoNestedInput
 }
 
 export type TurnoUncheckedUpdateWithoutProfesionalInput = {
@@ -2135,6 +2306,7 @@ export type TurnoUncheckedUpdateWithoutProfesionalInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   evoluciones?: Prisma.EvolucionUncheckedUpdateManyWithoutTurnoNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutTurnoNestedInput
 }
 
 export type TurnoUncheckedUpdateManyWithoutProfesionalInput = {
@@ -2210,6 +2382,7 @@ export type TurnoUpdateWithoutEspecialidadInput = {
   grupo?: Prisma.GrupoEvolucionUpdateOneWithoutTurnosNestedInput
   serie?: Prisma.SerieTurnoUpdateOneWithoutTurnosNestedInput
   evoluciones?: Prisma.EvolucionUpdateManyWithoutTurnoNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutTurnoNestedInput
 }
 
 export type TurnoUncheckedUpdateWithoutEspecialidadInput = {
@@ -2236,6 +2409,7 @@ export type TurnoUncheckedUpdateWithoutEspecialidadInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   evoluciones?: Prisma.EvolucionUncheckedUpdateManyWithoutTurnoNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutTurnoNestedInput
 }
 
 export type TurnoUncheckedUpdateManyWithoutEspecialidadInput = {
@@ -2311,6 +2485,7 @@ export type TurnoUpdateWithoutObraSocialInput = {
   grupo?: Prisma.GrupoEvolucionUpdateOneWithoutTurnosNestedInput
   serie?: Prisma.SerieTurnoUpdateOneWithoutTurnosNestedInput
   evoluciones?: Prisma.EvolucionUpdateManyWithoutTurnoNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutTurnoNestedInput
 }
 
 export type TurnoUncheckedUpdateWithoutObraSocialInput = {
@@ -2337,6 +2512,7 @@ export type TurnoUncheckedUpdateWithoutObraSocialInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   evoluciones?: Prisma.EvolucionUncheckedUpdateManyWithoutTurnoNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutTurnoNestedInput
 }
 
 export type TurnoUncheckedUpdateManyWithoutObraSocialInput = {
@@ -2412,6 +2588,7 @@ export type TurnoUpdateWithoutSerieInput = {
   obraSocial?: Prisma.ObraSocialUpdateOneWithoutTurnosNestedInput
   grupo?: Prisma.GrupoEvolucionUpdateOneWithoutTurnosNestedInput
   evoluciones?: Prisma.EvolucionUpdateManyWithoutTurnoNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutTurnoNestedInput
 }
 
 export type TurnoUncheckedUpdateWithoutSerieInput = {
@@ -2438,6 +2615,7 @@ export type TurnoUncheckedUpdateWithoutSerieInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   evoluciones?: Prisma.EvolucionUncheckedUpdateManyWithoutTurnoNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutTurnoNestedInput
 }
 
 export type TurnoUncheckedUpdateManyWithoutSerieInput = {
@@ -2513,6 +2691,7 @@ export type TurnoUpdateWithoutGrupoInput = {
   obraSocial?: Prisma.ObraSocialUpdateOneWithoutTurnosNestedInput
   serie?: Prisma.SerieTurnoUpdateOneWithoutTurnosNestedInput
   evoluciones?: Prisma.EvolucionUpdateManyWithoutTurnoNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutTurnoNestedInput
 }
 
 export type TurnoUncheckedUpdateWithoutGrupoInput = {
@@ -2539,6 +2718,7 @@ export type TurnoUncheckedUpdateWithoutGrupoInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   evoluciones?: Prisma.EvolucionUncheckedUpdateManyWithoutTurnoNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutTurnoNestedInput
 }
 
 export type TurnoUncheckedUpdateManyWithoutGrupoInput = {
@@ -2573,10 +2753,12 @@ export type TurnoUncheckedUpdateManyWithoutGrupoInput = {
 
 export type TurnoCountOutputType = {
   evoluciones: number
+  notificacionesWhatsapp: number
 }
 
 export type TurnoCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   evoluciones?: boolean | TurnoCountOutputTypeCountEvolucionesArgs
+  notificacionesWhatsapp?: boolean | TurnoCountOutputTypeCountNotificacionesWhatsappArgs
 }
 
 /**
@@ -2594,6 +2776,13 @@ export type TurnoCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extens
  */
 export type TurnoCountOutputTypeCountEvolucionesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.EvolucionWhereInput
+}
+
+/**
+ * TurnoCountOutputType without action
+ */
+export type TurnoCountOutputTypeCountNotificacionesWhatsappArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.NotificacionWhatsappWhereInput
 }
 
 
@@ -2629,6 +2818,7 @@ export type TurnoSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   grupo?: boolean | Prisma.Turno$grupoArgs<ExtArgs>
   serie?: boolean | Prisma.Turno$serieArgs<ExtArgs>
   evoluciones?: boolean | Prisma.Turno$evolucionesArgs<ExtArgs>
+  notificacionesWhatsapp?: boolean | Prisma.Turno$notificacionesWhatsappArgs<ExtArgs>
   _count?: boolean | Prisma.TurnoCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["turno"]>
 
@@ -2670,6 +2860,7 @@ export type TurnoInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   grupo?: boolean | Prisma.Turno$grupoArgs<ExtArgs>
   serie?: boolean | Prisma.Turno$serieArgs<ExtArgs>
   evoluciones?: boolean | Prisma.Turno$evolucionesArgs<ExtArgs>
+  notificacionesWhatsapp?: boolean | Prisma.Turno$notificacionesWhatsappArgs<ExtArgs>
   _count?: boolean | Prisma.TurnoCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -2684,6 +2875,7 @@ export type $TurnoPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     grupo: Prisma.$GrupoEvolucionPayload<ExtArgs> | null
     serie: Prisma.$SerieTurnoPayload<ExtArgs> | null
     evoluciones: Prisma.$EvolucionPayload<ExtArgs>[]
+    notificacionesWhatsapp: Prisma.$NotificacionWhatsappPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -3057,6 +3249,7 @@ export interface Prisma__TurnoClient<T, Null = never, ExtArgs extends runtime.Ty
   grupo<T extends Prisma.Turno$grupoArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Turno$grupoArgs<ExtArgs>>): Prisma.Prisma__GrupoEvolucionClient<runtime.Types.Result.GetResult<Prisma.$GrupoEvolucionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   serie<T extends Prisma.Turno$serieArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Turno$serieArgs<ExtArgs>>): Prisma.Prisma__SerieTurnoClient<runtime.Types.Result.GetResult<Prisma.$SerieTurnoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   evoluciones<T extends Prisma.Turno$evolucionesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Turno$evolucionesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EvolucionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  notificacionesWhatsapp<T extends Prisma.Turno$notificacionesWhatsappArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Turno$notificacionesWhatsappArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificacionWhatsappPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3535,6 +3728,30 @@ export type Turno$evolucionesArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   distinct?: Prisma.EvolucionScalarFieldEnum | Prisma.EvolucionScalarFieldEnum[]
+}
+
+/**
+ * Turno.notificacionesWhatsapp
+ */
+export type Turno$notificacionesWhatsappArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the NotificacionWhatsapp
+   */
+  select?: Prisma.NotificacionWhatsappSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the NotificacionWhatsapp
+   */
+  omit?: Prisma.NotificacionWhatsappOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NotificacionWhatsappInclude<ExtArgs> | null
+  where?: Prisma.NotificacionWhatsappWhereInput
+  orderBy?: Prisma.NotificacionWhatsappOrderByWithRelationInput | Prisma.NotificacionWhatsappOrderByWithRelationInput[]
+  cursor?: Prisma.NotificacionWhatsappWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.NotificacionWhatsappScalarFieldEnum | Prisma.NotificacionWhatsappScalarFieldEnum[]
 }
 
 /**

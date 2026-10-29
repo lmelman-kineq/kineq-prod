@@ -416,6 +416,40 @@ export type EnumEstadoRevisionSeccionWithAggregatesFilter<$PrismaModel = never> 
   _max?: Prisma.NestedEnumEstadoRevisionSeccionFilter<$PrismaModel>
 }
 
+export type EnumTipoNotificacionWhatsappFilter<$PrismaModel = never> = {
+  equals?: $Enums.TipoNotificacionWhatsapp | Prisma.EnumTipoNotificacionWhatsappFieldRefInput<$PrismaModel>
+  in?: $Enums.TipoNotificacionWhatsapp[]
+  notIn?: $Enums.TipoNotificacionWhatsapp[]
+  not?: Prisma.NestedEnumTipoNotificacionWhatsappFilter<$PrismaModel> | $Enums.TipoNotificacionWhatsapp
+}
+
+export type EnumEstadoNotificacionWhatsappFilter<$PrismaModel = never> = {
+  equals?: $Enums.EstadoNotificacionWhatsapp | Prisma.EnumEstadoNotificacionWhatsappFieldRefInput<$PrismaModel>
+  in?: $Enums.EstadoNotificacionWhatsapp[]
+  notIn?: $Enums.EstadoNotificacionWhatsapp[]
+  not?: Prisma.NestedEnumEstadoNotificacionWhatsappFilter<$PrismaModel> | $Enums.EstadoNotificacionWhatsapp
+}
+
+export type EnumTipoNotificacionWhatsappWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TipoNotificacionWhatsapp | Prisma.EnumTipoNotificacionWhatsappFieldRefInput<$PrismaModel>
+  in?: $Enums.TipoNotificacionWhatsapp[]
+  notIn?: $Enums.TipoNotificacionWhatsapp[]
+  not?: Prisma.NestedEnumTipoNotificacionWhatsappWithAggregatesFilter<$PrismaModel> | $Enums.TipoNotificacionWhatsapp
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTipoNotificacionWhatsappFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTipoNotificacionWhatsappFilter<$PrismaModel>
+}
+
+export type EnumEstadoNotificacionWhatsappWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.EstadoNotificacionWhatsapp | Prisma.EnumEstadoNotificacionWhatsappFieldRefInput<$PrismaModel>
+  in?: $Enums.EstadoNotificacionWhatsapp[]
+  notIn?: $Enums.EstadoNotificacionWhatsapp[]
+  not?: Prisma.NestedEnumEstadoNotificacionWhatsappWithAggregatesFilter<$PrismaModel> | $Enums.EstadoNotificacionWhatsapp
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumEstadoNotificacionWhatsappFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumEstadoNotificacionWhatsappFilter<$PrismaModel>
+}
+
 export type NestedIntFilter<$PrismaModel = never> = {
   equals?: number | Prisma.IntFieldRefInput<$PrismaModel>
   in?: number[]
@@ -822,6 +856,40 @@ export type NestedEnumEstadoRevisionSeccionWithAggregatesFilter<$PrismaModel = n
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumEstadoRevisionSeccionFilter<$PrismaModel>
   _max?: Prisma.NestedEnumEstadoRevisionSeccionFilter<$PrismaModel>
+}
+
+export type NestedEnumTipoNotificacionWhatsappFilter<$PrismaModel = never> = {
+  equals?: $Enums.TipoNotificacionWhatsapp | Prisma.EnumTipoNotificacionWhatsappFieldRefInput<$PrismaModel>
+  in?: $Enums.TipoNotificacionWhatsapp[]
+  notIn?: $Enums.TipoNotificacionWhatsapp[]
+  not?: Prisma.NestedEnumTipoNotificacionWhatsappFilter<$PrismaModel> | $Enums.TipoNotificacionWhatsapp
+}
+
+export type NestedEnumEstadoNotificacionWhatsappFilter<$PrismaModel = never> = {
+  equals?: $Enums.EstadoNotificacionWhatsapp | Prisma.EnumEstadoNotificacionWhatsappFieldRefInput<$PrismaModel>
+  in?: $Enums.EstadoNotificacionWhatsapp[]
+  notIn?: $Enums.EstadoNotificacionWhatsapp[]
+  not?: Prisma.NestedEnumEstadoNotificacionWhatsappFilter<$PrismaModel> | $Enums.EstadoNotificacionWhatsapp
+}
+
+export type NestedEnumTipoNotificacionWhatsappWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TipoNotificacionWhatsapp | Prisma.EnumTipoNotificacionWhatsappFieldRefInput<$PrismaModel>
+  in?: $Enums.TipoNotificacionWhatsapp[]
+  notIn?: $Enums.TipoNotificacionWhatsapp[]
+  not?: Prisma.NestedEnumTipoNotificacionWhatsappWithAggregatesFilter<$PrismaModel> | $Enums.TipoNotificacionWhatsapp
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTipoNotificacionWhatsappFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTipoNotificacionWhatsappFilter<$PrismaModel>
+}
+
+export type NestedEnumEstadoNotificacionWhatsappWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.EstadoNotificacionWhatsapp | Prisma.EnumEstadoNotificacionWhatsappFieldRefInput<$PrismaModel>
+  in?: $Enums.EstadoNotificacionWhatsapp[]
+  notIn?: $Enums.EstadoNotificacionWhatsapp[]
+  not?: Prisma.NestedEnumEstadoNotificacionWhatsappWithAggregatesFilter<$PrismaModel> | $Enums.EstadoNotificacionWhatsapp
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumEstadoNotificacionWhatsappFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumEstadoNotificacionWhatsappFilter<$PrismaModel>
 }
 
 

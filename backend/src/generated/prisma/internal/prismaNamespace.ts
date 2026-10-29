@@ -420,7 +420,8 @@ export const ModelName = {
   FichaMedicacion: 'FichaMedicacion',
   FichaEstudioComplementario: 'FichaEstudioComplementario',
   EstudioArchivo: 'EstudioArchivo',
-  FichaSeccionEstado: 'FichaSeccionEstado'
+  FichaSeccionEstado: 'FichaSeccionEstado',
+  NotificacionWhatsapp: 'NotificacionWhatsapp'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -436,7 +437,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "consultorio" | "usuario" | "paciente" | "profesional" | "especialidad" | "consultorioEspecialidadOculta" | "profesionalEspecialidad" | "obraSocial" | "consultorioObraSocialOculta" | "turno" | "serieTurno" | "evolucion" | "evolucionImagen" | "grupoEvolucion" | "plantillaEvolucion" | "fichaInicial" | "fichaAlertaCampo" | "catalogoClinicoItem" | "fichaAntecedente" | "fichaAlergia" | "fichaMedicacion" | "fichaEstudioComplementario" | "estudioArchivo" | "fichaSeccionEstado"
+    modelProps: "consultorio" | "usuario" | "paciente" | "profesional" | "especialidad" | "consultorioEspecialidadOculta" | "profesionalEspecialidad" | "obraSocial" | "consultorioObraSocialOculta" | "turno" | "serieTurno" | "evolucion" | "evolucionImagen" | "grupoEvolucion" | "plantillaEvolucion" | "fichaInicial" | "fichaAlertaCampo" | "catalogoClinicoItem" | "fichaAntecedente" | "fichaAlergia" | "fichaMedicacion" | "fichaEstudioComplementario" | "estudioArchivo" | "fichaSeccionEstado" | "notificacionWhatsapp"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2024,6 +2025,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    NotificacionWhatsapp: {
+      payload: Prisma.$NotificacionWhatsappPayload<ExtArgs>
+      fields: Prisma.NotificacionWhatsappFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.NotificacionWhatsappFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificacionWhatsappPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.NotificacionWhatsappFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificacionWhatsappPayload>
+        }
+        findFirst: {
+          args: Prisma.NotificacionWhatsappFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificacionWhatsappPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.NotificacionWhatsappFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificacionWhatsappPayload>
+        }
+        findMany: {
+          args: Prisma.NotificacionWhatsappFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificacionWhatsappPayload>[]
+        }
+        create: {
+          args: Prisma.NotificacionWhatsappCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificacionWhatsappPayload>
+        }
+        createMany: {
+          args: Prisma.NotificacionWhatsappCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.NotificacionWhatsappDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificacionWhatsappPayload>
+        }
+        update: {
+          args: Prisma.NotificacionWhatsappUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificacionWhatsappPayload>
+        }
+        deleteMany: {
+          args: Prisma.NotificacionWhatsappDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.NotificacionWhatsappUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.NotificacionWhatsappUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificacionWhatsappPayload>
+        }
+        aggregate: {
+          args: Prisma.NotificacionWhatsappAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateNotificacionWhatsapp>
+        }
+        groupBy: {
+          args: Prisma.NotificacionWhatsappGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NotificacionWhatsappGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.NotificacionWhatsappCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NotificacionWhatsappCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2117,6 +2184,7 @@ export const PacienteScalarFieldEnum = {
   activo: 'activo',
   fotoPathname: 'fotoPathname',
   fotoMimeType: 'fotoMimeType',
+  whatsappOptInAt: 'whatsappOptInAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -2479,6 +2547,26 @@ export const FichaSeccionEstadoScalarFieldEnum = {
 export type FichaSeccionEstadoScalarFieldEnum = (typeof FichaSeccionEstadoScalarFieldEnum)[keyof typeof FichaSeccionEstadoScalarFieldEnum]
 
 
+export const NotificacionWhatsappScalarFieldEnum = {
+  id: 'id',
+  consultorioId: 'consultorioId',
+  turnoId: 'turnoId',
+  tipo: 'tipo',
+  turnoInicio: 'turnoInicio',
+  estado: 'estado',
+  intentos: 'intentos',
+  proximoIntentoAt: 'proximoIntentoAt',
+  reclamadaAt: 'reclamadaAt',
+  ultimoError: 'ultimoError',
+  wamid: 'wamid',
+  aceptadaAt: 'aceptadaAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type NotificacionWhatsappScalarFieldEnum = (typeof NotificacionWhatsappScalarFieldEnum)[keyof typeof NotificacionWhatsappScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -2703,6 +2791,14 @@ export const EstudioArchivoOrderByRelevanceFieldEnum = {
 export type EstudioArchivoOrderByRelevanceFieldEnum = (typeof EstudioArchivoOrderByRelevanceFieldEnum)[keyof typeof EstudioArchivoOrderByRelevanceFieldEnum]
 
 
+export const NotificacionWhatsappOrderByRelevanceFieldEnum = {
+  ultimoError: 'ultimoError',
+  wamid: 'wamid'
+} as const
+
+export type NotificacionWhatsappOrderByRelevanceFieldEnum = (typeof NotificacionWhatsappOrderByRelevanceFieldEnum)[keyof typeof NotificacionWhatsappOrderByRelevanceFieldEnum]
+
+
 
 /**
  * Field references
@@ -2811,6 +2907,20 @@ export type EnumSeccionFichaFieldRefInput<$PrismaModel> = FieldRefInputType<$Pri
  * Reference to a field of type 'EstadoRevisionSeccion'
  */
 export type EnumEstadoRevisionSeccionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EstadoRevisionSeccion'>
+    
+
+
+/**
+ * Reference to a field of type 'TipoNotificacionWhatsapp'
+ */
+export type EnumTipoNotificacionWhatsappFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TipoNotificacionWhatsapp'>
+    
+
+
+/**
+ * Reference to a field of type 'EstadoNotificacionWhatsapp'
+ */
+export type EnumEstadoNotificacionWhatsappFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EstadoNotificacionWhatsapp'>
     
 
 /**
@@ -2988,6 +3098,7 @@ export type GlobalOmitConfig = {
   fichaEstudioComplementario?: Prisma.FichaEstudioComplementarioOmit
   estudioArchivo?: Prisma.EstudioArchivoOmit
   fichaSeccionEstado?: Prisma.FichaSeccionEstadoOmit
+  notificacionWhatsapp?: Prisma.NotificacionWhatsappOmit
 }
 
 /* Types for Logging */

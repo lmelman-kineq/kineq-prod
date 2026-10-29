@@ -106,3 +106,25 @@ export const EstadoRevisionSeccion = {
 } as const
 
 export type EstadoRevisionSeccion = (typeof EstadoRevisionSeccion)[keyof typeof EstadoRevisionSeccion]
+
+
+export const TipoNotificacionWhatsapp = {
+  RESERVA: 'RESERVA',
+  RECORDATORIO_24H: 'RECORDATORIO_24H',
+  RECORDATORIO_2H: 'RECORDATORIO_2H',
+  CANCELACION: 'CANCELACION'
+} as const
+
+export type TipoNotificacionWhatsapp = (typeof TipoNotificacionWhatsapp)[keyof typeof TipoNotificacionWhatsapp]
+
+
+export const EstadoNotificacionWhatsapp = {
+  PENDIENTE: 'PENDIENTE',
+  ENVIANDO: 'ENVIANDO',
+  ACEPTADA: 'ACEPTADA',
+  FALLIDA: 'FALLIDA',
+  INCIERTA: 'INCIERTA',
+  DESCARTADA: 'DESCARTADA'
+} as const
+
+export type EstadoNotificacionWhatsapp = (typeof EstadoNotificacionWhatsapp)[keyof typeof EstadoNotificacionWhatsapp]

@@ -54,6 +54,7 @@ export type PacienteMinAggregateOutputType = {
   activo: boolean | null
   fotoPathname: string | null
   fotoMimeType: string | null
+  whatsappOptInAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -74,6 +75,7 @@ export type PacienteMaxAggregateOutputType = {
   activo: boolean | null
   fotoPathname: string | null
   fotoMimeType: string | null
+  whatsappOptInAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -94,6 +96,7 @@ export type PacienteCountAggregateOutputType = {
   activo: number
   fotoPathname: number
   fotoMimeType: number
+  whatsappOptInAt: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -128,6 +131,7 @@ export type PacienteMinAggregateInputType = {
   activo?: true
   fotoPathname?: true
   fotoMimeType?: true
+  whatsappOptInAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -148,6 +152,7 @@ export type PacienteMaxAggregateInputType = {
   activo?: true
   fotoPathname?: true
   fotoMimeType?: true
+  whatsappOptInAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -168,6 +173,7 @@ export type PacienteCountAggregateInputType = {
   activo?: true
   fotoPathname?: true
   fotoMimeType?: true
+  whatsappOptInAt?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -275,6 +281,7 @@ export type PacienteGroupByOutputType = {
   activo: boolean
   fotoPathname: string | null
   fotoMimeType: string | null
+  whatsappOptInAt: Date | null
   createdAt: Date
   updatedAt: Date
   _count: PacienteCountAggregateOutputType | null
@@ -318,6 +325,7 @@ export type PacienteWhereInput = {
   activo?: Prisma.BoolFilter<"Paciente"> | boolean
   fotoPathname?: Prisma.StringNullableFilter<"Paciente"> | string | null
   fotoMimeType?: Prisma.StringNullableFilter<"Paciente"> | string | null
+  whatsappOptInAt?: Prisma.DateTimeNullableFilter<"Paciente"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Paciente"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Paciente"> | Date | string
   consultorio?: Prisma.XOR<Prisma.ConsultorioScalarRelationFilter, Prisma.ConsultorioWhereInput>
@@ -344,6 +352,7 @@ export type PacienteOrderByWithRelationInput = {
   activo?: Prisma.SortOrder
   fotoPathname?: Prisma.SortOrderInput | Prisma.SortOrder
   fotoMimeType?: Prisma.SortOrderInput | Prisma.SortOrder
+  whatsappOptInAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   consultorio?: Prisma.ConsultorioOrderByWithRelationInput
@@ -375,6 +384,7 @@ export type PacienteWhereUniqueInput = Prisma.AtLeast<{
   activo?: Prisma.BoolFilter<"Paciente"> | boolean
   fotoPathname?: Prisma.StringNullableFilter<"Paciente"> | string | null
   fotoMimeType?: Prisma.StringNullableFilter<"Paciente"> | string | null
+  whatsappOptInAt?: Prisma.DateTimeNullableFilter<"Paciente"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Paciente"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Paciente"> | Date | string
   consultorio?: Prisma.XOR<Prisma.ConsultorioScalarRelationFilter, Prisma.ConsultorioWhereInput>
@@ -401,6 +411,7 @@ export type PacienteOrderByWithAggregationInput = {
   activo?: Prisma.SortOrder
   fotoPathname?: Prisma.SortOrderInput | Prisma.SortOrder
   fotoMimeType?: Prisma.SortOrderInput | Prisma.SortOrder
+  whatsappOptInAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.PacienteCountOrderByAggregateInput
@@ -429,6 +440,7 @@ export type PacienteScalarWhereWithAggregatesInput = {
   activo?: Prisma.BoolWithAggregatesFilter<"Paciente"> | boolean
   fotoPathname?: Prisma.StringNullableWithAggregatesFilter<"Paciente"> | string | null
   fotoMimeType?: Prisma.StringNullableWithAggregatesFilter<"Paciente"> | string | null
+  whatsappOptInAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Paciente"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Paciente"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Paciente"> | Date | string
 }
@@ -446,6 +458,7 @@ export type PacienteCreateInput = {
   activo?: boolean
   fotoPathname?: string | null
   fotoMimeType?: string | null
+  whatsappOptInAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   consultorio: Prisma.ConsultorioCreateNestedOneWithoutPacientesInput
@@ -472,6 +485,7 @@ export type PacienteUncheckedCreateInput = {
   activo?: boolean
   fotoPathname?: string | null
   fotoMimeType?: string | null
+  whatsappOptInAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   turnos?: Prisma.TurnoUncheckedCreateNestedManyWithoutPacienteInput
@@ -493,6 +507,7 @@ export type PacienteUpdateInput = {
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   fotoPathname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fotoMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   consultorio?: Prisma.ConsultorioUpdateOneRequiredWithoutPacientesNestedInput
@@ -519,6 +534,7 @@ export type PacienteUncheckedUpdateInput = {
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   fotoPathname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fotoMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   turnos?: Prisma.TurnoUncheckedUpdateManyWithoutPacienteNestedInput
@@ -543,6 +559,7 @@ export type PacienteCreateManyInput = {
   activo?: boolean
   fotoPathname?: string | null
   fotoMimeType?: string | null
+  whatsappOptInAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -560,6 +577,7 @@ export type PacienteUpdateManyMutationInput = {
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   fotoPathname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fotoMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -580,6 +598,7 @@ export type PacienteUncheckedUpdateManyInput = {
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   fotoPathname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fotoMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -621,6 +640,7 @@ export type PacienteCountOrderByAggregateInput = {
   activo?: Prisma.SortOrder
   fotoPathname?: Prisma.SortOrder
   fotoMimeType?: Prisma.SortOrder
+  whatsappOptInAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -647,6 +667,7 @@ export type PacienteMaxOrderByAggregateInput = {
   activo?: Prisma.SortOrder
   fotoPathname?: Prisma.SortOrder
   fotoMimeType?: Prisma.SortOrder
+  whatsappOptInAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -667,6 +688,7 @@ export type PacienteMinOrderByAggregateInput = {
   activo?: Prisma.SortOrder
   fotoPathname?: Prisma.SortOrder
   fotoMimeType?: Prisma.SortOrder
+  whatsappOptInAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -839,6 +861,7 @@ export type PacienteCreateWithoutConsultorioInput = {
   activo?: boolean
   fotoPathname?: string | null
   fotoMimeType?: string | null
+  whatsappOptInAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   obraSocial?: Prisma.ObraSocialCreateNestedOneWithoutPacientesInput
@@ -863,6 +886,7 @@ export type PacienteUncheckedCreateWithoutConsultorioInput = {
   activo?: boolean
   fotoPathname?: string | null
   fotoMimeType?: string | null
+  whatsappOptInAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   turnos?: Prisma.TurnoUncheckedCreateNestedManyWithoutPacienteInput
@@ -916,6 +940,7 @@ export type PacienteScalarWhereInput = {
   activo?: Prisma.BoolFilter<"Paciente"> | boolean
   fotoPathname?: Prisma.StringNullableFilter<"Paciente"> | string | null
   fotoMimeType?: Prisma.StringNullableFilter<"Paciente"> | string | null
+  whatsappOptInAt?: Prisma.DateTimeNullableFilter<"Paciente"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Paciente"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Paciente"> | Date | string
 }
@@ -933,6 +958,7 @@ export type PacienteCreateWithoutObraSocialInput = {
   activo?: boolean
   fotoPathname?: string | null
   fotoMimeType?: string | null
+  whatsappOptInAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   consultorio: Prisma.ConsultorioCreateNestedOneWithoutPacientesInput
@@ -957,6 +983,7 @@ export type PacienteUncheckedCreateWithoutObraSocialInput = {
   activo?: boolean
   fotoPathname?: string | null
   fotoMimeType?: string | null
+  whatsappOptInAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   turnos?: Prisma.TurnoUncheckedCreateNestedManyWithoutPacienteInput
@@ -1004,6 +1031,7 @@ export type PacienteCreateWithoutTurnosInput = {
   activo?: boolean
   fotoPathname?: string | null
   fotoMimeType?: string | null
+  whatsappOptInAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   consultorio: Prisma.ConsultorioCreateNestedOneWithoutPacientesInput
@@ -1029,6 +1057,7 @@ export type PacienteUncheckedCreateWithoutTurnosInput = {
   activo?: boolean
   fotoPathname?: string | null
   fotoMimeType?: string | null
+  whatsappOptInAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   evoluciones?: Prisma.EvolucionUncheckedCreateNestedManyWithoutPacienteInput
@@ -1065,6 +1094,7 @@ export type PacienteUpdateWithoutTurnosInput = {
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   fotoPathname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fotoMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   consultorio?: Prisma.ConsultorioUpdateOneRequiredWithoutPacientesNestedInput
@@ -1090,6 +1120,7 @@ export type PacienteUncheckedUpdateWithoutTurnosInput = {
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   fotoPathname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fotoMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   evoluciones?: Prisma.EvolucionUncheckedUpdateManyWithoutPacienteNestedInput
@@ -1110,6 +1141,7 @@ export type PacienteCreateWithoutEvolucionesInput = {
   activo?: boolean
   fotoPathname?: string | null
   fotoMimeType?: string | null
+  whatsappOptInAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   consultorio: Prisma.ConsultorioCreateNestedOneWithoutPacientesInput
@@ -1135,6 +1167,7 @@ export type PacienteUncheckedCreateWithoutEvolucionesInput = {
   activo?: boolean
   fotoPathname?: string | null
   fotoMimeType?: string | null
+  whatsappOptInAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   turnos?: Prisma.TurnoUncheckedCreateNestedManyWithoutPacienteInput
@@ -1171,6 +1204,7 @@ export type PacienteUpdateWithoutEvolucionesInput = {
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   fotoPathname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fotoMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   consultorio?: Prisma.ConsultorioUpdateOneRequiredWithoutPacientesNestedInput
@@ -1196,6 +1230,7 @@ export type PacienteUncheckedUpdateWithoutEvolucionesInput = {
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   fotoPathname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fotoMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   turnos?: Prisma.TurnoUncheckedUpdateManyWithoutPacienteNestedInput
@@ -1216,6 +1251,7 @@ export type PacienteCreateWithoutGruposEvolucionInput = {
   activo?: boolean
   fotoPathname?: string | null
   fotoMimeType?: string | null
+  whatsappOptInAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   consultorio: Prisma.ConsultorioCreateNestedOneWithoutPacientesInput
@@ -1241,6 +1277,7 @@ export type PacienteUncheckedCreateWithoutGruposEvolucionInput = {
   activo?: boolean
   fotoPathname?: string | null
   fotoMimeType?: string | null
+  whatsappOptInAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   turnos?: Prisma.TurnoUncheckedCreateNestedManyWithoutPacienteInput
@@ -1277,6 +1314,7 @@ export type PacienteUpdateWithoutGruposEvolucionInput = {
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   fotoPathname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fotoMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   consultorio?: Prisma.ConsultorioUpdateOneRequiredWithoutPacientesNestedInput
@@ -1302,6 +1340,7 @@ export type PacienteUncheckedUpdateWithoutGruposEvolucionInput = {
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   fotoPathname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fotoMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   turnos?: Prisma.TurnoUncheckedUpdateManyWithoutPacienteNestedInput
@@ -1322,6 +1361,7 @@ export type PacienteCreateWithoutFichaInicialInput = {
   activo?: boolean
   fotoPathname?: string | null
   fotoMimeType?: string | null
+  whatsappOptInAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   consultorio: Prisma.ConsultorioCreateNestedOneWithoutPacientesInput
@@ -1347,6 +1387,7 @@ export type PacienteUncheckedCreateWithoutFichaInicialInput = {
   activo?: boolean
   fotoPathname?: string | null
   fotoMimeType?: string | null
+  whatsappOptInAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   turnos?: Prisma.TurnoUncheckedCreateNestedManyWithoutPacienteInput
@@ -1383,6 +1424,7 @@ export type PacienteUpdateWithoutFichaInicialInput = {
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   fotoPathname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fotoMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   consultorio?: Prisma.ConsultorioUpdateOneRequiredWithoutPacientesNestedInput
@@ -1408,6 +1450,7 @@ export type PacienteUncheckedUpdateWithoutFichaInicialInput = {
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   fotoPathname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fotoMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   turnos?: Prisma.TurnoUncheckedUpdateManyWithoutPacienteNestedInput
@@ -1430,6 +1473,7 @@ export type PacienteCreateManyConsultorioInput = {
   activo?: boolean
   fotoPathname?: string | null
   fotoMimeType?: string | null
+  whatsappOptInAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1447,6 +1491,7 @@ export type PacienteUpdateWithoutConsultorioInput = {
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   fotoPathname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fotoMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   obraSocial?: Prisma.ObraSocialUpdateOneWithoutPacientesNestedInput
@@ -1471,6 +1516,7 @@ export type PacienteUncheckedUpdateWithoutConsultorioInput = {
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   fotoPathname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fotoMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   turnos?: Prisma.TurnoUncheckedUpdateManyWithoutPacienteNestedInput
@@ -1494,6 +1540,7 @@ export type PacienteUncheckedUpdateManyWithoutConsultorioInput = {
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   fotoPathname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fotoMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1513,6 +1560,7 @@ export type PacienteCreateManyObraSocialInput = {
   activo?: boolean
   fotoPathname?: string | null
   fotoMimeType?: string | null
+  whatsappOptInAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1530,6 +1578,7 @@ export type PacienteUpdateWithoutObraSocialInput = {
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   fotoPathname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fotoMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   consultorio?: Prisma.ConsultorioUpdateOneRequiredWithoutPacientesNestedInput
@@ -1554,6 +1603,7 @@ export type PacienteUncheckedUpdateWithoutObraSocialInput = {
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   fotoPathname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fotoMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   turnos?: Prisma.TurnoUncheckedUpdateManyWithoutPacienteNestedInput
@@ -1577,6 +1627,7 @@ export type PacienteUncheckedUpdateManyWithoutObraSocialInput = {
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   fotoPathname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fotoMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1646,6 +1697,7 @@ export type PacienteSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   activo?: boolean
   fotoPathname?: boolean
   fotoMimeType?: boolean
+  whatsappOptInAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   consultorio?: boolean | Prisma.ConsultorioDefaultArgs<ExtArgs>
@@ -1675,11 +1727,12 @@ export type PacienteSelectScalar = {
   activo?: boolean
   fotoPathname?: boolean
   fotoMimeType?: boolean
+  whatsappOptInAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type PacienteOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "consultorioId" | "nombre" | "apellido" | "documento" | "fechaNacimiento" | "email" | "telefono" | "direccion" | "obraSocialId" | "numeroAfiliado" | "observaciones" | "activo" | "fotoPathname" | "fotoMimeType" | "createdAt" | "updatedAt", ExtArgs["result"]["paciente"]>
+export type PacienteOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "consultorioId" | "nombre" | "apellido" | "documento" | "fechaNacimiento" | "email" | "telefono" | "direccion" | "obraSocialId" | "numeroAfiliado" | "observaciones" | "activo" | "fotoPathname" | "fotoMimeType" | "whatsappOptInAt" | "createdAt" | "updatedAt", ExtArgs["result"]["paciente"]>
 export type PacienteInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   consultorio?: boolean | Prisma.ConsultorioDefaultArgs<ExtArgs>
   obraSocial?: boolean | Prisma.Paciente$obraSocialArgs<ExtArgs>
@@ -1716,6 +1769,7 @@ export type $PacientePayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     activo: boolean
     fotoPathname: string | null
     fotoMimeType: string | null
+    whatsappOptInAt: Date | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["paciente"]>
@@ -2108,6 +2162,7 @@ export interface PacienteFieldRefs {
   readonly activo: Prisma.FieldRef<"Paciente", 'Boolean'>
   readonly fotoPathname: Prisma.FieldRef<"Paciente", 'String'>
   readonly fotoMimeType: Prisma.FieldRef<"Paciente", 'String'>
+  readonly whatsappOptInAt: Prisma.FieldRef<"Paciente", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Paciente", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Paciente", 'DateTime'>
 }

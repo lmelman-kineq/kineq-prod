@@ -135,6 +135,7 @@ model Consultorio {
   gruposEvolucion           GrupoEvolucion[]
   plantillasEvolucion       PlantillaEvolucion[]
   seriesTurno               SerieTurno[]
+  notificacionesWhatsapp    NotificacionWhatsapp[]
 
   @@index([activo])
 }
@@ -180,6 +181,10 @@ model Paciente {
   // Foto/avatar del paciente — mismo criterio que Usuario.fotoPathname.
   fotoPathname    String?   @db.Text
   fotoMimeType    String?
+  // Consentimiento explícito para recibir avisos de turnos por WhatsApp.
+  // null = sin consentimiento: nunca se le envía nada, aunque tenga teléfono.
+  // Ver docs/architecture.md, "Notificaciones de turnos por WhatsApp".
+  whatsappOptInAt DateTime?
   createdAt       DateTime  @default(now())
   updatedAt       DateTime  @updatedAt
 
@@ -394,6 +399,7 @@ model Turno {
   grupo        GrupoEvolucion? @relation(fields: [grupoId], references: [id], onDelete: SetNull)
   serie        SerieTurno?     @relation(fields: [serieId], references: [id], onDelete: SetNull)
   evoluciones  Evolucion[]
+  notificacionesWhatsapp NotificacionWhatsapp[]
 
   @@index([consultorioId, inicio])
   @@index([consultorioId, profesionalId, inicio])
@@ -823,4 +829,59 @@ model FichaSeccionEstado {
 
   @@unique([fichaInicialId, seccion])
   @@index([consultorioId])
+}
+
+enum TipoNotificacionWhatsapp {
+  RESERVA
+  RECORDATORIO_24H
+  RECORDATORIO_2H
+  CANCELACION
+}
+
+enum EstadoNotificacionWhatsapp {
+  // Error temporal: se reintenta a partir de proximoIntentoAt.
+  PENDIENTE
+  // Reclamada por una ejecución, llamada a Meta en curso.
+  ENVIANDO
+  // Meta devolvió un wamid. NO implica entregado ni leído (no hay webhook de estados).
+  ACEPTADA
+  // Error permanente o reintentos agotados.
+  FALLIDA
+  // Resultado desconocido (timeout, ejecución interrumpida): nunca se
+  // reintenta sola, para no duplicar un mensaje que Meta quizás ya aceptó.
+  INCIERTA
+  // No correspondía enviar al revalidar (turno cambió, teléfono inválido, allowlist...).
+  DESCARTADA
+}
+
+// Una fila por envío (intento de) de una plantilla de WhatsApp para un turno.
+// La fila se crea al reclamar el envío: el unique (turnoId, tipo, turnoInicio)
+// es lo que impide que dos ejecuciones del cron (repetidas o concurrentes)
+// manden el mismo mensaje. turnoInicio es la "versión" del horario: un turno
+// reprogramado genera recordatorios nuevos y los del horario viejo ya no se
+// detectan. Ver whatsappNotificaciones.ts.
+model NotificacionWhatsapp {
+  id               Int                        @id @default(autoincrement())
+  consultorioId    Int
+  turnoId          Int
+  tipo             TipoNotificacionWhatsapp
+  turnoInicio      DateTime
+  estado           EstadoNotificacionWhatsapp @default(ENVIANDO)
+  intentos         Int                        @default(0)
+  proximoIntentoAt DateTime?
+  reclamadaAt      DateTime?
+  // Resumen técnico (código/mensaje de Meta o motivo de descarte), nunca el
+  // teléfono completo, el token ni el contenido del mensaje.
+  ultimoError      String?                    @db.Text
+  wamid            String?
+  aceptadaAt       DateTime?
+  createdAt        DateTime                   @default(now())
+  updatedAt        DateTime                   @updatedAt
+
+  consultorio Consultorio @relation(fields: [consultorioId], references: [id], onDelete: Cascade)
+  turno       Turno       @relation(fields: [turnoId], references: [id], onDelete: Cascade)
+
+  @@unique([turnoId, tipo, turnoInicio])
+  @@index([consultorioId, estado])
+  @@index([estado, proximoIntentoAt])
 }

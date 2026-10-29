@@ -15,6 +15,7 @@ import { evolucionParaCliente } from './evolucionImagenSerializer'
 import { sanitizeRichText, stripToPlainText } from './sanitizeRichText'
 import { deleteFromBlob } from './blobStorage'
 import { renumerarSesionesPaciente, renumerarSesionesConsultorio } from './sesionesPack'
+import { cronWhatsappHandler } from './whatsappNotificaciones'
 import {
   ADMIN_DATA_ROLES,
   CLINICAL_ROLES,
@@ -74,6 +75,10 @@ app.get('/', (_req, res) => {
 })
 
 app.use('/auth', authRoutes)
+
+// Procesador de avisos de turnos por WhatsApp: autenticado con CRON_SECRET,
+// no con sesión de usuario (ver whatsappNotificaciones.ts).
+app.get('/cron/whatsapp', cronWhatsappHandler)
 
 // A partir de acá, todas las rutas requieren sesión válida.
 // El consultorio activo se toma siempre de `req.usuario`, nunca de un
@@ -158,10 +163,13 @@ app.get('/api/usuarios', requireRole(RolUsuario.ADMINISTRADOR), async (req, res)
 
 app.post('/api/usuarios', requireRole(RolUsuario.ADMINISTRADOR), async (req, res) => {
   const consultorioId = req.usuario!.consultorioId
-  const { nombre, apellido, email, password, rol, profesionalId } = req.body
+  const { nombre, email, password, rol, profesionalId } = req.body
+  // apellido no es requerido: el frontend manda el nombre completo en un solo
+  // campo (`nombre`) y `apellido: ''` — mismo criterio que POST /auth/register.
+  const apellido = req.body.apellido || ''
 
-  if (!nombre || !apellido || !email || !password || !rol) {
-    return res.status(400).json({ error: 'nombre, apellido, email, password y rol son requeridos' })
+  if (!nombre || !email || !password || !rol) {
+    return res.status(400).json({ error: 'nombre, email, password y rol son requeridos' })
   }
   if (!Object.values(RolUsuario).includes(rol)) {
     return res.status(400).json({ error: 'rol inválido' })

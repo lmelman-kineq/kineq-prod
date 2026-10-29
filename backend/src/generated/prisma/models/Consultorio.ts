@@ -305,6 +305,7 @@ export type ConsultorioWhereInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionListRelationFilter
   plantillasEvolucion?: Prisma.PlantillaEvolucionListRelationFilter
   seriesTurno?: Prisma.SerieTurnoListRelationFilter
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappListRelationFilter
 }
 
 export type ConsultorioOrderByWithRelationInput = {
@@ -342,6 +343,7 @@ export type ConsultorioOrderByWithRelationInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionOrderByRelationAggregateInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionOrderByRelationAggregateInput
   seriesTurno?: Prisma.SerieTurnoOrderByRelationAggregateInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappOrderByRelationAggregateInput
   _relevance?: Prisma.ConsultorioOrderByRelevanceInput
 }
 
@@ -383,6 +385,7 @@ export type ConsultorioWhereUniqueInput = Prisma.AtLeast<{
   gruposEvolucion?: Prisma.GrupoEvolucionListRelationFilter
   plantillasEvolucion?: Prisma.PlantillaEvolucionListRelationFilter
   seriesTurno?: Prisma.SerieTurnoListRelationFilter
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappListRelationFilter
 }, "id" | "slug">
 
 export type ConsultorioOrderByWithAggregationInput = {
@@ -459,6 +462,7 @@ export type ConsultorioCreateInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionCreateNestedManyWithoutConsultorioInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionCreateNestedManyWithoutConsultorioInput
   seriesTurno?: Prisma.SerieTurnoCreateNestedManyWithoutConsultorioInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutConsultorioInput
 }
 
 export type ConsultorioUncheckedCreateInput = {
@@ -496,6 +500,7 @@ export type ConsultorioUncheckedCreateInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUncheckedCreateNestedManyWithoutConsultorioInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUncheckedCreateNestedManyWithoutConsultorioInput
   seriesTurno?: Prisma.SerieTurnoUncheckedCreateNestedManyWithoutConsultorioInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutConsultorioInput
 }
 
 export type ConsultorioUpdateInput = {
@@ -532,6 +537,7 @@ export type ConsultorioUpdateInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUpdateManyWithoutConsultorioNestedInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUpdateManyWithoutConsultorioNestedInput
   seriesTurno?: Prisma.SerieTurnoUpdateManyWithoutConsultorioNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutConsultorioNestedInput
 }
 
 export type ConsultorioUncheckedUpdateInput = {
@@ -569,6 +575,7 @@ export type ConsultorioUncheckedUpdateInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUncheckedUpdateManyWithoutConsultorioNestedInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUncheckedUpdateManyWithoutConsultorioNestedInput
   seriesTurno?: Prisma.SerieTurnoUncheckedUpdateManyWithoutConsultorioNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutConsultorioNestedInput
 }
 
 export type ConsultorioCreateManyInput = {
@@ -1016,6 +1023,20 @@ export type ConsultorioUpdateOneRequiredWithoutFichaSeccionesEstadoNestedInput =
   update?: Prisma.XOR<Prisma.XOR<Prisma.ConsultorioUpdateToOneWithWhereWithoutFichaSeccionesEstadoInput, Prisma.ConsultorioUpdateWithoutFichaSeccionesEstadoInput>, Prisma.ConsultorioUncheckedUpdateWithoutFichaSeccionesEstadoInput>
 }
 
+export type ConsultorioCreateNestedOneWithoutNotificacionesWhatsappInput = {
+  create?: Prisma.XOR<Prisma.ConsultorioCreateWithoutNotificacionesWhatsappInput, Prisma.ConsultorioUncheckedCreateWithoutNotificacionesWhatsappInput>
+  connectOrCreate?: Prisma.ConsultorioCreateOrConnectWithoutNotificacionesWhatsappInput
+  connect?: Prisma.ConsultorioWhereUniqueInput
+}
+
+export type ConsultorioUpdateOneRequiredWithoutNotificacionesWhatsappNestedInput = {
+  create?: Prisma.XOR<Prisma.ConsultorioCreateWithoutNotificacionesWhatsappInput, Prisma.ConsultorioUncheckedCreateWithoutNotificacionesWhatsappInput>
+  connectOrCreate?: Prisma.ConsultorioCreateOrConnectWithoutNotificacionesWhatsappInput
+  upsert?: Prisma.ConsultorioUpsertWithoutNotificacionesWhatsappInput
+  connect?: Prisma.ConsultorioWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ConsultorioUpdateToOneWithWhereWithoutNotificacionesWhatsappInput, Prisma.ConsultorioUpdateWithoutNotificacionesWhatsappInput>, Prisma.ConsultorioUncheckedUpdateWithoutNotificacionesWhatsappInput>
+}
+
 export type ConsultorioCreateWithoutUsuariosInput = {
   nombre: string
   slug: string
@@ -1049,6 +1070,7 @@ export type ConsultorioCreateWithoutUsuariosInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionCreateNestedManyWithoutConsultorioInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionCreateNestedManyWithoutConsultorioInput
   seriesTurno?: Prisma.SerieTurnoCreateNestedManyWithoutConsultorioInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutConsultorioInput
 }
 
 export type ConsultorioUncheckedCreateWithoutUsuariosInput = {
@@ -1085,6 +1107,7 @@ export type ConsultorioUncheckedCreateWithoutUsuariosInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUncheckedCreateNestedManyWithoutConsultorioInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUncheckedCreateNestedManyWithoutConsultorioInput
   seriesTurno?: Prisma.SerieTurnoUncheckedCreateNestedManyWithoutConsultorioInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutConsultorioInput
 }
 
 export type ConsultorioCreateOrConnectWithoutUsuariosInput = {
@@ -1136,6 +1159,7 @@ export type ConsultorioUpdateWithoutUsuariosInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUpdateManyWithoutConsultorioNestedInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUpdateManyWithoutConsultorioNestedInput
   seriesTurno?: Prisma.SerieTurnoUpdateManyWithoutConsultorioNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutConsultorioNestedInput
 }
 
 export type ConsultorioUncheckedUpdateWithoutUsuariosInput = {
@@ -1172,6 +1196,7 @@ export type ConsultorioUncheckedUpdateWithoutUsuariosInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUncheckedUpdateManyWithoutConsultorioNestedInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUncheckedUpdateManyWithoutConsultorioNestedInput
   seriesTurno?: Prisma.SerieTurnoUncheckedUpdateManyWithoutConsultorioNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutConsultorioNestedInput
 }
 
 export type ConsultorioCreateWithoutPacientesInput = {
@@ -1207,6 +1232,7 @@ export type ConsultorioCreateWithoutPacientesInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionCreateNestedManyWithoutConsultorioInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionCreateNestedManyWithoutConsultorioInput
   seriesTurno?: Prisma.SerieTurnoCreateNestedManyWithoutConsultorioInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutConsultorioInput
 }
 
 export type ConsultorioUncheckedCreateWithoutPacientesInput = {
@@ -1243,6 +1269,7 @@ export type ConsultorioUncheckedCreateWithoutPacientesInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUncheckedCreateNestedManyWithoutConsultorioInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUncheckedCreateNestedManyWithoutConsultorioInput
   seriesTurno?: Prisma.SerieTurnoUncheckedCreateNestedManyWithoutConsultorioInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutConsultorioInput
 }
 
 export type ConsultorioCreateOrConnectWithoutPacientesInput = {
@@ -1294,6 +1321,7 @@ export type ConsultorioUpdateWithoutPacientesInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUpdateManyWithoutConsultorioNestedInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUpdateManyWithoutConsultorioNestedInput
   seriesTurno?: Prisma.SerieTurnoUpdateManyWithoutConsultorioNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutConsultorioNestedInput
 }
 
 export type ConsultorioUncheckedUpdateWithoutPacientesInput = {
@@ -1330,6 +1358,7 @@ export type ConsultorioUncheckedUpdateWithoutPacientesInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUncheckedUpdateManyWithoutConsultorioNestedInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUncheckedUpdateManyWithoutConsultorioNestedInput
   seriesTurno?: Prisma.SerieTurnoUncheckedUpdateManyWithoutConsultorioNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutConsultorioNestedInput
 }
 
 export type ConsultorioCreateWithoutProfesionalesInput = {
@@ -1365,6 +1394,7 @@ export type ConsultorioCreateWithoutProfesionalesInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionCreateNestedManyWithoutConsultorioInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionCreateNestedManyWithoutConsultorioInput
   seriesTurno?: Prisma.SerieTurnoCreateNestedManyWithoutConsultorioInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutConsultorioInput
 }
 
 export type ConsultorioUncheckedCreateWithoutProfesionalesInput = {
@@ -1401,6 +1431,7 @@ export type ConsultorioUncheckedCreateWithoutProfesionalesInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUncheckedCreateNestedManyWithoutConsultorioInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUncheckedCreateNestedManyWithoutConsultorioInput
   seriesTurno?: Prisma.SerieTurnoUncheckedCreateNestedManyWithoutConsultorioInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutConsultorioInput
 }
 
 export type ConsultorioCreateOrConnectWithoutProfesionalesInput = {
@@ -1452,6 +1483,7 @@ export type ConsultorioUpdateWithoutProfesionalesInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUpdateManyWithoutConsultorioNestedInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUpdateManyWithoutConsultorioNestedInput
   seriesTurno?: Prisma.SerieTurnoUpdateManyWithoutConsultorioNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutConsultorioNestedInput
 }
 
 export type ConsultorioUncheckedUpdateWithoutProfesionalesInput = {
@@ -1488,6 +1520,7 @@ export type ConsultorioUncheckedUpdateWithoutProfesionalesInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUncheckedUpdateManyWithoutConsultorioNestedInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUncheckedUpdateManyWithoutConsultorioNestedInput
   seriesTurno?: Prisma.SerieTurnoUncheckedUpdateManyWithoutConsultorioNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutConsultorioNestedInput
 }
 
 export type ConsultorioCreateWithoutEspecialidadesInput = {
@@ -1523,6 +1556,7 @@ export type ConsultorioCreateWithoutEspecialidadesInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionCreateNestedManyWithoutConsultorioInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionCreateNestedManyWithoutConsultorioInput
   seriesTurno?: Prisma.SerieTurnoCreateNestedManyWithoutConsultorioInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutConsultorioInput
 }
 
 export type ConsultorioUncheckedCreateWithoutEspecialidadesInput = {
@@ -1559,6 +1593,7 @@ export type ConsultorioUncheckedCreateWithoutEspecialidadesInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUncheckedCreateNestedManyWithoutConsultorioInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUncheckedCreateNestedManyWithoutConsultorioInput
   seriesTurno?: Prisma.SerieTurnoUncheckedCreateNestedManyWithoutConsultorioInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutConsultorioInput
 }
 
 export type ConsultorioCreateOrConnectWithoutEspecialidadesInput = {
@@ -1610,6 +1645,7 @@ export type ConsultorioUpdateWithoutEspecialidadesInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUpdateManyWithoutConsultorioNestedInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUpdateManyWithoutConsultorioNestedInput
   seriesTurno?: Prisma.SerieTurnoUpdateManyWithoutConsultorioNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutConsultorioNestedInput
 }
 
 export type ConsultorioUncheckedUpdateWithoutEspecialidadesInput = {
@@ -1646,6 +1682,7 @@ export type ConsultorioUncheckedUpdateWithoutEspecialidadesInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUncheckedUpdateManyWithoutConsultorioNestedInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUncheckedUpdateManyWithoutConsultorioNestedInput
   seriesTurno?: Prisma.SerieTurnoUncheckedUpdateManyWithoutConsultorioNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutConsultorioNestedInput
 }
 
 export type ConsultorioCreateWithoutEspecialidadesOcultasInput = {
@@ -1681,6 +1718,7 @@ export type ConsultorioCreateWithoutEspecialidadesOcultasInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionCreateNestedManyWithoutConsultorioInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionCreateNestedManyWithoutConsultorioInput
   seriesTurno?: Prisma.SerieTurnoCreateNestedManyWithoutConsultorioInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutConsultorioInput
 }
 
 export type ConsultorioUncheckedCreateWithoutEspecialidadesOcultasInput = {
@@ -1717,6 +1755,7 @@ export type ConsultorioUncheckedCreateWithoutEspecialidadesOcultasInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUncheckedCreateNestedManyWithoutConsultorioInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUncheckedCreateNestedManyWithoutConsultorioInput
   seriesTurno?: Prisma.SerieTurnoUncheckedCreateNestedManyWithoutConsultorioInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutConsultorioInput
 }
 
 export type ConsultorioCreateOrConnectWithoutEspecialidadesOcultasInput = {
@@ -1768,6 +1807,7 @@ export type ConsultorioUpdateWithoutEspecialidadesOcultasInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUpdateManyWithoutConsultorioNestedInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUpdateManyWithoutConsultorioNestedInput
   seriesTurno?: Prisma.SerieTurnoUpdateManyWithoutConsultorioNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutConsultorioNestedInput
 }
 
 export type ConsultorioUncheckedUpdateWithoutEspecialidadesOcultasInput = {
@@ -1804,6 +1844,7 @@ export type ConsultorioUncheckedUpdateWithoutEspecialidadesOcultasInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUncheckedUpdateManyWithoutConsultorioNestedInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUncheckedUpdateManyWithoutConsultorioNestedInput
   seriesTurno?: Prisma.SerieTurnoUncheckedUpdateManyWithoutConsultorioNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutConsultorioNestedInput
 }
 
 export type ConsultorioCreateWithoutProfesionalEspecialidadesInput = {
@@ -1839,6 +1880,7 @@ export type ConsultorioCreateWithoutProfesionalEspecialidadesInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionCreateNestedManyWithoutConsultorioInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionCreateNestedManyWithoutConsultorioInput
   seriesTurno?: Prisma.SerieTurnoCreateNestedManyWithoutConsultorioInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutConsultorioInput
 }
 
 export type ConsultorioUncheckedCreateWithoutProfesionalEspecialidadesInput = {
@@ -1875,6 +1917,7 @@ export type ConsultorioUncheckedCreateWithoutProfesionalEspecialidadesInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUncheckedCreateNestedManyWithoutConsultorioInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUncheckedCreateNestedManyWithoutConsultorioInput
   seriesTurno?: Prisma.SerieTurnoUncheckedCreateNestedManyWithoutConsultorioInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutConsultorioInput
 }
 
 export type ConsultorioCreateOrConnectWithoutProfesionalEspecialidadesInput = {
@@ -1926,6 +1969,7 @@ export type ConsultorioUpdateWithoutProfesionalEspecialidadesInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUpdateManyWithoutConsultorioNestedInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUpdateManyWithoutConsultorioNestedInput
   seriesTurno?: Prisma.SerieTurnoUpdateManyWithoutConsultorioNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutConsultorioNestedInput
 }
 
 export type ConsultorioUncheckedUpdateWithoutProfesionalEspecialidadesInput = {
@@ -1962,6 +2006,7 @@ export type ConsultorioUncheckedUpdateWithoutProfesionalEspecialidadesInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUncheckedUpdateManyWithoutConsultorioNestedInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUncheckedUpdateManyWithoutConsultorioNestedInput
   seriesTurno?: Prisma.SerieTurnoUncheckedUpdateManyWithoutConsultorioNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutConsultorioNestedInput
 }
 
 export type ConsultorioCreateWithoutObrasSocialesInput = {
@@ -1997,6 +2042,7 @@ export type ConsultorioCreateWithoutObrasSocialesInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionCreateNestedManyWithoutConsultorioInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionCreateNestedManyWithoutConsultorioInput
   seriesTurno?: Prisma.SerieTurnoCreateNestedManyWithoutConsultorioInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutConsultorioInput
 }
 
 export type ConsultorioUncheckedCreateWithoutObrasSocialesInput = {
@@ -2033,6 +2079,7 @@ export type ConsultorioUncheckedCreateWithoutObrasSocialesInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUncheckedCreateNestedManyWithoutConsultorioInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUncheckedCreateNestedManyWithoutConsultorioInput
   seriesTurno?: Prisma.SerieTurnoUncheckedCreateNestedManyWithoutConsultorioInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutConsultorioInput
 }
 
 export type ConsultorioCreateOrConnectWithoutObrasSocialesInput = {
@@ -2084,6 +2131,7 @@ export type ConsultorioUpdateWithoutObrasSocialesInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUpdateManyWithoutConsultorioNestedInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUpdateManyWithoutConsultorioNestedInput
   seriesTurno?: Prisma.SerieTurnoUpdateManyWithoutConsultorioNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutConsultorioNestedInput
 }
 
 export type ConsultorioUncheckedUpdateWithoutObrasSocialesInput = {
@@ -2120,6 +2168,7 @@ export type ConsultorioUncheckedUpdateWithoutObrasSocialesInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUncheckedUpdateManyWithoutConsultorioNestedInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUncheckedUpdateManyWithoutConsultorioNestedInput
   seriesTurno?: Prisma.SerieTurnoUncheckedUpdateManyWithoutConsultorioNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutConsultorioNestedInput
 }
 
 export type ConsultorioCreateWithoutObrasSocialesOcultasInput = {
@@ -2155,6 +2204,7 @@ export type ConsultorioCreateWithoutObrasSocialesOcultasInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionCreateNestedManyWithoutConsultorioInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionCreateNestedManyWithoutConsultorioInput
   seriesTurno?: Prisma.SerieTurnoCreateNestedManyWithoutConsultorioInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutConsultorioInput
 }
 
 export type ConsultorioUncheckedCreateWithoutObrasSocialesOcultasInput = {
@@ -2191,6 +2241,7 @@ export type ConsultorioUncheckedCreateWithoutObrasSocialesOcultasInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUncheckedCreateNestedManyWithoutConsultorioInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUncheckedCreateNestedManyWithoutConsultorioInput
   seriesTurno?: Prisma.SerieTurnoUncheckedCreateNestedManyWithoutConsultorioInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutConsultorioInput
 }
 
 export type ConsultorioCreateOrConnectWithoutObrasSocialesOcultasInput = {
@@ -2242,6 +2293,7 @@ export type ConsultorioUpdateWithoutObrasSocialesOcultasInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUpdateManyWithoutConsultorioNestedInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUpdateManyWithoutConsultorioNestedInput
   seriesTurno?: Prisma.SerieTurnoUpdateManyWithoutConsultorioNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutConsultorioNestedInput
 }
 
 export type ConsultorioUncheckedUpdateWithoutObrasSocialesOcultasInput = {
@@ -2278,6 +2330,7 @@ export type ConsultorioUncheckedUpdateWithoutObrasSocialesOcultasInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUncheckedUpdateManyWithoutConsultorioNestedInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUncheckedUpdateManyWithoutConsultorioNestedInput
   seriesTurno?: Prisma.SerieTurnoUncheckedUpdateManyWithoutConsultorioNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutConsultorioNestedInput
 }
 
 export type ConsultorioCreateWithoutTurnosInput = {
@@ -2313,6 +2366,7 @@ export type ConsultorioCreateWithoutTurnosInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionCreateNestedManyWithoutConsultorioInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionCreateNestedManyWithoutConsultorioInput
   seriesTurno?: Prisma.SerieTurnoCreateNestedManyWithoutConsultorioInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutConsultorioInput
 }
 
 export type ConsultorioUncheckedCreateWithoutTurnosInput = {
@@ -2349,6 +2403,7 @@ export type ConsultorioUncheckedCreateWithoutTurnosInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUncheckedCreateNestedManyWithoutConsultorioInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUncheckedCreateNestedManyWithoutConsultorioInput
   seriesTurno?: Prisma.SerieTurnoUncheckedCreateNestedManyWithoutConsultorioInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutConsultorioInput
 }
 
 export type ConsultorioCreateOrConnectWithoutTurnosInput = {
@@ -2400,6 +2455,7 @@ export type ConsultorioUpdateWithoutTurnosInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUpdateManyWithoutConsultorioNestedInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUpdateManyWithoutConsultorioNestedInput
   seriesTurno?: Prisma.SerieTurnoUpdateManyWithoutConsultorioNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutConsultorioNestedInput
 }
 
 export type ConsultorioUncheckedUpdateWithoutTurnosInput = {
@@ -2436,6 +2492,7 @@ export type ConsultorioUncheckedUpdateWithoutTurnosInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUncheckedUpdateManyWithoutConsultorioNestedInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUncheckedUpdateManyWithoutConsultorioNestedInput
   seriesTurno?: Prisma.SerieTurnoUncheckedUpdateManyWithoutConsultorioNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutConsultorioNestedInput
 }
 
 export type ConsultorioCreateWithoutSeriesTurnoInput = {
@@ -2471,6 +2528,7 @@ export type ConsultorioCreateWithoutSeriesTurnoInput = {
   fichaAlertasCampo?: Prisma.FichaAlertaCampoCreateNestedManyWithoutConsultorioInput
   gruposEvolucion?: Prisma.GrupoEvolucionCreateNestedManyWithoutConsultorioInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionCreateNestedManyWithoutConsultorioInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutConsultorioInput
 }
 
 export type ConsultorioUncheckedCreateWithoutSeriesTurnoInput = {
@@ -2507,6 +2565,7 @@ export type ConsultorioUncheckedCreateWithoutSeriesTurnoInput = {
   fichaAlertasCampo?: Prisma.FichaAlertaCampoUncheckedCreateNestedManyWithoutConsultorioInput
   gruposEvolucion?: Prisma.GrupoEvolucionUncheckedCreateNestedManyWithoutConsultorioInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUncheckedCreateNestedManyWithoutConsultorioInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutConsultorioInput
 }
 
 export type ConsultorioCreateOrConnectWithoutSeriesTurnoInput = {
@@ -2558,6 +2617,7 @@ export type ConsultorioUpdateWithoutSeriesTurnoInput = {
   fichaAlertasCampo?: Prisma.FichaAlertaCampoUpdateManyWithoutConsultorioNestedInput
   gruposEvolucion?: Prisma.GrupoEvolucionUpdateManyWithoutConsultorioNestedInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUpdateManyWithoutConsultorioNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutConsultorioNestedInput
 }
 
 export type ConsultorioUncheckedUpdateWithoutSeriesTurnoInput = {
@@ -2594,6 +2654,7 @@ export type ConsultorioUncheckedUpdateWithoutSeriesTurnoInput = {
   fichaAlertasCampo?: Prisma.FichaAlertaCampoUncheckedUpdateManyWithoutConsultorioNestedInput
   gruposEvolucion?: Prisma.GrupoEvolucionUncheckedUpdateManyWithoutConsultorioNestedInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUncheckedUpdateManyWithoutConsultorioNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutConsultorioNestedInput
 }
 
 export type ConsultorioCreateWithoutEvolucionesInput = {
@@ -2629,6 +2690,7 @@ export type ConsultorioCreateWithoutEvolucionesInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionCreateNestedManyWithoutConsultorioInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionCreateNestedManyWithoutConsultorioInput
   seriesTurno?: Prisma.SerieTurnoCreateNestedManyWithoutConsultorioInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutConsultorioInput
 }
 
 export type ConsultorioUncheckedCreateWithoutEvolucionesInput = {
@@ -2665,6 +2727,7 @@ export type ConsultorioUncheckedCreateWithoutEvolucionesInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUncheckedCreateNestedManyWithoutConsultorioInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUncheckedCreateNestedManyWithoutConsultorioInput
   seriesTurno?: Prisma.SerieTurnoUncheckedCreateNestedManyWithoutConsultorioInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutConsultorioInput
 }
 
 export type ConsultorioCreateOrConnectWithoutEvolucionesInput = {
@@ -2716,6 +2779,7 @@ export type ConsultorioUpdateWithoutEvolucionesInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUpdateManyWithoutConsultorioNestedInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUpdateManyWithoutConsultorioNestedInput
   seriesTurno?: Prisma.SerieTurnoUpdateManyWithoutConsultorioNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutConsultorioNestedInput
 }
 
 export type ConsultorioUncheckedUpdateWithoutEvolucionesInput = {
@@ -2752,6 +2816,7 @@ export type ConsultorioUncheckedUpdateWithoutEvolucionesInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUncheckedUpdateManyWithoutConsultorioNestedInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUncheckedUpdateManyWithoutConsultorioNestedInput
   seriesTurno?: Prisma.SerieTurnoUncheckedUpdateManyWithoutConsultorioNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutConsultorioNestedInput
 }
 
 export type ConsultorioCreateWithoutGruposEvolucionInput = {
@@ -2787,6 +2852,7 @@ export type ConsultorioCreateWithoutGruposEvolucionInput = {
   fichaAlertasCampo?: Prisma.FichaAlertaCampoCreateNestedManyWithoutConsultorioInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionCreateNestedManyWithoutConsultorioInput
   seriesTurno?: Prisma.SerieTurnoCreateNestedManyWithoutConsultorioInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutConsultorioInput
 }
 
 export type ConsultorioUncheckedCreateWithoutGruposEvolucionInput = {
@@ -2823,6 +2889,7 @@ export type ConsultorioUncheckedCreateWithoutGruposEvolucionInput = {
   fichaAlertasCampo?: Prisma.FichaAlertaCampoUncheckedCreateNestedManyWithoutConsultorioInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUncheckedCreateNestedManyWithoutConsultorioInput
   seriesTurno?: Prisma.SerieTurnoUncheckedCreateNestedManyWithoutConsultorioInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutConsultorioInput
 }
 
 export type ConsultorioCreateOrConnectWithoutGruposEvolucionInput = {
@@ -2874,6 +2941,7 @@ export type ConsultorioUpdateWithoutGruposEvolucionInput = {
   fichaAlertasCampo?: Prisma.FichaAlertaCampoUpdateManyWithoutConsultorioNestedInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUpdateManyWithoutConsultorioNestedInput
   seriesTurno?: Prisma.SerieTurnoUpdateManyWithoutConsultorioNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutConsultorioNestedInput
 }
 
 export type ConsultorioUncheckedUpdateWithoutGruposEvolucionInput = {
@@ -2910,6 +2978,7 @@ export type ConsultorioUncheckedUpdateWithoutGruposEvolucionInput = {
   fichaAlertasCampo?: Prisma.FichaAlertaCampoUncheckedUpdateManyWithoutConsultorioNestedInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUncheckedUpdateManyWithoutConsultorioNestedInput
   seriesTurno?: Prisma.SerieTurnoUncheckedUpdateManyWithoutConsultorioNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutConsultorioNestedInput
 }
 
 export type ConsultorioCreateWithoutPlantillasEvolucionInput = {
@@ -2945,6 +3014,7 @@ export type ConsultorioCreateWithoutPlantillasEvolucionInput = {
   fichaAlertasCampo?: Prisma.FichaAlertaCampoCreateNestedManyWithoutConsultorioInput
   gruposEvolucion?: Prisma.GrupoEvolucionCreateNestedManyWithoutConsultorioInput
   seriesTurno?: Prisma.SerieTurnoCreateNestedManyWithoutConsultorioInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutConsultorioInput
 }
 
 export type ConsultorioUncheckedCreateWithoutPlantillasEvolucionInput = {
@@ -2981,6 +3051,7 @@ export type ConsultorioUncheckedCreateWithoutPlantillasEvolucionInput = {
   fichaAlertasCampo?: Prisma.FichaAlertaCampoUncheckedCreateNestedManyWithoutConsultorioInput
   gruposEvolucion?: Prisma.GrupoEvolucionUncheckedCreateNestedManyWithoutConsultorioInput
   seriesTurno?: Prisma.SerieTurnoUncheckedCreateNestedManyWithoutConsultorioInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutConsultorioInput
 }
 
 export type ConsultorioCreateOrConnectWithoutPlantillasEvolucionInput = {
@@ -3032,6 +3103,7 @@ export type ConsultorioUpdateWithoutPlantillasEvolucionInput = {
   fichaAlertasCampo?: Prisma.FichaAlertaCampoUpdateManyWithoutConsultorioNestedInput
   gruposEvolucion?: Prisma.GrupoEvolucionUpdateManyWithoutConsultorioNestedInput
   seriesTurno?: Prisma.SerieTurnoUpdateManyWithoutConsultorioNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutConsultorioNestedInput
 }
 
 export type ConsultorioUncheckedUpdateWithoutPlantillasEvolucionInput = {
@@ -3068,6 +3140,7 @@ export type ConsultorioUncheckedUpdateWithoutPlantillasEvolucionInput = {
   fichaAlertasCampo?: Prisma.FichaAlertaCampoUncheckedUpdateManyWithoutConsultorioNestedInput
   gruposEvolucion?: Prisma.GrupoEvolucionUncheckedUpdateManyWithoutConsultorioNestedInput
   seriesTurno?: Prisma.SerieTurnoUncheckedUpdateManyWithoutConsultorioNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutConsultorioNestedInput
 }
 
 export type ConsultorioCreateWithoutFichasInicialesInput = {
@@ -3103,6 +3176,7 @@ export type ConsultorioCreateWithoutFichasInicialesInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionCreateNestedManyWithoutConsultorioInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionCreateNestedManyWithoutConsultorioInput
   seriesTurno?: Prisma.SerieTurnoCreateNestedManyWithoutConsultorioInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutConsultorioInput
 }
 
 export type ConsultorioUncheckedCreateWithoutFichasInicialesInput = {
@@ -3139,6 +3213,7 @@ export type ConsultorioUncheckedCreateWithoutFichasInicialesInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUncheckedCreateNestedManyWithoutConsultorioInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUncheckedCreateNestedManyWithoutConsultorioInput
   seriesTurno?: Prisma.SerieTurnoUncheckedCreateNestedManyWithoutConsultorioInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutConsultorioInput
 }
 
 export type ConsultorioCreateOrConnectWithoutFichasInicialesInput = {
@@ -3190,6 +3265,7 @@ export type ConsultorioUpdateWithoutFichasInicialesInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUpdateManyWithoutConsultorioNestedInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUpdateManyWithoutConsultorioNestedInput
   seriesTurno?: Prisma.SerieTurnoUpdateManyWithoutConsultorioNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutConsultorioNestedInput
 }
 
 export type ConsultorioUncheckedUpdateWithoutFichasInicialesInput = {
@@ -3226,6 +3302,7 @@ export type ConsultorioUncheckedUpdateWithoutFichasInicialesInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUncheckedUpdateManyWithoutConsultorioNestedInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUncheckedUpdateManyWithoutConsultorioNestedInput
   seriesTurno?: Prisma.SerieTurnoUncheckedUpdateManyWithoutConsultorioNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutConsultorioNestedInput
 }
 
 export type ConsultorioCreateWithoutFichaAlertasCampoInput = {
@@ -3261,6 +3338,7 @@ export type ConsultorioCreateWithoutFichaAlertasCampoInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionCreateNestedManyWithoutConsultorioInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionCreateNestedManyWithoutConsultorioInput
   seriesTurno?: Prisma.SerieTurnoCreateNestedManyWithoutConsultorioInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutConsultorioInput
 }
 
 export type ConsultorioUncheckedCreateWithoutFichaAlertasCampoInput = {
@@ -3297,6 +3375,7 @@ export type ConsultorioUncheckedCreateWithoutFichaAlertasCampoInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUncheckedCreateNestedManyWithoutConsultorioInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUncheckedCreateNestedManyWithoutConsultorioInput
   seriesTurno?: Prisma.SerieTurnoUncheckedCreateNestedManyWithoutConsultorioInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutConsultorioInput
 }
 
 export type ConsultorioCreateOrConnectWithoutFichaAlertasCampoInput = {
@@ -3348,6 +3427,7 @@ export type ConsultorioUpdateWithoutFichaAlertasCampoInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUpdateManyWithoutConsultorioNestedInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUpdateManyWithoutConsultorioNestedInput
   seriesTurno?: Prisma.SerieTurnoUpdateManyWithoutConsultorioNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutConsultorioNestedInput
 }
 
 export type ConsultorioUncheckedUpdateWithoutFichaAlertasCampoInput = {
@@ -3384,6 +3464,7 @@ export type ConsultorioUncheckedUpdateWithoutFichaAlertasCampoInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUncheckedUpdateManyWithoutConsultorioNestedInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUncheckedUpdateManyWithoutConsultorioNestedInput
   seriesTurno?: Prisma.SerieTurnoUncheckedUpdateManyWithoutConsultorioNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutConsultorioNestedInput
 }
 
 export type ConsultorioCreateWithoutCatalogoClinicoItemsInput = {
@@ -3419,6 +3500,7 @@ export type ConsultorioCreateWithoutCatalogoClinicoItemsInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionCreateNestedManyWithoutConsultorioInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionCreateNestedManyWithoutConsultorioInput
   seriesTurno?: Prisma.SerieTurnoCreateNestedManyWithoutConsultorioInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutConsultorioInput
 }
 
 export type ConsultorioUncheckedCreateWithoutCatalogoClinicoItemsInput = {
@@ -3455,6 +3537,7 @@ export type ConsultorioUncheckedCreateWithoutCatalogoClinicoItemsInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUncheckedCreateNestedManyWithoutConsultorioInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUncheckedCreateNestedManyWithoutConsultorioInput
   seriesTurno?: Prisma.SerieTurnoUncheckedCreateNestedManyWithoutConsultorioInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutConsultorioInput
 }
 
 export type ConsultorioCreateOrConnectWithoutCatalogoClinicoItemsInput = {
@@ -3506,6 +3589,7 @@ export type ConsultorioUpdateWithoutCatalogoClinicoItemsInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUpdateManyWithoutConsultorioNestedInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUpdateManyWithoutConsultorioNestedInput
   seriesTurno?: Prisma.SerieTurnoUpdateManyWithoutConsultorioNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutConsultorioNestedInput
 }
 
 export type ConsultorioUncheckedUpdateWithoutCatalogoClinicoItemsInput = {
@@ -3542,6 +3626,7 @@ export type ConsultorioUncheckedUpdateWithoutCatalogoClinicoItemsInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUncheckedUpdateManyWithoutConsultorioNestedInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUncheckedUpdateManyWithoutConsultorioNestedInput
   seriesTurno?: Prisma.SerieTurnoUncheckedUpdateManyWithoutConsultorioNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutConsultorioNestedInput
 }
 
 export type ConsultorioCreateWithoutFichaAntecedentesInput = {
@@ -3577,6 +3662,7 @@ export type ConsultorioCreateWithoutFichaAntecedentesInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionCreateNestedManyWithoutConsultorioInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionCreateNestedManyWithoutConsultorioInput
   seriesTurno?: Prisma.SerieTurnoCreateNestedManyWithoutConsultorioInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutConsultorioInput
 }
 
 export type ConsultorioUncheckedCreateWithoutFichaAntecedentesInput = {
@@ -3613,6 +3699,7 @@ export type ConsultorioUncheckedCreateWithoutFichaAntecedentesInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUncheckedCreateNestedManyWithoutConsultorioInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUncheckedCreateNestedManyWithoutConsultorioInput
   seriesTurno?: Prisma.SerieTurnoUncheckedCreateNestedManyWithoutConsultorioInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutConsultorioInput
 }
 
 export type ConsultorioCreateOrConnectWithoutFichaAntecedentesInput = {
@@ -3664,6 +3751,7 @@ export type ConsultorioUpdateWithoutFichaAntecedentesInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUpdateManyWithoutConsultorioNestedInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUpdateManyWithoutConsultorioNestedInput
   seriesTurno?: Prisma.SerieTurnoUpdateManyWithoutConsultorioNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutConsultorioNestedInput
 }
 
 export type ConsultorioUncheckedUpdateWithoutFichaAntecedentesInput = {
@@ -3700,6 +3788,7 @@ export type ConsultorioUncheckedUpdateWithoutFichaAntecedentesInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUncheckedUpdateManyWithoutConsultorioNestedInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUncheckedUpdateManyWithoutConsultorioNestedInput
   seriesTurno?: Prisma.SerieTurnoUncheckedUpdateManyWithoutConsultorioNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutConsultorioNestedInput
 }
 
 export type ConsultorioCreateWithoutFichaAlergiasInput = {
@@ -3735,6 +3824,7 @@ export type ConsultorioCreateWithoutFichaAlergiasInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionCreateNestedManyWithoutConsultorioInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionCreateNestedManyWithoutConsultorioInput
   seriesTurno?: Prisma.SerieTurnoCreateNestedManyWithoutConsultorioInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutConsultorioInput
 }
 
 export type ConsultorioUncheckedCreateWithoutFichaAlergiasInput = {
@@ -3771,6 +3861,7 @@ export type ConsultorioUncheckedCreateWithoutFichaAlergiasInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUncheckedCreateNestedManyWithoutConsultorioInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUncheckedCreateNestedManyWithoutConsultorioInput
   seriesTurno?: Prisma.SerieTurnoUncheckedCreateNestedManyWithoutConsultorioInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutConsultorioInput
 }
 
 export type ConsultorioCreateOrConnectWithoutFichaAlergiasInput = {
@@ -3822,6 +3913,7 @@ export type ConsultorioUpdateWithoutFichaAlergiasInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUpdateManyWithoutConsultorioNestedInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUpdateManyWithoutConsultorioNestedInput
   seriesTurno?: Prisma.SerieTurnoUpdateManyWithoutConsultorioNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutConsultorioNestedInput
 }
 
 export type ConsultorioUncheckedUpdateWithoutFichaAlergiasInput = {
@@ -3858,6 +3950,7 @@ export type ConsultorioUncheckedUpdateWithoutFichaAlergiasInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUncheckedUpdateManyWithoutConsultorioNestedInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUncheckedUpdateManyWithoutConsultorioNestedInput
   seriesTurno?: Prisma.SerieTurnoUncheckedUpdateManyWithoutConsultorioNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutConsultorioNestedInput
 }
 
 export type ConsultorioCreateWithoutFichaMedicacionesInput = {
@@ -3893,6 +3986,7 @@ export type ConsultorioCreateWithoutFichaMedicacionesInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionCreateNestedManyWithoutConsultorioInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionCreateNestedManyWithoutConsultorioInput
   seriesTurno?: Prisma.SerieTurnoCreateNestedManyWithoutConsultorioInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutConsultorioInput
 }
 
 export type ConsultorioUncheckedCreateWithoutFichaMedicacionesInput = {
@@ -3929,6 +4023,7 @@ export type ConsultorioUncheckedCreateWithoutFichaMedicacionesInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUncheckedCreateNestedManyWithoutConsultorioInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUncheckedCreateNestedManyWithoutConsultorioInput
   seriesTurno?: Prisma.SerieTurnoUncheckedCreateNestedManyWithoutConsultorioInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutConsultorioInput
 }
 
 export type ConsultorioCreateOrConnectWithoutFichaMedicacionesInput = {
@@ -3980,6 +4075,7 @@ export type ConsultorioUpdateWithoutFichaMedicacionesInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUpdateManyWithoutConsultorioNestedInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUpdateManyWithoutConsultorioNestedInput
   seriesTurno?: Prisma.SerieTurnoUpdateManyWithoutConsultorioNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutConsultorioNestedInput
 }
 
 export type ConsultorioUncheckedUpdateWithoutFichaMedicacionesInput = {
@@ -4016,6 +4112,7 @@ export type ConsultorioUncheckedUpdateWithoutFichaMedicacionesInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUncheckedUpdateManyWithoutConsultorioNestedInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUncheckedUpdateManyWithoutConsultorioNestedInput
   seriesTurno?: Prisma.SerieTurnoUncheckedUpdateManyWithoutConsultorioNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutConsultorioNestedInput
 }
 
 export type ConsultorioCreateWithoutFichaEstudiosInput = {
@@ -4051,6 +4148,7 @@ export type ConsultorioCreateWithoutFichaEstudiosInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionCreateNestedManyWithoutConsultorioInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionCreateNestedManyWithoutConsultorioInput
   seriesTurno?: Prisma.SerieTurnoCreateNestedManyWithoutConsultorioInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutConsultorioInput
 }
 
 export type ConsultorioUncheckedCreateWithoutFichaEstudiosInput = {
@@ -4087,6 +4185,7 @@ export type ConsultorioUncheckedCreateWithoutFichaEstudiosInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUncheckedCreateNestedManyWithoutConsultorioInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUncheckedCreateNestedManyWithoutConsultorioInput
   seriesTurno?: Prisma.SerieTurnoUncheckedCreateNestedManyWithoutConsultorioInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutConsultorioInput
 }
 
 export type ConsultorioCreateOrConnectWithoutFichaEstudiosInput = {
@@ -4138,6 +4237,7 @@ export type ConsultorioUpdateWithoutFichaEstudiosInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUpdateManyWithoutConsultorioNestedInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUpdateManyWithoutConsultorioNestedInput
   seriesTurno?: Prisma.SerieTurnoUpdateManyWithoutConsultorioNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutConsultorioNestedInput
 }
 
 export type ConsultorioUncheckedUpdateWithoutFichaEstudiosInput = {
@@ -4174,6 +4274,7 @@ export type ConsultorioUncheckedUpdateWithoutFichaEstudiosInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUncheckedUpdateManyWithoutConsultorioNestedInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUncheckedUpdateManyWithoutConsultorioNestedInput
   seriesTurno?: Prisma.SerieTurnoUncheckedUpdateManyWithoutConsultorioNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutConsultorioNestedInput
 }
 
 export type ConsultorioCreateWithoutFichaSeccionesEstadoInput = {
@@ -4209,6 +4310,7 @@ export type ConsultorioCreateWithoutFichaSeccionesEstadoInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionCreateNestedManyWithoutConsultorioInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionCreateNestedManyWithoutConsultorioInput
   seriesTurno?: Prisma.SerieTurnoCreateNestedManyWithoutConsultorioInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutConsultorioInput
 }
 
 export type ConsultorioUncheckedCreateWithoutFichaSeccionesEstadoInput = {
@@ -4245,6 +4347,7 @@ export type ConsultorioUncheckedCreateWithoutFichaSeccionesEstadoInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUncheckedCreateNestedManyWithoutConsultorioInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUncheckedCreateNestedManyWithoutConsultorioInput
   seriesTurno?: Prisma.SerieTurnoUncheckedCreateNestedManyWithoutConsultorioInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutConsultorioInput
 }
 
 export type ConsultorioCreateOrConnectWithoutFichaSeccionesEstadoInput = {
@@ -4296,6 +4399,7 @@ export type ConsultorioUpdateWithoutFichaSeccionesEstadoInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUpdateManyWithoutConsultorioNestedInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUpdateManyWithoutConsultorioNestedInput
   seriesTurno?: Prisma.SerieTurnoUpdateManyWithoutConsultorioNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutConsultorioNestedInput
 }
 
 export type ConsultorioUncheckedUpdateWithoutFichaSeccionesEstadoInput = {
@@ -4332,6 +4436,169 @@ export type ConsultorioUncheckedUpdateWithoutFichaSeccionesEstadoInput = {
   gruposEvolucion?: Prisma.GrupoEvolucionUncheckedUpdateManyWithoutConsultorioNestedInput
   plantillasEvolucion?: Prisma.PlantillaEvolucionUncheckedUpdateManyWithoutConsultorioNestedInput
   seriesTurno?: Prisma.SerieTurnoUncheckedUpdateManyWithoutConsultorioNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutConsultorioNestedInput
+}
+
+export type ConsultorioCreateWithoutNotificacionesWhatsappInput = {
+  nombre: string
+  slug: string
+  email?: string | null
+  telefono?: string | null
+  direccion?: string | null
+  ciudad?: string | null
+  provincia?: string | null
+  zonaHoraria?: string
+  diasCortePack?: number
+  activo?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  pacientes?: Prisma.PacienteCreateNestedManyWithoutConsultorioInput
+  profesionales?: Prisma.ProfesionalCreateNestedManyWithoutConsultorioInput
+  especialidades?: Prisma.EspecialidadCreateNestedManyWithoutConsultorioInput
+  obrasSociales?: Prisma.ObraSocialCreateNestedManyWithoutConsultorioInput
+  turnos?: Prisma.TurnoCreateNestedManyWithoutConsultorioInput
+  evoluciones?: Prisma.EvolucionCreateNestedManyWithoutConsultorioInput
+  profesionalEspecialidades?: Prisma.ProfesionalEspecialidadCreateNestedManyWithoutConsultorioInput
+  usuarios?: Prisma.UsuarioCreateNestedManyWithoutConsultorioInput
+  fichasIniciales?: Prisma.FichaInicialCreateNestedManyWithoutConsultorioInput
+  fichaAntecedentes?: Prisma.FichaAntecedenteCreateNestedManyWithoutConsultorioInput
+  fichaAlergias?: Prisma.FichaAlergiaCreateNestedManyWithoutConsultorioInput
+  fichaMedicaciones?: Prisma.FichaMedicacionCreateNestedManyWithoutConsultorioInput
+  fichaEstudios?: Prisma.FichaEstudioComplementarioCreateNestedManyWithoutConsultorioInput
+  fichaSeccionesEstado?: Prisma.FichaSeccionEstadoCreateNestedManyWithoutConsultorioInput
+  catalogoClinicoItems?: Prisma.CatalogoClinicoItemCreateNestedManyWithoutConsultorioInput
+  especialidadesOcultas?: Prisma.ConsultorioEspecialidadOcultaCreateNestedManyWithoutConsultorioInput
+  obrasSocialesOcultas?: Prisma.ConsultorioObraSocialOcultaCreateNestedManyWithoutConsultorioInput
+  fichaAlertasCampo?: Prisma.FichaAlertaCampoCreateNestedManyWithoutConsultorioInput
+  gruposEvolucion?: Prisma.GrupoEvolucionCreateNestedManyWithoutConsultorioInput
+  plantillasEvolucion?: Prisma.PlantillaEvolucionCreateNestedManyWithoutConsultorioInput
+  seriesTurno?: Prisma.SerieTurnoCreateNestedManyWithoutConsultorioInput
+}
+
+export type ConsultorioUncheckedCreateWithoutNotificacionesWhatsappInput = {
+  id?: number
+  nombre: string
+  slug: string
+  email?: string | null
+  telefono?: string | null
+  direccion?: string | null
+  ciudad?: string | null
+  provincia?: string | null
+  zonaHoraria?: string
+  diasCortePack?: number
+  activo?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  pacientes?: Prisma.PacienteUncheckedCreateNestedManyWithoutConsultorioInput
+  profesionales?: Prisma.ProfesionalUncheckedCreateNestedManyWithoutConsultorioInput
+  especialidades?: Prisma.EspecialidadUncheckedCreateNestedManyWithoutConsultorioInput
+  obrasSociales?: Prisma.ObraSocialUncheckedCreateNestedManyWithoutConsultorioInput
+  turnos?: Prisma.TurnoUncheckedCreateNestedManyWithoutConsultorioInput
+  evoluciones?: Prisma.EvolucionUncheckedCreateNestedManyWithoutConsultorioInput
+  profesionalEspecialidades?: Prisma.ProfesionalEspecialidadUncheckedCreateNestedManyWithoutConsultorioInput
+  usuarios?: Prisma.UsuarioUncheckedCreateNestedManyWithoutConsultorioInput
+  fichasIniciales?: Prisma.FichaInicialUncheckedCreateNestedManyWithoutConsultorioInput
+  fichaAntecedentes?: Prisma.FichaAntecedenteUncheckedCreateNestedManyWithoutConsultorioInput
+  fichaAlergias?: Prisma.FichaAlergiaUncheckedCreateNestedManyWithoutConsultorioInput
+  fichaMedicaciones?: Prisma.FichaMedicacionUncheckedCreateNestedManyWithoutConsultorioInput
+  fichaEstudios?: Prisma.FichaEstudioComplementarioUncheckedCreateNestedManyWithoutConsultorioInput
+  fichaSeccionesEstado?: Prisma.FichaSeccionEstadoUncheckedCreateNestedManyWithoutConsultorioInput
+  catalogoClinicoItems?: Prisma.CatalogoClinicoItemUncheckedCreateNestedManyWithoutConsultorioInput
+  especialidadesOcultas?: Prisma.ConsultorioEspecialidadOcultaUncheckedCreateNestedManyWithoutConsultorioInput
+  obrasSocialesOcultas?: Prisma.ConsultorioObraSocialOcultaUncheckedCreateNestedManyWithoutConsultorioInput
+  fichaAlertasCampo?: Prisma.FichaAlertaCampoUncheckedCreateNestedManyWithoutConsultorioInput
+  gruposEvolucion?: Prisma.GrupoEvolucionUncheckedCreateNestedManyWithoutConsultorioInput
+  plantillasEvolucion?: Prisma.PlantillaEvolucionUncheckedCreateNestedManyWithoutConsultorioInput
+  seriesTurno?: Prisma.SerieTurnoUncheckedCreateNestedManyWithoutConsultorioInput
+}
+
+export type ConsultorioCreateOrConnectWithoutNotificacionesWhatsappInput = {
+  where: Prisma.ConsultorioWhereUniqueInput
+  create: Prisma.XOR<Prisma.ConsultorioCreateWithoutNotificacionesWhatsappInput, Prisma.ConsultorioUncheckedCreateWithoutNotificacionesWhatsappInput>
+}
+
+export type ConsultorioUpsertWithoutNotificacionesWhatsappInput = {
+  update: Prisma.XOR<Prisma.ConsultorioUpdateWithoutNotificacionesWhatsappInput, Prisma.ConsultorioUncheckedUpdateWithoutNotificacionesWhatsappInput>
+  create: Prisma.XOR<Prisma.ConsultorioCreateWithoutNotificacionesWhatsappInput, Prisma.ConsultorioUncheckedCreateWithoutNotificacionesWhatsappInput>
+  where?: Prisma.ConsultorioWhereInput
+}
+
+export type ConsultorioUpdateToOneWithWhereWithoutNotificacionesWhatsappInput = {
+  where?: Prisma.ConsultorioWhereInput
+  data: Prisma.XOR<Prisma.ConsultorioUpdateWithoutNotificacionesWhatsappInput, Prisma.ConsultorioUncheckedUpdateWithoutNotificacionesWhatsappInput>
+}
+
+export type ConsultorioUpdateWithoutNotificacionesWhatsappInput = {
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  direccion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ciudad?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provincia?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  zonaHoraria?: Prisma.StringFieldUpdateOperationsInput | string
+  diasCortePack?: Prisma.IntFieldUpdateOperationsInput | number
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pacientes?: Prisma.PacienteUpdateManyWithoutConsultorioNestedInput
+  profesionales?: Prisma.ProfesionalUpdateManyWithoutConsultorioNestedInput
+  especialidades?: Prisma.EspecialidadUpdateManyWithoutConsultorioNestedInput
+  obrasSociales?: Prisma.ObraSocialUpdateManyWithoutConsultorioNestedInput
+  turnos?: Prisma.TurnoUpdateManyWithoutConsultorioNestedInput
+  evoluciones?: Prisma.EvolucionUpdateManyWithoutConsultorioNestedInput
+  profesionalEspecialidades?: Prisma.ProfesionalEspecialidadUpdateManyWithoutConsultorioNestedInput
+  usuarios?: Prisma.UsuarioUpdateManyWithoutConsultorioNestedInput
+  fichasIniciales?: Prisma.FichaInicialUpdateManyWithoutConsultorioNestedInput
+  fichaAntecedentes?: Prisma.FichaAntecedenteUpdateManyWithoutConsultorioNestedInput
+  fichaAlergias?: Prisma.FichaAlergiaUpdateManyWithoutConsultorioNestedInput
+  fichaMedicaciones?: Prisma.FichaMedicacionUpdateManyWithoutConsultorioNestedInput
+  fichaEstudios?: Prisma.FichaEstudioComplementarioUpdateManyWithoutConsultorioNestedInput
+  fichaSeccionesEstado?: Prisma.FichaSeccionEstadoUpdateManyWithoutConsultorioNestedInput
+  catalogoClinicoItems?: Prisma.CatalogoClinicoItemUpdateManyWithoutConsultorioNestedInput
+  especialidadesOcultas?: Prisma.ConsultorioEspecialidadOcultaUpdateManyWithoutConsultorioNestedInput
+  obrasSocialesOcultas?: Prisma.ConsultorioObraSocialOcultaUpdateManyWithoutConsultorioNestedInput
+  fichaAlertasCampo?: Prisma.FichaAlertaCampoUpdateManyWithoutConsultorioNestedInput
+  gruposEvolucion?: Prisma.GrupoEvolucionUpdateManyWithoutConsultorioNestedInput
+  plantillasEvolucion?: Prisma.PlantillaEvolucionUpdateManyWithoutConsultorioNestedInput
+  seriesTurno?: Prisma.SerieTurnoUpdateManyWithoutConsultorioNestedInput
+}
+
+export type ConsultorioUncheckedUpdateWithoutNotificacionesWhatsappInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  direccion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ciudad?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provincia?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  zonaHoraria?: Prisma.StringFieldUpdateOperationsInput | string
+  diasCortePack?: Prisma.IntFieldUpdateOperationsInput | number
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pacientes?: Prisma.PacienteUncheckedUpdateManyWithoutConsultorioNestedInput
+  profesionales?: Prisma.ProfesionalUncheckedUpdateManyWithoutConsultorioNestedInput
+  especialidades?: Prisma.EspecialidadUncheckedUpdateManyWithoutConsultorioNestedInput
+  obrasSociales?: Prisma.ObraSocialUncheckedUpdateManyWithoutConsultorioNestedInput
+  turnos?: Prisma.TurnoUncheckedUpdateManyWithoutConsultorioNestedInput
+  evoluciones?: Prisma.EvolucionUncheckedUpdateManyWithoutConsultorioNestedInput
+  profesionalEspecialidades?: Prisma.ProfesionalEspecialidadUncheckedUpdateManyWithoutConsultorioNestedInput
+  usuarios?: Prisma.UsuarioUncheckedUpdateManyWithoutConsultorioNestedInput
+  fichasIniciales?: Prisma.FichaInicialUncheckedUpdateManyWithoutConsultorioNestedInput
+  fichaAntecedentes?: Prisma.FichaAntecedenteUncheckedUpdateManyWithoutConsultorioNestedInput
+  fichaAlergias?: Prisma.FichaAlergiaUncheckedUpdateManyWithoutConsultorioNestedInput
+  fichaMedicaciones?: Prisma.FichaMedicacionUncheckedUpdateManyWithoutConsultorioNestedInput
+  fichaEstudios?: Prisma.FichaEstudioComplementarioUncheckedUpdateManyWithoutConsultorioNestedInput
+  fichaSeccionesEstado?: Prisma.FichaSeccionEstadoUncheckedUpdateManyWithoutConsultorioNestedInput
+  catalogoClinicoItems?: Prisma.CatalogoClinicoItemUncheckedUpdateManyWithoutConsultorioNestedInput
+  especialidadesOcultas?: Prisma.ConsultorioEspecialidadOcultaUncheckedUpdateManyWithoutConsultorioNestedInput
+  obrasSocialesOcultas?: Prisma.ConsultorioObraSocialOcultaUncheckedUpdateManyWithoutConsultorioNestedInput
+  fichaAlertasCampo?: Prisma.FichaAlertaCampoUncheckedUpdateManyWithoutConsultorioNestedInput
+  gruposEvolucion?: Prisma.GrupoEvolucionUncheckedUpdateManyWithoutConsultorioNestedInput
+  plantillasEvolucion?: Prisma.PlantillaEvolucionUncheckedUpdateManyWithoutConsultorioNestedInput
+  seriesTurno?: Prisma.SerieTurnoUncheckedUpdateManyWithoutConsultorioNestedInput
 }
 
 
@@ -4361,6 +4628,7 @@ export type ConsultorioCountOutputType = {
   gruposEvolucion: number
   plantillasEvolucion: number
   seriesTurno: number
+  notificacionesWhatsapp: number
 }
 
 export type ConsultorioCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -4385,6 +4653,7 @@ export type ConsultorioCountOutputTypeSelect<ExtArgs extends runtime.Types.Exten
   gruposEvolucion?: boolean | ConsultorioCountOutputTypeCountGruposEvolucionArgs
   plantillasEvolucion?: boolean | ConsultorioCountOutputTypeCountPlantillasEvolucionArgs
   seriesTurno?: boolean | ConsultorioCountOutputTypeCountSeriesTurnoArgs
+  notificacionesWhatsapp?: boolean | ConsultorioCountOutputTypeCountNotificacionesWhatsappArgs
 }
 
 /**
@@ -4544,6 +4813,13 @@ export type ConsultorioCountOutputTypeCountSeriesTurnoArgs<ExtArgs extends runti
   where?: Prisma.SerieTurnoWhereInput
 }
 
+/**
+ * ConsultorioCountOutputType without action
+ */
+export type ConsultorioCountOutputTypeCountNotificacionesWhatsappArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.NotificacionWhatsappWhereInput
+}
+
 
 export type ConsultorioSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -4580,6 +4856,7 @@ export type ConsultorioSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   gruposEvolucion?: boolean | Prisma.Consultorio$gruposEvolucionArgs<ExtArgs>
   plantillasEvolucion?: boolean | Prisma.Consultorio$plantillasEvolucionArgs<ExtArgs>
   seriesTurno?: boolean | Prisma.Consultorio$seriesTurnoArgs<ExtArgs>
+  notificacionesWhatsapp?: boolean | Prisma.Consultorio$notificacionesWhatsappArgs<ExtArgs>
   _count?: boolean | Prisma.ConsultorioCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["consultorio"]>
 
@@ -4624,6 +4901,7 @@ export type ConsultorioInclude<ExtArgs extends runtime.Types.Extensions.Internal
   gruposEvolucion?: boolean | Prisma.Consultorio$gruposEvolucionArgs<ExtArgs>
   plantillasEvolucion?: boolean | Prisma.Consultorio$plantillasEvolucionArgs<ExtArgs>
   seriesTurno?: boolean | Prisma.Consultorio$seriesTurnoArgs<ExtArgs>
+  notificacionesWhatsapp?: boolean | Prisma.Consultorio$notificacionesWhatsappArgs<ExtArgs>
   _count?: boolean | Prisma.ConsultorioCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -4651,6 +4929,7 @@ export type $ConsultorioPayload<ExtArgs extends runtime.Types.Extensions.Interna
     gruposEvolucion: Prisma.$GrupoEvolucionPayload<ExtArgs>[]
     plantillasEvolucion: Prisma.$PlantillaEvolucionPayload<ExtArgs>[]
     seriesTurno: Prisma.$SerieTurnoPayload<ExtArgs>[]
+    notificacionesWhatsapp: Prisma.$NotificacionWhatsappPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -5027,6 +5306,7 @@ export interface Prisma__ConsultorioClient<T, Null = never, ExtArgs extends runt
   gruposEvolucion<T extends Prisma.Consultorio$gruposEvolucionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Consultorio$gruposEvolucionArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GrupoEvolucionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   plantillasEvolucion<T extends Prisma.Consultorio$plantillasEvolucionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Consultorio$plantillasEvolucionArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlantillaEvolucionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   seriesTurno<T extends Prisma.Consultorio$seriesTurnoArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Consultorio$seriesTurnoArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SerieTurnoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  notificacionesWhatsapp<T extends Prisma.Consultorio$notificacionesWhatsappArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Consultorio$notificacionesWhatsappArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificacionWhatsappPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -5918,6 +6198,30 @@ export type Consultorio$seriesTurnoArgs<ExtArgs extends runtime.Types.Extensions
   take?: number
   skip?: number
   distinct?: Prisma.SerieTurnoScalarFieldEnum | Prisma.SerieTurnoScalarFieldEnum[]
+}
+
+/**
+ * Consultorio.notificacionesWhatsapp
+ */
+export type Consultorio$notificacionesWhatsappArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the NotificacionWhatsapp
+   */
+  select?: Prisma.NotificacionWhatsappSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the NotificacionWhatsapp
+   */
+  omit?: Prisma.NotificacionWhatsappOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NotificacionWhatsappInclude<ExtArgs> | null
+  where?: Prisma.NotificacionWhatsappWhereInput
+  orderBy?: Prisma.NotificacionWhatsappOrderByWithRelationInput | Prisma.NotificacionWhatsappOrderByWithRelationInput[]
+  cursor?: Prisma.NotificacionWhatsappWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.NotificacionWhatsappScalarFieldEnum | Prisma.NotificacionWhatsappScalarFieldEnum[]
 }
 
 /**

@@ -506,6 +506,12 @@ Es fundamental que un paciente o consultorio no pueda acceder a información de 
 
 ---
 
+## Notificaciones por WhatsApp
+
+Avisos de reserva, cancelación y recordatorios 24 h / 2 h por WhatsApp Cloud API, apagados por defecto. Se detectan a partir del estado vigente del turno, sin cambiar ninguna regla de turnos. Ver "Notificaciones de turnos por WhatsApp" en `docs/architecture.md`.
+
+---
+
 ## Multi-consultorio y privacidad
 
 Kineq será usado por múltiples consultorios, centros o instituciones.
