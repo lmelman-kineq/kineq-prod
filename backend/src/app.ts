@@ -49,6 +49,17 @@ function filtroActivo(req: Request): { activo?: boolean } {
 // pertenece al consultorio". Centralizado para que las cuatro rutas que
 // asignan especialidad (Crear/Editar Profesional, Crear/Editar Turno) usen
 // siempre el mismo criterio.
+// Un usuario PROFESIONAL solo agenda con las especialidades asignadas a su
+// propio Profesional (ProfesionalEspecialidad del mismo consultorio).
+// Administración/Recepción/Supervisor no pasan por acá: pueden usar cualquier
+// especialidad del consultorio, para que un profesional sin especialidades
+// configuradas no bloquee la agenda (el frontend igual les ofrece primero las
+// del profesional elegido).
+async function especialidadNoAsignadaAlProfesional(consultorioId: number, profesionalId: number, especialidadId: number): Promise<boolean> {
+  const asignada = await prisma.profesionalEspecialidad.findFirst({ where: { consultorioId, profesionalId, especialidadId } })
+  return !asignada
+}
+
 async function especialidadesInvalidasParaConsultorio(especialidadIds: number[], consultorioId: number): Promise<boolean> {
   if (especialidadIds.length === 0) return false
   const validas = await prisma.especialidad.count({
@@ -1048,10 +1059,12 @@ app.post('/api/turnos', requireRole(...ADMIN_DATA_ROLES), async (req, res) => {
       if (!obra) return res.status(404).json({ error: 'obra social not found in consultorio' })
     }
 
-    // La especialidad del turno ya no exige que el profesional la tenga
-    // asignada en su ficha: Profesional↔Especialidad es solo organización/
-    // filtros/configuración, nunca una restricción de agenda. Las únicas
-    // validaciones que quedan son consultorio/aislamiento (arriba).
+    // Para Administración/Recepción/Supervisor la especialidad no exige estar
+    // asignada al profesional (ver especialidadNoAsignadaAlProfesional); un
+    // PROFESIONAL solo puede usar las suyas.
+    if (req.usuario!.rol === RolUsuario.PROFESIONAL && await especialidadNoAsignadaAlProfesional(consultorioId, profesionalId, Number(especialidadId))) {
+      return res.status(403).json({ error: 'Solo podés usar las especialidades asignadas a tu profesional. Un administrador puede asignarlas en Configuración → Profesionales.' })
+    }
 
     let resolvedGrupoId: number | null = null
     if (grupoId) {
@@ -1117,6 +1130,14 @@ app.patch(
 
       if (payload.especialidadId !== undefined && await especialidadesInvalidasParaConsultorio([Number(payload.especialidadId)], consultorioId)) {
         return res.status(404).json({ error: 'especialidad not found in consultorio' })
+      }
+      // Conservar la especialidad que el turno ya tenía siempre se permite
+      // (turnos viejos); cambiarla, solo a una asignada.
+      if (
+        esProfesional && payload.especialidadId !== undefined && Number(payload.especialidadId) !== turno.especialidadId
+        && await especialidadNoAsignadaAlProfesional(consultorioId, turno.profesionalId, Number(payload.especialidadId))
+      ) {
+        return res.status(403).json({ error: 'Solo podés usar las especialidades asignadas a tu profesional. Un administrador puede asignarlas en Configuración → Profesionales.' })
       }
 
       if (payload.monto !== undefined && payload.monto !== null && (typeof payload.monto !== 'number' || payload.monto < 0)) {
@@ -1321,6 +1342,9 @@ app.post('/api/turnos/serie', requireRole(...ADMIN_DATA_ROLES), async (req, res)
     if (await especialidadesInvalidasParaConsultorio([Number(especialidadId)], consultorioId)) {
       return res.status(404).json({ error: 'especialidad not found in consultorio' })
     }
+    if (req.usuario!.rol === RolUsuario.PROFESIONAL && await especialidadNoAsignadaAlProfesional(consultorioId, profesionalId, Number(especialidadId))) {
+      return res.status(403).json({ error: 'Solo podés usar las especialidades asignadas a tu profesional. Un administrador puede asignarlas en Configuración → Profesionales.' })
+    }
 
     if (obraSocialId) {
       const obra = await prisma.obraSocial.findFirst({ where: { id: obraSocialId, consultorioId } })
@@ -1464,7 +1488,9 @@ app.patch('/api/turnos/:turnoId/serie', requireRole(...ADMIN_DATA_ROLES), async 
     if (esProfesional) {
       const profesionalIdVinculado = await requireProfesionalVinculado(req, res)
       if (profesionalIdVinculado === null) return
-      if (anchor.profesionalId !== profesionalIdVinculado) {
+      // Todos los turnos alcanzados, no solo el ancla: una ocurrencia de la
+      // serie pudo haberse reasignado a otro profesional.
+      if (!siguientes.every((t) => t.profesionalId === profesionalIdVinculado)) {
         return res.status(403).json({ error: 'No podés modificar turnos de otro profesional' })
       }
     }
@@ -1495,6 +1521,12 @@ app.patch('/api/turnos/:turnoId/serie', requireRole(...ADMIN_DATA_ROLES), async 
     }
     if (payload.especialidadId !== undefined && await especialidadesInvalidasParaConsultorio([Number(payload.especialidadId)], consultorioId)) {
       return res.status(404).json({ error: 'especialidad not found in consultorio' })
+    }
+    if (
+      esProfesional && payload.especialidadId !== undefined && Number(payload.especialidadId) !== anchor.especialidadId
+      && await especialidadNoAsignadaAlProfesional(consultorioId, anchor.profesionalId, Number(payload.especialidadId))
+    ) {
+      return res.status(403).json({ error: 'Solo podés usar las especialidades asignadas a tu profesional. Un administrador puede asignarlas en Configuración → Profesionales.' })
     }
     if (payload.obraSocialId) {
       const obra = await prisma.obraSocial.findFirst({ where: { id: payload.obraSocialId, consultorioId } })
@@ -1610,7 +1642,7 @@ app.delete('/api/turnos/:turnoId/serie', requireRole(...ADMIN_DATA_ROLES), async
     if (req.usuario!.rol === RolUsuario.PROFESIONAL) {
       const profesionalIdVinculado = await requireProfesionalVinculado(req, res)
       if (profesionalIdVinculado === null) return
-      if (anchor.profesionalId !== profesionalIdVinculado) {
+      if (!siguientes.every((t) => t.profesionalId === profesionalIdVinculado)) {
         return res.status(403).json({ error: 'No podés eliminar turnos de otro profesional' })
       }
     }

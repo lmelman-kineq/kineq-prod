@@ -36,7 +36,7 @@ type PatientDetailPageProps = {
   patientSocialWorkById: Record<number, string | null>
   refreshKey: number
   onBack: () => void
-  onNewTurno?: (patientId: number) => void
+  onNewTurno?: (patient: { id: number; displayName: string }) => void
   onEditTurno?: (turno: Turno) => void
   onRequestConfirm: (dialog: ConfirmDialogOptions) => void
   // Contexto de sesión: cuando se entra desde un turno (Iniciar/Continuar
@@ -997,7 +997,7 @@ export default function PatientDetailPage({
             </button>
           ) : null}
           {onNewTurno ? (
-            <button type="button" className="new-turn-button new-turn-button--row" onClick={() => onNewTurno(patient.id)}>
+            <button type="button" className="new-turn-button new-turn-button--row" onClick={() => onNewTurno({ id: patient.id, displayName: patientFullName(patient) })}>
               <span className="label-full">Nuevo turno</span>
               <span className="label-compact">+ Turno</span>
             </button>

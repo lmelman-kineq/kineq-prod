@@ -45,6 +45,7 @@ import { getWeekDates, getMonthGridDates, getYearMonths, navigateDate, type Cale
 import { useIsMobile } from './hooks/useIsMobile'
 import { useSwipeNavigation } from './hooks/useSwipeNavigation'
 import { useFeriados } from './hooks/useFeriados'
+import { especialidadAjustada, especialidadesPermitidas } from './utils/turnoEspecialidades'
 
 const CALENDAR_VIEW_STORAGE_KEY = 'kineq-calendar-view'
 const CALENDAR_VIEW_TITLES: Record<CalendarView, string> = {
@@ -682,6 +683,11 @@ const ROL_LABELS: Record<string, string> = {
 
 function Dashboard() {
   const { user, logout, refreshUser } = useAuth()
+  const esRolProfesional = user?.rol === 'PROFESIONAL'
+  // Un PROFESIONAL solo modifica sus propios turnos (el backend es la
+  // autoridad; esto evita mostrar acciones que después fallarían con 403).
+  const puedeModificarTurno = (turno: { professionalId?: number | null }) =>
+    !esRolProfesional || (turno.professionalId != null && turno.professionalId === user?.profesionalId)
   const [activePage, setActivePage] = useState<AppPage>('home')
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   // Sidebar comprimida a solo íconos (desktop): en vez de tooltips CSS
@@ -776,6 +782,7 @@ function Dashboard() {
   const [turnosState, setTurnosState] = useState<Turno[]>([])
   const [pacientesState, setPacientesState] = useState<{id:number;displayName:string}[]>([])
   const [profesionalesState, setProfesionalesState] = useState<{id:number;displayName:string}[]>([])
+  const [especialidadesPorProfesional, setEspecialidadesPorProfesional] = useState<Record<number, number[]>>({})
   // Diagnósticos del paciente elegido en el turno que esté abierto (nuevo o
   // edición) — para el selector "Sesión X de Y" en TurnoFormFields. Solo se
   // ofrece a roles con acceso clínico (mismo gate que Evoluciones/Ficha
@@ -1008,6 +1015,14 @@ function Dashboard() {
             id: profesional.id,
             displayName: professionalName(profesional),
           })),
+        )
+        setEspecialidadesPorProfesional(
+          Object.fromEntries(
+            profesionales.map((profesional: Profesional) => [
+              profesional.id,
+              (profesional.especialidades ?? []).map((asignada) => asignada.especialidadId),
+            ]),
+          ),
         )
         setSpecialtiesState(
           especialidades.map((especialidad: Especialidad, index: number) => ({
@@ -1264,7 +1279,7 @@ function Dashboard() {
     event.preventDefault()
 
     const turno = turnosState.find((item) => item.id === turnoId)
-    if (!turno) return
+    if (!turno || !puedeModificarTurno(turno)) return
 
     draggingRef.current = {
       id: turnoId,
@@ -1358,7 +1373,7 @@ function Dashboard() {
     const armDrag = () => {
       longPressTimerRef.current = null
       const turno = turnosState.find((item) => item.id === turnoId)
-      if (!turno) return
+      if (!turno || !puedeModificarTurno(turno)) return
       setDragActiveTurnoId(turnoId)
       draggingRef.current = {
         id: turnoId,
@@ -1450,16 +1465,41 @@ function Dashboard() {
     document.addEventListener('touchcancel', onEnd)
   }
 
-  const openNewTurnoModal = (prefillDate?: string, prefillTime?: string, prefillPatientId?: number) => {
+  // Especialidades ofrecidas para el profesional del formulario (ver
+  // utils/turnoEspecialidades.ts). Al cambiar de profesional, la especialidad
+  // elegida se ajusta para no quedar una que ese profesional no tiene.
+  const especialidadesDelTurno = (form: TurnoFormValue) =>
+    especialidadesPermitidas(
+      specialtiesState,
+      form.professionalId != null ? especialidadesPorProfesional[form.professionalId] : undefined,
+      esRolProfesional,
+      form.specialtyId,
+    )
+  const conEspecialidadCoherente = (prev: TurnoFormValue | null, next: TurnoFormValue): TurnoFormValue => {
+    if (!prev || prev.professionalId === next.professionalId || next.professionalId == null) return next
+    const permitidas = especialidadesPermitidas(specialtiesState, especialidadesPorProfesional[next.professionalId], esRolProfesional)
+    return { ...next, specialtyId: especialidadAjustada(permitidas, next.specialtyId) }
+  }
+
+  // `prefillPatient` (desde la ficha del paciente) se agrega a la lista del
+  // selector si no está: esa lista se carga al iniciar sesión y no incluye
+  // pacientes creados después, que si no aparecían con el campo vacío.
+  const openNewTurnoModal = (prefillDate?: string, prefillTime?: string, prefillPatient?: { id: number; displayName: string }) => {
+    if (prefillPatient) {
+      setPacientesState((s) => (s.some((p) => p.id === prefillPatient.id) ? s : [...s, prefillPatient]))
+    }
+    const profesionalInicial = esRolProfesional ? user?.profesionalId ?? null : null
     setShowNewTurno(true)
     setNewTurnoExpanded(false)
     setNewTurnoSubmitAttempted(false)
     setNewTurnoForm({
       date: prefillDate ?? (activePage === 'turnos' ? formatDate(new Date()) : selectedDate),
       time: prefillTime ?? '09:00',
-      patientId: prefillPatientId ?? null,
-      professionalId: user?.rol === 'PROFESIONAL' ? user.profesionalId ?? null : null,
-      specialtyId: specialtiesState[0]?.id ?? 0,
+      patientId: prefillPatient?.id ?? null,
+      professionalId: profesionalInicial,
+      specialtyId: profesionalInicial != null
+        ? especialidadAjustada(especialidadesPermitidas(specialtiesState, especialidadesPorProfesional[profesionalInicial], esRolProfesional), 0)
+        : (specialtiesState[0]?.id ?? 0),
       sessionNumber: null,
       esSesionConsulta: false,
       inicioModulo: false,
@@ -1980,8 +2020,7 @@ function Dashboard() {
 
     // PROFESIONAL: solo acciones clínicas sobre turnos propios, más "Iniciar
     // atención" sobre turnos ajenos (el backend le reasigna el turno).
-    const esPropio = turno.professionalId != null && turno.professionalId === user.profesionalId
-    if (!esPropio) return actions.filter((action) => action.key === 'iniciar')
+    if (!puedeModificarTurno(turno)) return actions.filter((action) => action.key === 'iniciar')
     return actions.filter((action) => clinicalKeys.includes(action.key))
   }
 
@@ -2236,7 +2275,7 @@ function Dashboard() {
     event.preventDefault()
 
     const turno = turnosState.find((item) => item.id === turnoId)
-    if (!turno) return
+    if (!turno || !puedeModificarTurno(turno)) return
 
     resizingRef.current = {
       id: turnoId,
@@ -3093,7 +3132,7 @@ function Dashboard() {
             patientSocialWorkById={patientSocialWorkById}
             refreshKey={turnosPageRefreshKey}
             onBack={closePatientDetail}
-            onNewTurno={(patientId) => openNewTurnoModal(undefined, undefined, patientId)}
+            onNewTurno={(patient) => openNewTurnoModal(undefined, undefined, patient)}
             onEditTurno={(turno) => openTurnoDetails(mapApiTurnoToUi(turno))}
             onRequestConfirm={setConfirmDialog}
           />
@@ -3107,7 +3146,7 @@ function Dashboard() {
             patientSocialWorkById={patientSocialWorkById}
             refreshKey={turnosPageRefreshKey}
             onBack={closeAttentionScreen}
-            onNewTurno={(patientId) => openNewTurnoModal(undefined, undefined, patientId)}
+            onNewTurno={(patient) => openNewTurnoModal(undefined, undefined, patient)}
             onEditTurno={(turno) => openTurnoDetails(mapApiTurnoToUi(turno))}
             onRequestConfirm={setConfirmDialog}
             activeTurno={attentionTurno}
@@ -3158,10 +3197,10 @@ function Dashboard() {
 
               <TurnoFormFields
                 value={newTurnoForm}
-                onChange={setNewTurnoForm}
+                onChange={(next) => setNewTurnoForm((prev) => conEspecialidadCoherente(prev, next))}
                 patients={pacientesState}
                 professionals={profesionalesState}
-                specialties={specialtiesState}
+                specialties={especialidadesDelTurno(newTurnoForm)}
                 onCreateSpecialty={user?.rol === 'ADMINISTRADOR' ? createSpecialty : undefined}
                 onCreatePatient={createPatientQuick}
                 onCreateProfessional={user?.rol === 'PROFESIONAL' ? undefined : createProfesionalQuick}
@@ -3177,6 +3216,10 @@ function Dashboard() {
               {user?.rol === 'PROFESIONAL' && !profesionalVinculadoActivo ? (
                 <p className="evolution-form-error">
                   Tu usuario no está vinculado a un profesional activo. Un administrador debe completar el vínculo para que puedas crear turnos.
+                </p>
+              ) : esRolProfesional && especialidadesDelTurno(newTurnoForm).length === 0 ? (
+                <p className="evolution-form-error">
+                  No tenés especialidades asignadas. Un administrador debe asignártelas en Configuración → Profesionales para que puedas crear turnos.
                 </p>
               ) : null}
 
@@ -3227,25 +3270,20 @@ function Dashboard() {
                       {savingTurno ? 'Guardando...' : 'Guardar'}
                     </button>
                   ) : null}
-                  {!isEditingTurno && (() => {
-                    const esPropio = user?.rol !== 'PROFESIONAL'
-                      || (editingTurnoForm.professionalId != null && editingTurnoForm.professionalId === user.profesionalId)
-                    return (
-                      <button
-                        type="button"
-                        className="modal-icon-button edit-turno-button"
-                        aria-label="Editar turno"
-                        title={esPropio ? 'Editar turno' : 'Solo podés editar tus propios turnos'}
-                        disabled={!esPropio}
-                        onClick={() => setIsEditingTurno(true)}
-                      >
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                          <path d="M12 20h9" />
-                          <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
-                        </svg>
-                      </button>
-                    )
-                  })()}
+                  {!isEditingTurno && puedeModificarTurno(editingTurnoForm) ? (
+                    <button
+                      type="button"
+                      className="modal-icon-button edit-turno-button"
+                      aria-label="Editar turno"
+                      title="Editar turno"
+                      onClick={() => setIsEditingTurno(true)}
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 20h9" />
+                        <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                      </svg>
+                    </button>
+                  ) : null}
 
                   <button
                     type="button"
@@ -3301,11 +3339,11 @@ function Dashboard() {
 
               <TurnoFormFields
                 value={editingTurnoForm}
-                onChange={setEditingTurnoForm}
+                onChange={(next) => setEditingTurnoForm((prev) => conEspecialidadCoherente(prev, next))}
                 disabled={!isEditingTurno}
                 patients={pacientesState}
                 professionals={profesionalesState}
-                specialties={specialtiesState}
+                specialties={especialidadesDelTurno(editingTurnoForm)}
                 onCreateSpecialty={user?.rol === 'ADMINISTRADOR' ? createSpecialty : undefined}
                 onCreatePatient={createPatientQuick}
                 onCreateProfessional={user?.rol === 'PROFESIONAL' ? undefined : createProfesionalQuick}

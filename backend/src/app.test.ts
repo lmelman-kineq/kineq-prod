@@ -3823,6 +3823,8 @@ describe('series de turnos (recurrencia)', () => {
     profesionalPropioId = profesionalPropio.id
     const profesionalAjeno = await prisma.profesional.create({ data: { consultorioId: consultorioAId, nombre: 'Serie', apellido: 'Ajeno' } })
     profesionalAjenoId = profesionalAjeno.id
+    // Un PROFESIONAL solo agenda con sus especialidades asignadas; el ajeno queda sin ninguna.
+    await prisma.profesionalEspecialidad.create({ data: { consultorioId: consultorioAId, profesionalId: profesionalPropioId, especialidadId: especialidadAId } })
     const profesionalB = await prisma.profesional.create({ data: { consultorioId: consultorioBId, nombre: 'Serie', apellido: 'B' } })
     profesionalBId = profesionalB.id
 
@@ -3851,6 +3853,7 @@ describe('series de turnos (recurrencia)', () => {
     await prisma.serieTurno.deleteMany({ where: { consultorioId: { in: [consultorioAId, consultorioBId] } } })
     await prisma.usuario.deleteMany({ where: { consultorioId: { in: [consultorioAId, consultorioBId] } } })
     await prisma.paciente.deleteMany({ where: { consultorioId: { in: [consultorioAId, consultorioBId] } } })
+    await prisma.profesionalEspecialidad.deleteMany({ where: { consultorioId: { in: [consultorioAId, consultorioBId] } } })
     await prisma.profesional.deleteMany({ where: { consultorioId: { in: [consultorioAId, consultorioBId] } } })
     await prisma.especialidad.deleteMany({ where: { consultorioId: { in: [consultorioAId, consultorioBId] } } })
     await prisma.consultorio.deleteMany({ where: { id: { in: [consultorioAId, consultorioBId] } } })
@@ -4283,6 +4286,94 @@ describe('series de turnos (recurrencia)', () => {
 
       await prisma.turno.deleteMany({ where: { id: { in: ids } } })
       await prisma.serieTurno.deleteMany({ where: { consultorioId: consultorioAId, id: { in: [creada.body.serie.id, nuevaSerieId] } } })
+    })
+  })
+
+  describe('especialidades permitidas y ownership del rol Profesional', () => {
+    let otraEspecialidadId: number
+    const nuevo = (overrides: Record<string, unknown>) => ({ pacienteId: pacienteAId, duracionMinutos: 30, inicio: '2027-09-06T13:00:00.000Z', ...overrides })
+
+    beforeAll(async () => {
+      otraEspecialidadId = (await prisma.especialidad.create({ data: { consultorioId: consultorioAId, nombre: `Osteopatía ${RUN_ID}`, color: '#000' } })).id
+    })
+
+    afterAll(async () => {
+      await prisma.turno.deleteMany({ where: { consultorioId: consultorioAId, especialidadId: otraEspecialidadId } })
+    })
+
+    it('profesional crea turnos solo con sus especialidades (simple y serie), aunque manipule la request', async () => {
+      const ok = await request(app).post('/api/turnos').set('Cookie', cookies.profesionalPropio).send(nuevo({ especialidadId: especialidadAId }))
+      expect(ok.status).toBe(201)
+      await prisma.turno.delete({ where: { id: ok.body.id } })
+
+      const ajena = await request(app).post('/api/turnos').set('Cookie', cookies.profesionalPropio).send(nuevo({ especialidadId: otraEspecialidadId, profesionalId: profesionalAdminId }))
+      expect(ajena.status).toBe(403)
+
+      const serie = await request(app)
+        .post('/api/turnos/serie')
+        .set('Cookie', cookies.profesionalPropio)
+        .send({ pacienteId: pacienteAId, especialidadId: otraEspecialidadId, duracionMinutos: 30, frecuenciaSemanas: 1, fechasInicio: weeklyIsoDates('2027-09-13T13:00:00.000Z', 1, 2) })
+      expect(serie.status).toBe(403)
+      expect(await prisma.turno.count({ where: { consultorioId: consultorioAId, especialidadId: otraEspecialidadId } })).toBe(0)
+    })
+
+    it('profesional sin especialidades asignadas no puede crear turnos', async () => {
+      const res = await request(app).post('/api/turnos').set('Cookie', cookies.profesionalAjeno).send(nuevo({ especialidadId: especialidadAId }))
+      expect(res.status).toBe(403)
+    })
+
+    it('administración puede usar cualquier especialidad del consultorio para cualquier profesional', async () => {
+      const res = await request(app).post('/api/turnos').set('Cookie', cookies.admin).send(nuevo({ especialidadId: otraEspecialidadId, profesionalId: profesionalPropioId }))
+      expect(res.status).toBe(201)
+    })
+
+    it('editar: no puede cambiar a una especialidad no asignada, pero sí conservar la que el turno ya tenía', async () => {
+      const propio = await prisma.turno.create({ data: { consultorioId: consultorioAId, pacienteId: pacienteAId, profesionalId: profesionalPropioId, especialidadId: especialidadAId, inicio: new Date('2027-09-20T13:00:00.000Z') } })
+      const cambio = await request(app).patch(`/api/turnos/${propio.id}`).set('Cookie', cookies.profesionalPropio).send({ especialidadId: otraEspecialidadId })
+      expect(cambio.status).toBe(403)
+      expect((await prisma.turno.findUniqueOrThrow({ where: { id: propio.id } })).especialidadId).toBe(especialidadAId)
+
+      // Turno viejo con una especialidad que ya no tiene asignada: se puede editar igual.
+      const viejo = await prisma.turno.create({ data: { consultorioId: consultorioAId, pacienteId: pacienteAId, profesionalId: profesionalPropioId, especialidadId: otraEspecialidadId, inicio: new Date('2027-09-21T13:00:00.000Z') } })
+      const edicion = await request(app).patch(`/api/turnos/${viejo.id}`).set('Cookie', cookies.profesionalPropio).send({ especialidadId: otraEspecialidadId, notas: 'ok' })
+      expect(edicion.status).toBe(200)
+
+      await prisma.turno.deleteMany({ where: { id: { in: [propio.id, viejo.id] } } })
+    })
+
+    it('editar/eliminar turno propio: OK; ajeno: 403 y sin cambios', async () => {
+      const propio = await prisma.turno.create({ data: { consultorioId: consultorioAId, pacienteId: pacienteAId, profesionalId: profesionalPropioId, especialidadId: especialidadAId, inicio: new Date('2027-09-22T13:00:00.000Z') } })
+      const ajeno = await prisma.turno.create({ data: { consultorioId: consultorioAId, pacienteId: pacienteAId, profesionalId: profesionalAjenoId, especialidadId: especialidadAId, inicio: new Date('2027-09-22T15:00:00.000Z') } })
+
+      expect((await request(app).patch(`/api/turnos/${propio.id}`).set('Cookie', cookies.profesionalPropio).send({ notas: 'mío' })).status).toBe(200)
+      expect((await request(app).patch(`/api/turnos/${ajeno.id}`).set('Cookie', cookies.profesionalPropio).send({ notas: 'no' })).status).toBe(403)
+      expect((await request(app).delete(`/api/turnos/${ajeno.id}`).set('Cookie', cookies.profesionalPropio)).status).toBe(403)
+      expect(await prisma.turno.findUniqueOrThrow({ where: { id: ajeno.id } })).toMatchObject({ notas: null, eliminadoAt: null })
+      expect((await request(app).delete(`/api/turnos/${propio.id}`).set('Cookie', cookies.profesionalPropio)).status).toBe(204)
+
+      await prisma.turno.deleteMany({ where: { id: { in: [propio.id, ajeno.id] } } })
+    })
+
+    it('serie: "este turno y los siguientes" rechaza si alguna ocurrencia es de otro profesional', async () => {
+      const fechasInicio = weeklyIsoDates('2027-10-04T13:00:00.000Z', 1, 3)
+      const creada = await request(app)
+        .post('/api/turnos/serie')
+        .set('Cookie', cookies.profesionalPropio)
+        .send({ pacienteId: pacienteAId, especialidadId: especialidadAId, duracionMinutos: 30, frecuenciaSemanas: 1, fechasInicio })
+      expect(creada.status).toBe(201)
+      const ids: number[] = creada.body.turnos.map((t: any) => t.id)
+      // Administración reasigna la última ocurrencia a otro profesional.
+      await prisma.turno.update({ where: { id: ids[2] }, data: { profesionalId: profesionalAjenoId } })
+
+      const ocurrencias = ids.map((turnoId, i) => ({ turnoId, inicio: fechasInicio[i] }))
+      const edit = await request(app).patch(`/api/turnos/${ids[0]}/serie`).set('Cookie', cookies.profesionalPropio).send({ notas: 'x', ocurrencias })
+      expect(edit.status).toBe(403)
+      const del = await request(app).delete(`/api/turnos/${ids[0]}/serie`).set('Cookie', cookies.profesionalPropio)
+      expect(del.status).toBe(403)
+      expect(await prisma.turno.count({ where: { id: { in: ids }, eliminadoAt: null, notas: null } })).toBe(3)
+
+      await prisma.turno.deleteMany({ where: { id: { in: ids } } })
+      await prisma.serieTurno.delete({ where: { id: creada.body.serie.id } })
     })
   })
 })

@@ -8,6 +8,10 @@ Login screen, Configuración tables, and the Evoluciones table also got focused 
 
 **2026-09-10 — Login 500 (prod + tests) fixed.** Root cause was the MariaDB adapter config in `backend/src/prisma.ts`: MySQL 8 uses `caching_sha2_password` and the adapter connected without `allowPublicKeyRetrieval` (and dropped every `DATABASE_URL` query param, so `?sslmode=` was ignored). Fix: `allowPublicKeyRetrieval: true` always, plus `ssl: { rejectUnauthorized: false }` when the URL carries `?sslmode=`/`?ssl=`. Also wrapped `POST /auth/login` in try/catch with `console.error('failed to login', err)` so a DB error is logged instead of a bare 500. All the long-pending Aiven migrations (through `20260906120000_estudio_archivo_multiple`) were also deployed to production in this round — **`docs/database.md` is now authoritative for prod migration state; the per-round "no aplicada a Aiven" notes below are historical and superseded.**
 
+## 2026-11-15 — Especialidades por Profesional, ownership de Turnos y paciente precargado
+
+Rol `PROFESIONAL` restringido a sus especialidades (frontend + backend, 403); Administración/Recepción ven primero las del profesional elegido sin restricción de backend. Serie "este y los siguientes" ahora valida ownership de todas las ocurrencias. Lápiz de editar oculto y drag/resize desactivado en turnos ajenos. Paciente precargado desde la ficha aunque se haya creado después del login. WhatsApp: sin cambios de código; documentados los pasos con Vercel Pro (`docs/architecture.md`). Detalle en `docs/modules/appointments.md`. **Tests de backend nuevos escritos pero no ejecutados**: `backend/.env` apuntaba a la base de producción y la suite de integración escribe/borra datos.
+
 ---
 
 ## Done / Recently implemented

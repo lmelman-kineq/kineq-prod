@@ -212,6 +212,8 @@ Las especialidades son propias de cada consultorio.
 
 A futuro, cada consultorio podría iniciar con un set de especialidades kinesiológicas default y luego modificarlas desde Configuración.
 
+**Actualización (implementado, 2026-11-15)**: las especialidades asignadas definen qué especialidades se ofrecen al agendar un turno con ese profesional, y un usuario con rol `PROFESIONAL` solo puede agendar con las suyas (validado en backend). Un profesional sin especialidades asignadas no puede crear turnos desde su propio usuario. Ver "Especialidades por Profesional, ownership y paciente precargado" en `docs/modules/appointments.md`.
+
 ---
 
 ## Horarios de atención

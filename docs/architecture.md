@@ -124,7 +124,11 @@ Ver `backend/.env.example`. Flags separados, todos fail-closed: `WHATSAPP_ENABLE
 
 ### Vercel Cron (preparado, NO activado)
 
-`kineq-api` no tiene `vercel.json`. El plan (Hobby/Pro) no se puede verificar desde el repo: revisarlo en el dashboard. Para activar, crear `backend/vercel.json`:
+**Estado (2026-11-15)**: `kineq-api` estaba en Hobby (visto en el dashboard el 2026-10-30) y se pasa a Pro. Pro no requiere cambios de código ni redeploy por sí solo; habilita el cron cada 5 minutos. El procesador, la ruta protegida, la idempotencia, la zona horaria, el normalizador de teléfonos y el consentimiento ya están implementados (secciones de arriba). Lo que falta para usarlo es solo decisión y configuración: plantillas aprobadas, definir cómo se registra el consentimiento de cada paciente (hoy solo por SQL), variables de entorno en Vercel y el `vercel.json` de abajo (que sí requiere deploy).
+
+Pasos al activar, en orden y cada uno con aprobación: (1) cargar en Vercel `CRON_SECRET` y las `WHATSAPP_*` con `WHATSAPP_ENABLED=false`; (2) crear `backend/vercel.json` y desplegar: el cron corre pero devuelve `deshabilitado`; (3) prueba manual (`npm run whatsapp:prueba`); (4) `WHATSAPP_ENABLED=true` + `WHATSAPP_AUTOMATION_ENABLED=true` + `WHATSAPP_EVENTOS_DESDE` con `WHATSAPP_TEST_MODE=true`; (5) recién después, modo prueba apagado.
+
+`kineq-api` no tiene `vercel.json`. Para activar, crear `backend/vercel.json`:
 
 ```json
 { "crons": [{ "path": "/cron/whatsapp", "schedule": "*/5 * * * *" }] }

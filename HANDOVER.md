@@ -6,6 +6,13 @@ qué, no la especificación completa de cada módulo.
 
 ---
 
+## Sesión 2026-11-15: especialidades por Profesional, ownership, paciente precargado
+
+- Ver `docs/modules/appointments.md` ("Especialidades por Profesional, ownership y paciente precargado") y `docs/architecture.md` ("Vercel Cron").
+- Archivos: `backend/src/app.ts` (`especialidadNoAsignadaAlProfesional`, ownership de series), `backend/src/app.test.ts` (bloque nuevo al final de "series de turnos"), `frontend/src/App.tsx`, `frontend/src/components/PatientDetailPage.tsx`, `frontend/src/utils/turnoEspecialidades.ts` (+ test).
+- **Pendiente**: correr la suite de backend contra una base local. `backend/.env` apuntaba a Aiven (producción) al empezar esta sesión: no correr `npm test` ni `npm run dev` así.
+- En Windows, correr vitest desde `D:\...` (mayúscula): desde `d:\...` todos los tests fallan con "Cannot read properties of undefined (reading 'config')".
+
 ## Sesión: ajustes generales (auth, calendario, permisos, Configuración)
 
 Iteración incremental sobre 18 puntos: onboarding, loading, indicador de
