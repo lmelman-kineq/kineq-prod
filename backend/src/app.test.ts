@@ -750,15 +750,15 @@ describe('auth, roles y aislamiento por consultorio', () => {
       await prisma.evolucion.delete({ where: { id: created.body.id } })
     })
 
-    it('rechaza superar el máximo de 5 imágenes por evolución', async () => {
+    it('rechaza superar el máximo de 15 imágenes por evolución', async () => {
       const created = await request(app)
         .post('/api/evoluciones')
         .set('Cookie', cookies.profesionalA)
-        .send({ pacienteId: pacienteAId, contenido: 'ya con 5 imagenes' })
+        .send({ pacienteId: pacienteAId, contenido: 'ya con 15 imagenes' })
       expect(created.status).toBe(201)
 
       await prisma.evolucionImagen.createMany({
-        data: Array.from({ length: 5 }, (_, i) => ({
+        data: Array.from({ length: 15 }, (_, i) => ({
           consultorioId: consultorioAId,
           pacienteId: pacienteAId,
           evolucionId: created.body.id,
@@ -770,7 +770,7 @@ describe('auth, roles y aislamiento por consultorio', () => {
       })
 
       const res = await simulateEvolucionImagenesUpload(cookies.profesionalA, created.body.id, [
-        { filename: 'sexta.jpg', contentType: 'image/jpeg', buffer: Buffer.from('fake-image-bytes') },
+        { filename: 'decimosexta.jpg', contentType: 'image/jpeg', buffer: Buffer.from('fake-image-bytes') },
       ])
       expect(res.status).toBe(400)
 

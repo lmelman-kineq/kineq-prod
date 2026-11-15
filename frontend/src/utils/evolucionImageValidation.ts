@@ -1,4 +1,4 @@
-export const MAX_EVOLUCION_IMAGES = 5
+export const MAX_EVOLUCION_IMAGES = 15
 export const MAX_EVOLUCION_IMAGE_SIZE_BYTES = 10 * 1024 * 1024
 const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp']
 

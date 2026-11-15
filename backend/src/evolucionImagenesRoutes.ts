@@ -6,9 +6,9 @@ import { issuePresignedUploadUrl, withUniqueSuffix, deleteFromBlob, streamBlobTo
 import { imagenParaCliente } from './evolucionImagenSerializer'
 
 // Mismos límites que le mostramos al usuario en el frontend (ver
-// EvolucionImages.tsx): hasta 5 imágenes por evolución, 10MB cada una,
+// EvolucionImages.tsx): hasta 15 imágenes por evolución, 10MB cada una,
 // solo formatos de foto clínica comunes.
-const MAX_IMAGES_PER_EVOLUCION = 5
+const MAX_IMAGES_PER_EVOLUCION = 15
 const MAX_FILE_SIZE_BYTES = 10 * 1024 * 1024
 const ALLOWED_MIME_TYPES = ['image/jpeg', 'image/png', 'image/webp']
 

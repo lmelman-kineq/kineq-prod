@@ -35,7 +35,7 @@ import { useBootPhase } from './components/useBootPhase'
 import KineqLoader from './components/KineqLoader'
 import { WAITING_ALERT_MINUTES, formatMinutesAgo, getElapsedMinutes } from './utils/turnoTimers'
 import { mapEstadoToStatus, statusClass } from './utils/turnoStatus'
-import { getSpecialtyColor, SPECIALTY_COLOR_TOKENS } from './utils/specialtyColors'
+import { getSpecialtyColor, SPECIALTY_COLOR_TOKENS, textColorOn } from './utils/specialtyColors'
 import { layoutTurnos } from './utils/turnoLayout'
 import { patientFullName } from './utils/patient'
 import { professionalName } from './utils/professional'
@@ -414,7 +414,7 @@ function WeekView({
                 key={turno.id}
                 type="button"
                 className={`turno-card turno-card--narrow ${turno.id === selectedTurnoId ? 'selected' : ''} short-turno`}
-                style={{ top: `${top}px`, height: `${renderedHeight}px`, left, width, backgroundColor: bgColor }}
+                style={{ top: `${top}px`, height: `${renderedHeight}px`, left, width, backgroundColor: bgColor, color: textColorOn(bgColor) }}
                 onClick={(event) => {
                   event.stopPropagation()
                   // Mismo criterio que Día: en mobile el tap abre primero el
@@ -2961,6 +2961,7 @@ function Dashboard() {
                       left,
                       width,
                       backgroundColor: bgColor,
+                      color: textColorOn(bgColor),
                       alignItems: 'flex-start'
                     }}
                     onMouseDown={(e) => onDragStart(e, turno.id, top, turno.duration)}

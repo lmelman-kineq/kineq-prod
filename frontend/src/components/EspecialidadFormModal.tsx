@@ -89,6 +89,20 @@ export default function EspecialidadFormModal({ especialidad, onClose, onSaved, 
                   onClick={() => setColor(token)}
                 />
               ))}
+              {/* Cualquier color: selector nativo del navegador. Queda marcado
+                  cuando el color actual no es uno de los predefinidos. */}
+              <label
+                className={`config-color-swatch config-color-custom${SPECIALTY_COLOR_TOKENS.includes(color) ? '' : ' config-color-swatch--selected'}`}
+                style={SPECIALTY_COLOR_TOKENS.includes(color) ? undefined : { backgroundColor: color }}
+                title="Elegir otro color"
+              >
+                <input
+                  type="color"
+                  aria-label="Elegir otro color"
+                  value={/^#[0-9a-f]{6}$/i.test(color) ? color : '#5b21b6'}
+                  onChange={(event) => setColor(event.target.value)}
+                />
+              </label>
             </div>
           </div>
 
