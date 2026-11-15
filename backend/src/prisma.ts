@@ -38,6 +38,14 @@ function getDatabaseConfig() {
   password: decodeURIComponent(parsedUrl.password),
   database,
   connectionLimit: Number(process.env.DATABASE_CONNECTION_LIMIT || '5'),
+  // Serverless: cada instancia de Vercel tiene su propio pool. Por defecto
+  // mariadb mantiene SIEMPRE abiertas `connectionLimit` conexiones
+  // (minimumIdle) y no las suelta hasta 30 min sin uso (idleTimeout): con
+  // varias instancias y deploys seguidos, eso agotó el max_connections de
+  // Aiven ("Too many connections", 2026-11-15). Sin conexiones ociosas
+  // retenidas y liberadas al minuto, cada instancia solo ocupa lo que usa.
+  minimumIdle: 0,
+  idleTimeout: 60,
 
   // MySQL 8 usa `caching_sha2_password`: sin TLS el driver necesita pedirle
   // la clave pública al server para poder autenticar. Necesario para el dev
