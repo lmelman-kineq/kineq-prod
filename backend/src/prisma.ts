@@ -28,7 +28,9 @@ function getDatabaseConfig() {
   // Aiven (producción) exige TLS. Se activa con `?sslmode=require` (o
   // `?ssl=true`) en la DATABASE_URL; sin el parámetro no se toca la conexión,
   // así que el dev local sigue conectándose sin TLS.
-  const sslmode = parsedUrl.searchParams.get('sslmode') || parsedUrl.searchParams.get('ssl')
+  // `ssl-mode=REQUIRED` es el formato de la URI que copia el panel de Aiven;
+  // sin reconocerlo, la conexión iba sin TLS y Aiven la rechazaba (2026-11-15).
+  const sslmode = parsedUrl.searchParams.get('sslmode') || parsedUrl.searchParams.get('ssl-mode') || parsedUrl.searchParams.get('ssl')
   const useSsl = sslmode != null && !['', 'false', 'disable', 'disabled'].includes(sslmode.toLowerCase())
 
   return {
@@ -44,7 +46,7 @@ function getDatabaseConfig() {
   // varias instancias y deploys seguidos, eso agotó el max_connections de
   // Aiven ("Too many connections", 2026-11-15). Sin conexiones ociosas
   // retenidas y liberadas al minuto, cada instancia solo ocupa lo que usa.
-  minimumIdle: 0,
+  minimumIdle: 1,
   idleTimeout: 60,
 
   // MySQL 8 usa `caching_sha2_password`: sin TLS el driver necesita pedirle
