@@ -3,6 +3,7 @@ import * as api from '../services/api'
 import type { Paciente } from '../types/domain'
 import { useAuth } from '../auth/AuthContext'
 import PatientFormModal from './PatientFormModal'
+import FilterPopover from './FilterPopover'
 import { SkeletonTableRows } from './Skeleton'
 import { getCachedData, setCachedData } from '../utils/dataCache'
 import { patientFullName } from '../utils/patient'
@@ -56,7 +57,6 @@ export default function PatientsPage({ refreshKey, patientSocialWorkById, onOpen
   const [sortOpen, setSortOpen] = useState(false)
   const [newPatientOpen, setNewPatientOpen] = useState(false)
 
-  const filtersRef = useRef<HTMLDivElement | null>(null)
   const sortRef = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
@@ -91,18 +91,12 @@ export default function PatientsPage({ refreshKey, patientSocialWorkById, onOpen
   useEffect(() => {
     const closeOnOutsideClick = (event: MouseEvent) => {
       const target = event.target as Node
-      if (filtersOpen && filtersRef.current && !filtersRef.current.contains(target)) {
-        setFiltersOpen(false)
-      }
       if (sortOpen && sortRef.current && !sortRef.current.contains(target)) {
         setSortOpen(false)
       }
     }
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setFiltersOpen(false)
-        setSortOpen(false)
-      }
+      if (event.key === 'Escape') setSortOpen(false)
     }
 
     document.addEventListener('mousedown', closeOnOutsideClick)
@@ -111,7 +105,7 @@ export default function PatientsPage({ refreshKey, patientSocialWorkById, onOpen
       document.removeEventListener('mousedown', closeOnOutsideClick)
       document.removeEventListener('keydown', closeOnEscape)
     }
-  }, [filtersOpen, sortOpen])
+  }, [sortOpen])
 
   const uniqueSocialWorks = useMemo(
     () =>
@@ -121,12 +115,10 @@ export default function PatientsPage({ refreshKey, patientSocialWorkById, onOpen
 
   const hasActiveFilters = filters.status.length > 0 || filters.socialWorks.length > 0
 
-  const toggleFilterValue = (key: keyof PatientFilters, value: string) => {
-    setFilters((current) => {
-      const values = current[key]
-      const nextValues = values.includes(value) ? values.filter((item) => item !== value) : [...values, value]
-      return { ...current, [key]: nextValues }
-    })
+  const toggleFilterValue = (current: PatientFilters, key: keyof PatientFilters, value: string): PatientFilters => {
+    const values = current[key]
+    const nextValues = values.includes(value) ? values.filter((item) => item !== value) : [...values, value]
+    return { ...current, [key]: nextValues }
   }
 
   const visiblePatients = useMemo(() => {
@@ -189,7 +181,7 @@ export default function PatientsPage({ refreshKey, patientSocialWorkById, onOpen
               onChange={(event) => setSearch(event.target.value)}
             />
 
-            <div className="schedule-filters-wrapper" ref={filtersRef}>
+            <div className="schedule-filters-wrapper">
               <button
                 type="button"
                 className={`filter-button ${hasActiveFilters ? 'has-active-filter' : ''}`}
@@ -207,7 +199,15 @@ export default function PatientsPage({ refreshKey, patientSocialWorkById, onOpen
               </button>
 
               {filtersOpen ? (
-                <div className="filters-panel">
+                <FilterPopover
+                  value={filters}
+                  empty={EMPTY_FILTERS}
+                  onApply={setFilters}
+                  onClose={() => setFiltersOpen(false)}
+                  className="filters-panel"
+                >
+                  {(filters, setFilters) => (
+                  <>
                   <div className="filter-group">
                     <strong>Estado</strong>
                     {STATUS_OPTIONS.map((status) => (
@@ -215,7 +215,7 @@ export default function PatientsPage({ refreshKey, patientSocialWorkById, onOpen
                         <input
                           type="checkbox"
                           checked={filters.status.includes(status)}
-                          onChange={() => toggleFilterValue('status', status)}
+                          onChange={() => setFilters((current) => toggleFilterValue(current, 'status', status))}
                         />
                         {status}
                       </label>
@@ -230,14 +230,16 @@ export default function PatientsPage({ refreshKey, patientSocialWorkById, onOpen
                           <input
                             type="checkbox"
                             checked={filters.socialWorks.includes(socialWork)}
-                            onChange={() => toggleFilterValue('socialWorks', socialWork)}
+                            onChange={() => setFilters((current) => toggleFilterValue(current, 'socialWorks', socialWork))}
                           />
                           {socialWork}
                         </label>
                       ))}
                     </div>
                   ) : null}
-                </div>
+                  </>
+                  )}
+                </FilterPopover>
               ) : null}
             </div>
 

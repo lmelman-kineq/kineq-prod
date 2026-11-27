@@ -8,6 +8,7 @@ import { professionalName, professionalNameCompact } from '../utils/professional
 import { patientFullName } from '../utils/patient'
 import { utcIsoToZonedParts } from '../utils/timezone'
 import DateInput from './DateInput'
+import FilterPopover from './FilterPopover'
 import { SkeletonTableRows } from './Skeleton'
 import { getCachedData, setCachedData } from '../utils/dataCache'
 import type { TurnoQuickAction } from '../App'
@@ -198,7 +199,6 @@ export default function TurnosPage({
   const [catalogEspecialidades, setCatalogEspecialidades] = useState<{ id: number; name: string; color: string }[]>([])
   const [catalogObrasSociales, setCatalogObrasSociales] = useState<string[]>([])
 
-  const filtersRef = useRef<HTMLDivElement | null>(null)
   const sortRef = useRef<HTMLDivElement | null>(null)
   const rowMenuRef = useRef<HTMLDivElement | null>(null)
 
@@ -274,9 +274,6 @@ export default function TurnosPage({
   useEffect(() => {
     const closePopovers = (event: MouseEvent) => {
       const target = event.target as Node
-      if (filtersOpen && filtersRef.current && !filtersRef.current.contains(target)) {
-        setFiltersOpen(false)
-      }
       if (sortOpen && sortRef.current && !sortRef.current.contains(target)) {
         setSortOpen(false)
       }
@@ -284,7 +281,7 @@ export default function TurnosPage({
 
     document.addEventListener('mousedown', closePopovers)
     return () => document.removeEventListener('mousedown', closePopovers)
-  }, [filtersOpen, sortOpen])
+  }, [sortOpen])
 
   // Cierra el menú de acciones de la fila al hacer click afuera, scrollear o presionar Escape.
   useEffect(() => {
@@ -455,7 +452,7 @@ export default function TurnosPage({
           </div>
 
           <div className="turnos-toolbar-actions">
-            <div className="turnos-popover-wrapper" ref={filtersRef}>
+            <div className="turnos-popover-wrapper">
               <button
                 type="button"
                 className={`filter-button ${hasActiveFilters ? 'has-active-filter' : ''}`}
@@ -472,7 +469,15 @@ export default function TurnosPage({
               </button>
 
               {filtersOpen ? (
-                <div className="turnos-filter-panel">
+                <FilterPopover
+                  value={filters}
+                  empty={EMPTY_FILTERS}
+                  onApply={setFilters}
+                  onClose={() => setFiltersOpen(false)}
+                  className="turnos-filter-panel"
+                >
+                  {(filters, setFilters) => (
+                  <>
                   <div className="turnos-filter-dates">
                     <label>
                       Desde
@@ -560,7 +565,9 @@ export default function TurnosPage({
                       ))}
                     </div>
                   ) : null}
-                </div>
+                  </>
+                  )}
+                </FilterPopover>
               ) : null}
             </div>
 

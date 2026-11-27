@@ -45,6 +45,7 @@ import { getWeekDates, getMonthGridDates, getYearMonths, navigateDate, type Cale
 import { useIsMobile } from './hooks/useIsMobile'
 import { useSwipeNavigation } from './hooks/useSwipeNavigation'
 import { useFeriados } from './hooks/useFeriados'
+import FilterPopover from './components/FilterPopover'
 import { especialidadAjustada, especialidadesPermitidas } from './utils/turnoEspecialidades'
 
 const CALENDAR_VIEW_STORAGE_KEY = 'kineq-calendar-view'
@@ -681,6 +682,13 @@ const ROL_LABELS: Record<string, string> = {
   SUPERVISOR: 'Supervisor',
 }
 
+const EMPTY_HOME_FILTERS = {
+  specialtyIds: [] as number[],
+  socialWorks: [] as string[],
+  professionals: [] as string[],
+  statuses: [] as string[],
+}
+
 function Dashboard() {
   const { user, logout, refreshUser } = useAuth()
   const esRolProfesional = user?.rol === 'PROFESIONAL'
@@ -795,16 +803,8 @@ function Dashboard() {
   // se muestra, ver FormFields.tsx).
   const [vinculableUsuariosState, setVinculableUsuariosState] = useState<{id:number;displayName:string}[]>([])
   const [obrasSocialesState, setObrasSocialesState] = useState<string[]>([])
-  const [filters, setFilters] = useState({
-    specialtyIds: [] as number[],
-    socialWorks: [] as string[],
-    professionals: [] as string[],
-    statuses: [] as string[],
-  })
+  const [filters, setFilters] = useState(EMPTY_HOME_FILTERS)
   const [filtersOpen, setFiltersOpen] = useState(false)
-  // Borrador del panel de filtros de Inicio: se edita libremente y recién se
-  // aplica con "Aplicar". Cerrar tocando afuera descarta los cambios.
-  const [draftFilters, setDraftFilters] = useState(filters)
   const [showNewTurno, setShowNewTurno] = useState(false)
   // Validación visual de campos obligatorios (Paciente/Profesional/
   // Especialidad): `true` recién después de un intento de Guardar fallido —
@@ -2207,7 +2207,7 @@ function Dashboard() {
     filters.specialtyIds.length || filters.socialWorks.length || filters.professionals.length || filters.statuses.length,
   )
 
-  const clearHomeFilters = () => setFilters({ specialtyIds: [], socialWorks: [], professionals: [], statuses: [] })
+  const clearHomeFilters = () => setFilters(EMPTY_HOME_FILTERS)
 
   const visibleDayTurnos = dayTurnos.filter((turno) => {
     const [hour, minute] = turno.time.split(':').map(Number)
@@ -2759,10 +2759,7 @@ function Dashboard() {
                   type="button"
                   aria-label="Filtro"
                   title="Filtro"
-                  onClick={() => {
-                    if (!filtersOpen) setDraftFilters(filters)
-                    setFiltersOpen(!filtersOpen)
-                  }}
+                  onClick={() => setFiltersOpen(!filtersOpen)}
                 >
                   <span className="label-full">Filtro</span>
                   <span className="filter-icon">
@@ -2772,10 +2769,15 @@ function Dashboard() {
                   </span>
                 </button>
                 {filtersOpen ? (
-                  <>
-                  {/* Capa invisible: el toque afuera cierra el panel sin llegar al calendario. */}
-                  <div className="popover-backdrop filters-backdrop" aria-hidden="true" onClick={() => setFiltersOpen(false)} />
-                  <div className="filters-panel filters-panel--confirm">
+                  <FilterPopover
+                    value={filters}
+                    empty={EMPTY_HOME_FILTERS}
+                    onApply={setFilters}
+                    onClose={() => setFiltersOpen(false)}
+                    className="filters-panel"
+                  >
+                    {(draftFilters, setDraftFilters) => (
+                    <>
                     <div className="filter-group">
                       <strong>Especialidad</strong>
                       {specialtiesState.map((spec) => (
@@ -2848,27 +2850,9 @@ function Dashboard() {
                         </label>
                       ))}
                     </div>
-                    <div className="filters-panel-actions">
-                      <button
-                        type="button"
-                        className="secondary-button"
-                        onClick={() => setDraftFilters({ specialtyIds: [], socialWorks: [], professionals: [], statuses: [] })}
-                      >
-                        Limpiar
-                      </button>
-                      <button
-                        type="button"
-                        className="primary-button"
-                        onClick={() => {
-                          setFilters(draftFilters)
-                          setFiltersOpen(false)
-                        }}
-                      >
-                        Aplicar
-                      </button>
-                    </div>
-                  </div>
-                  </>
+                    </>
+                    )}
+                  </FilterPopover>
                 ) : null}
               </div>
               {hasActiveFilters ? (
