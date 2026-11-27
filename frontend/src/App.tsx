@@ -802,6 +802,9 @@ function Dashboard() {
     statuses: [] as string[],
   })
   const [filtersOpen, setFiltersOpen] = useState(false)
+  // Borrador del panel de filtros de Inicio: se edita libremente y recién se
+  // aplica con "Aplicar". Cerrar tocando afuera descarta los cambios.
+  const [draftFilters, setDraftFilters] = useState(filters)
   const [showNewTurno, setShowNewTurno] = useState(false)
   // Validación visual de campos obligatorios (Paciente/Profesional/
   // Especialidad): `true` recién después de un intento de Guardar fallido —
@@ -890,7 +893,6 @@ function Dashboard() {
   const confirmDialogRef = useRef<HTMLDivElement | null>(null)
   const newModalRef = useRef<HTMLDivElement | null>(null)
   const viewModalRef = useRef<HTMLDivElement | null>(null)
-  const filtersRef = useRef<HTMLDivElement | null>(null)
   const resizingRef = useRef<{
     id: number
     startY: number
@@ -1151,10 +1153,6 @@ function Dashboard() {
         return
       }
 
-      if (filtersOpen && filtersRef.current && !filtersRef.current.contains(target)) {
-        setFiltersOpen(false)
-      }
-
       // Mientras se guarda un turno, un click afuera no cierra el modal —
       // evita perder el formulario o disparar un segundo guardado a mitad
       // de la request en curso.
@@ -1173,7 +1171,7 @@ function Dashboard() {
 
     document.addEventListener('mousedown', handleClickOutside)
     return () => document.removeEventListener('mousedown', handleClickOutside)
-  }, [confirmDialog, serieScopeDialog, filtersOpen, showNewTurno, showViewTurno, closeNewTurnoModal, savingTurno])
+  }, [confirmDialog, serieScopeDialog, showNewTurno, showViewTurno, closeNewTurnoModal, savingTurno])
 
   // Cierra el popover de "Foto de perfil" al hacer click afuera o presionar Escape.
   useEffect(() => {
@@ -1576,8 +1574,10 @@ function Dashboard() {
 
   const canSeeDiagnostico = user?.rol === 'ADMINISTRADOR' || user?.rol === 'PROFESIONAL'
   // Misma política que 'eliminar' en getTurnoQuickActions: administración y
-  // recepción pueden eliminar turnos; profesional y supervisor, no.
-  const canDeleteTurno = user?.rol === 'ADMINISTRADOR' || user?.rol === 'RECEPCION'
+  // recepción eliminan cualquier turno; profesional, solo los propios;
+  // supervisor, ninguno.
+  const canDeleteTurno = (turno: { professionalId?: number | null }) =>
+    user?.rol === 'ADMINISTRADOR' || user?.rol === 'RECEPCION' || (esRolProfesional && puedeModificarTurno(turno))
 
   // Diagnósticos del paciente del turno abierto (nuevo o edición) — se
   // recarga cada vez que cambia el paciente elegido en cualquiera de los
@@ -2021,7 +2021,8 @@ function Dashboard() {
     // PROFESIONAL: solo acciones clínicas sobre turnos propios, más "Iniciar
     // atención" sobre turnos ajenos (el backend le reasigna el turno).
     if (!puedeModificarTurno(turno)) return actions.filter((action) => action.key === 'iniciar')
-    return actions.filter((action) => clinicalKeys.includes(action.key))
+    // Sus propios turnos también los puede eliminar (el backend lo valida).
+    return actions.filter((action) => clinicalKeys.includes(action.key) || action.key === 'eliminar')
   }
 
   const saveEditedTurnoSingle = async () => {
@@ -2752,13 +2753,16 @@ function Dashboard() {
                     <option value="year">Año</option>
                   </select>
                 </label>
-              <div className="schedule-filters-wrapper" ref={filtersRef}>
+              <div className="schedule-filters-wrapper">
                 <button
                   className={`filter-button ${hasActiveFilters ? 'has-active-filter' : ''}`}
                   type="button"
                   aria-label="Filtro"
                   title="Filtro"
-                  onClick={() => setFiltersOpen(!filtersOpen)}
+                  onClick={() => {
+                    if (!filtersOpen) setDraftFilters(filters)
+                    setFiltersOpen(!filtersOpen)
+                  }}
                 >
                   <span className="label-full">Filtro</span>
                   <span className="filter-icon">
@@ -2768,19 +2772,22 @@ function Dashboard() {
                   </span>
                 </button>
                 {filtersOpen ? (
-                  <div className="filters-panel">
+                  <>
+                  {/* Capa invisible: el toque afuera cierra el panel sin llegar al calendario. */}
+                  <div className="popover-backdrop filters-backdrop" aria-hidden="true" onClick={() => setFiltersOpen(false)} />
+                  <div className="filters-panel filters-panel--confirm">
                     <div className="filter-group">
                       <strong>Especialidad</strong>
                       {specialtiesState.map((spec) => (
                         <label key={spec.id}>
                           <input
                             type="checkbox"
-                            checked={filters.specialtyIds.includes(spec.id)}
+                            checked={draftFilters.specialtyIds.includes(spec.id)}
                             onChange={(e) => {
                               const next = e.target.checked
-                                ? [...filters.specialtyIds, spec.id]
-                                : filters.specialtyIds.filter((id) => id !== spec.id)
-                              setFilters({ ...filters, specialtyIds: next })
+                                ? [...draftFilters.specialtyIds, spec.id]
+                                : draftFilters.specialtyIds.filter((id) => id !== spec.id)
+                              setDraftFilters({ ...draftFilters, specialtyIds: next })
                             }}
                           />
                           {spec.name}
@@ -2793,12 +2800,12 @@ function Dashboard() {
                         <label key={socialWork}>
                           <input
                             type="checkbox"
-                            checked={filters.socialWorks.includes(socialWork)}
+                            checked={draftFilters.socialWorks.includes(socialWork)}
                             onChange={(e) => {
                               const next = e.target.checked
-                                ? [...filters.socialWorks, socialWork]
-                                : filters.socialWorks.filter((item) => item !== socialWork)
-                              setFilters({ ...filters, socialWorks: next })
+                                ? [...draftFilters.socialWorks, socialWork]
+                                : draftFilters.socialWorks.filter((item) => item !== socialWork)
+                              setDraftFilters({ ...draftFilters, socialWorks: next })
                             }}
                           />
                           {socialWork}
@@ -2811,12 +2818,12 @@ function Dashboard() {
                         <label key={professional}>
                           <input
                             type="checkbox"
-                            checked={filters.professionals.includes(professional)}
+                            checked={draftFilters.professionals.includes(professional)}
                             onChange={(e) => {
                               const next = e.target.checked
-                                ? [...filters.professionals, professional]
-                                : filters.professionals.filter((item) => item !== professional)
-                              setFilters({ ...filters, professionals: next })
+                                ? [...draftFilters.professionals, professional]
+                                : draftFilters.professionals.filter((item) => item !== professional)
+                              setDraftFilters({ ...draftFilters, professionals: next })
                             }}
                           />
                           {professional}
@@ -2829,19 +2836,39 @@ function Dashboard() {
                         <label key={status}>
                           <input
                             type="checkbox"
-                            checked={filters.statuses.includes(status)}
+                            checked={draftFilters.statuses.includes(status)}
                             onChange={(e) => {
                               const next = e.target.checked
-                                ? [...filters.statuses, status]
-                                : filters.statuses.filter((item) => item !== status)
-                              setFilters({ ...filters, statuses: next })
+                                ? [...draftFilters.statuses, status]
+                                : draftFilters.statuses.filter((item) => item !== status)
+                              setDraftFilters({ ...draftFilters, statuses: next })
                             }}
                           />
                           {status}
                         </label>
                       ))}
                     </div>
+                    <div className="filters-panel-actions">
+                      <button
+                        type="button"
+                        className="secondary-button"
+                        onClick={() => setDraftFilters({ specialtyIds: [], socialWorks: [], professionals: [], statuses: [] })}
+                      >
+                        Limpiar
+                      </button>
+                      <button
+                        type="button"
+                        className="primary-button"
+                        onClick={() => {
+                          setFilters(draftFilters)
+                          setFiltersOpen(false)
+                        }}
+                      >
+                        Aplicar
+                      </button>
+                    </div>
                   </div>
+                  </>
                 ) : null}
               </div>
               {hasActiveFilters ? (
@@ -3356,7 +3383,7 @@ function Dashboard() {
               />
 
               <div className="modal-actions">
-                {editingTurnoId !== null && canDeleteTurno ? (
+                {editingTurnoId !== null && editingTurnoForm && canDeleteTurno(editingTurnoForm) ? (
                   <button
                     type="button"
                     className="modal-delete-button"

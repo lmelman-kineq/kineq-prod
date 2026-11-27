@@ -44,8 +44,10 @@ function getDatabaseConfig() {
   // mariadb mantiene SIEMPRE abiertas `connectionLimit` conexiones
   // (minimumIdle) y no las suelta hasta 30 min sin uso (idleTimeout): con
   // varias instancias y deploys seguidos, eso agotó el max_connections de
-  // Aiven ("Too many connections", 2026-11-15). Sin conexiones ociosas
-  // retenidas y liberadas al minuto, cada instancia solo ocupa lo que usa.
+  // Aiven ("Too many connections", 2026-11-15). Con 1 conexión mínima y las
+  // demás liberadas al minuto, cada instancia solo ocupa lo que usa.
+  // NO bajar a 0: con mariadb 3.4.x el pool nunca abre conexiones y toda
+  // consulta falla con "pool timeout" (tumbó producción el 2026-11-15).
   minimumIdle: 1,
   idleTimeout: 60,
 
