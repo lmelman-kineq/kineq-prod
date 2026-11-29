@@ -55,6 +55,13 @@ export type StringNullableFilter<$PrismaModel = never> = {
   not?: Prisma.NestedStringNullableFilter<$PrismaModel> | string | null
 }
 
+export type EnumModalidadAtencionFilter<$PrismaModel = never> = {
+  equals?: $Enums.ModalidadAtencion | Prisma.EnumModalidadAtencionFieldRefInput<$PrismaModel>
+  in?: $Enums.ModalidadAtencion[]
+  notIn?: $Enums.ModalidadAtencion[]
+  not?: Prisma.NestedEnumModalidadAtencionFilter<$PrismaModel> | $Enums.ModalidadAtencion
+}
+
 export type BoolFilter<$PrismaModel = never> = {
   equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel>
   not?: Prisma.NestedBoolFilter<$PrismaModel> | boolean
@@ -126,6 +133,16 @@ export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _min?: Prisma.NestedStringNullableFilter<$PrismaModel>
   _max?: Prisma.NestedStringNullableFilter<$PrismaModel>
+}
+
+export type EnumModalidadAtencionWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ModalidadAtencion | Prisma.EnumModalidadAtencionFieldRefInput<$PrismaModel>
+  in?: $Enums.ModalidadAtencion[]
+  notIn?: $Enums.ModalidadAtencion[]
+  not?: Prisma.NestedEnumModalidadAtencionWithAggregatesFilter<$PrismaModel> | $Enums.ModalidadAtencion
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumModalidadAtencionFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumModalidadAtencionFilter<$PrismaModel>
 }
 
 export type BoolWithAggregatesFilter<$PrismaModel = never> = {
@@ -237,6 +254,20 @@ export type EnumEstadoTurnoFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumEstadoTurnoFilter<$PrismaModel> | $Enums.EstadoTurno
 }
 
+export type EnumOrigenTurnoFilter<$PrismaModel = never> = {
+  equals?: $Enums.OrigenTurno | Prisma.EnumOrigenTurnoFieldRefInput<$PrismaModel>
+  in?: $Enums.OrigenTurno[]
+  notIn?: $Enums.OrigenTurno[]
+  not?: Prisma.NestedEnumOrigenTurnoFilter<$PrismaModel> | $Enums.OrigenTurno
+}
+
+export type EnumModalidadAtencionNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.ModalidadAtencion | Prisma.EnumModalidadAtencionFieldRefInput<$PrismaModel> | null
+  in?: $Enums.ModalidadAtencion[] | null
+  notIn?: $Enums.ModalidadAtencion[] | null
+  not?: Prisma.NestedEnumModalidadAtencionNullableFilter<$PrismaModel> | $Enums.ModalidadAtencion | null
+}
+
 export type FloatNullableWithAggregatesFilter<$PrismaModel = never> = {
   equals?: number | Prisma.FloatFieldRefInput<$PrismaModel> | null
   in?: number[] | null
@@ -261,6 +292,26 @@ export type EnumEstadoTurnoWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumEstadoTurnoFilter<$PrismaModel>
   _max?: Prisma.NestedEnumEstadoTurnoFilter<$PrismaModel>
+}
+
+export type EnumOrigenTurnoWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.OrigenTurno | Prisma.EnumOrigenTurnoFieldRefInput<$PrismaModel>
+  in?: $Enums.OrigenTurno[]
+  notIn?: $Enums.OrigenTurno[]
+  not?: Prisma.NestedEnumOrigenTurnoWithAggregatesFilter<$PrismaModel> | $Enums.OrigenTurno
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumOrigenTurnoFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumOrigenTurnoFilter<$PrismaModel>
+}
+
+export type EnumModalidadAtencionNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ModalidadAtencion | Prisma.EnumModalidadAtencionFieldRefInput<$PrismaModel> | null
+  in?: $Enums.ModalidadAtencion[] | null
+  notIn?: $Enums.ModalidadAtencion[] | null
+  not?: Prisma.NestedEnumModalidadAtencionNullableWithAggregatesFilter<$PrismaModel> | $Enums.ModalidadAtencion | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumModalidadAtencionNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumModalidadAtencionNullableFilter<$PrismaModel>
 }
 
 export type EnumPatronRecurrenciaSerieFilter<$PrismaModel = never> = {
@@ -491,6 +542,13 @@ export type NestedStringNullableFilter<$PrismaModel = never> = {
   not?: Prisma.NestedStringNullableFilter<$PrismaModel> | string | null
 }
 
+export type NestedEnumModalidadAtencionFilter<$PrismaModel = never> = {
+  equals?: $Enums.ModalidadAtencion | Prisma.EnumModalidadAtencionFieldRefInput<$PrismaModel>
+  in?: $Enums.ModalidadAtencion[]
+  notIn?: $Enums.ModalidadAtencion[]
+  not?: Prisma.NestedEnumModalidadAtencionFilter<$PrismaModel> | $Enums.ModalidadAtencion
+}
+
 export type NestedBoolFilter<$PrismaModel = never> = {
   equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel>
   not?: Prisma.NestedBoolFilter<$PrismaModel> | boolean
@@ -579,6 +637,16 @@ export type NestedIntNullableFilter<$PrismaModel = never> = {
   gt?: number | Prisma.IntFieldRefInput<$PrismaModel>
   gte?: number | Prisma.IntFieldRefInput<$PrismaModel>
   not?: Prisma.NestedIntNullableFilter<$PrismaModel> | number | null
+}
+
+export type NestedEnumModalidadAtencionWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ModalidadAtencion | Prisma.EnumModalidadAtencionFieldRefInput<$PrismaModel>
+  in?: $Enums.ModalidadAtencion[]
+  notIn?: $Enums.ModalidadAtencion[]
+  not?: Prisma.NestedEnumModalidadAtencionWithAggregatesFilter<$PrismaModel> | $Enums.ModalidadAtencion
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumModalidadAtencionFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumModalidadAtencionFilter<$PrismaModel>
 }
 
 export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
@@ -679,6 +747,20 @@ export type NestedEnumEstadoTurnoFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumEstadoTurnoFilter<$PrismaModel> | $Enums.EstadoTurno
 }
 
+export type NestedEnumOrigenTurnoFilter<$PrismaModel = never> = {
+  equals?: $Enums.OrigenTurno | Prisma.EnumOrigenTurnoFieldRefInput<$PrismaModel>
+  in?: $Enums.OrigenTurno[]
+  notIn?: $Enums.OrigenTurno[]
+  not?: Prisma.NestedEnumOrigenTurnoFilter<$PrismaModel> | $Enums.OrigenTurno
+}
+
+export type NestedEnumModalidadAtencionNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.ModalidadAtencion | Prisma.EnumModalidadAtencionFieldRefInput<$PrismaModel> | null
+  in?: $Enums.ModalidadAtencion[] | null
+  notIn?: $Enums.ModalidadAtencion[] | null
+  not?: Prisma.NestedEnumModalidadAtencionNullableFilter<$PrismaModel> | $Enums.ModalidadAtencion | null
+}
+
 export type NestedFloatNullableWithAggregatesFilter<$PrismaModel = never> = {
   equals?: number | Prisma.FloatFieldRefInput<$PrismaModel> | null
   in?: number[] | null
@@ -703,6 +785,26 @@ export type NestedEnumEstadoTurnoWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumEstadoTurnoFilter<$PrismaModel>
   _max?: Prisma.NestedEnumEstadoTurnoFilter<$PrismaModel>
+}
+
+export type NestedEnumOrigenTurnoWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.OrigenTurno | Prisma.EnumOrigenTurnoFieldRefInput<$PrismaModel>
+  in?: $Enums.OrigenTurno[]
+  notIn?: $Enums.OrigenTurno[]
+  not?: Prisma.NestedEnumOrigenTurnoWithAggregatesFilter<$PrismaModel> | $Enums.OrigenTurno
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumOrigenTurnoFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumOrigenTurnoFilter<$PrismaModel>
+}
+
+export type NestedEnumModalidadAtencionNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ModalidadAtencion | Prisma.EnumModalidadAtencionFieldRefInput<$PrismaModel> | null
+  in?: $Enums.ModalidadAtencion[] | null
+  notIn?: $Enums.ModalidadAtencion[] | null
+  not?: Prisma.NestedEnumModalidadAtencionNullableWithAggregatesFilter<$PrismaModel> | $Enums.ModalidadAtencion | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumModalidadAtencionNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumModalidadAtencionNullableFilter<$PrismaModel>
 }
 
 export type NestedEnumPatronRecurrenciaSerieFilter<$PrismaModel = never> = {

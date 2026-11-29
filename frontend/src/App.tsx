@@ -1008,6 +1008,7 @@ function Dashboard() {
         // consultorio, nunca en la del navegador — ver services/api.ts.
         api.setConsultorioTimeZone(consultorio.zonaHoraria)
         api.setConsultorioDiasCortePack(consultorio.diasCortePack)
+        api.setConsultorioDuracionTurno(consultorio.duracionTurnoMinutos ?? 60)
 
         setPacientesState(
           pacientes.map((paciente: Paciente) => ({
@@ -1508,7 +1509,7 @@ function Dashboard() {
       grupoId: null,
       status: 'Asignado',
       motivoReprogramacion: '',
-      duration: 60,
+      duration: api.getConsultorioDuracionTurno(),
       recurrenceFrequency: 'none',
       recurrenceCount: 2,
       customRecurrence: null,

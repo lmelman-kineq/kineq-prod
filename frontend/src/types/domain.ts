@@ -36,9 +36,25 @@ export interface Consultorio {
   provincia?: string | null
   zonaHoraria: string
   diasCortePack: number
+  duracionTurnoMinutos: number
+  intervaloTurnoMinutos: number
+  anticipacionReservaMinutos: number
+  ventanaReservaDias: number
+  modalidadAtencion: ModalidadAtencion
+  reservasOnlineActivas: boolean
   activo: boolean
   createdAt: string
   updatedAt: string
+}
+
+export type ModalidadAtencion = 'PRESENCIAL' | 'VIRTUAL' | 'COMBINADA'
+
+/** Franja semanal de reserva online. profesionalId null = horario del consultorio. */
+export interface FranjaDisponibilidad {
+  profesionalId: number | null
+  diaSemana: number // 0 = domingo … 6 = sábado
+  desde: string // 'HH:MM'
+  hasta: string
 }
 
 export interface ObraSocial {
@@ -99,6 +115,7 @@ export interface Profesional {
   telefono?: string | null
   activo: boolean
   deletedAt?: string | null
+  aceptaReservasOnline?: boolean
   especialidades?: Array<{
     profesionalId: number
     especialidadId: number
@@ -577,9 +594,12 @@ export type UsuarioUpdateInput = Partial<Pick<UsuarioInput, 'nombre' | 'apellido
   activo?: boolean
 }
 
-export type ConsultorioInput = Partial<Pick<Consultorio, 'nombre' | 'email' | 'telefono' | 'direccion' | 'ciudad' | 'provincia' | 'zonaHoraria' | 'diasCortePack'>>
+export type ConsultorioInput = Partial<Pick<Consultorio,
+  | 'nombre' | 'email' | 'telefono' | 'direccion' | 'ciudad' | 'provincia' | 'zonaHoraria' | 'diasCortePack'
+  | 'duracionTurnoMinutos' | 'intervaloTurnoMinutos' | 'anticipacionReservaMinutos' | 'ventanaReservaDias' | 'modalidadAtencion' | 'reservasOnlineActivas'
+>>
 
-export type ProfesionalInput = Partial<Pick<Profesional, 'nombre' | 'apellido' | 'titulo' | 'matricula' | 'email' | 'telefono' | 'activo'>> & {
+export type ProfesionalInput = Partial<Pick<Profesional, 'nombre' | 'apellido' | 'titulo' | 'matricula' | 'email' | 'telefono' | 'activo' | 'aceptaReservasOnline'>> & {
   especialidadIds?: number[]
   usuarioId?: number | null
 }

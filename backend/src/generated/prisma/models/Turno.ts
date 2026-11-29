@@ -78,6 +78,8 @@ export type TurnoMinAggregateOutputType = {
   finAtencion: Date | null
   canceladoAt: Date | null
   motivoReprogramacion: string | null
+  origen: $Enums.OrigenTurno | null
+  modalidad: $Enums.ModalidadAtencion | null
   eliminadoAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -105,6 +107,8 @@ export type TurnoMaxAggregateOutputType = {
   finAtencion: Date | null
   canceladoAt: Date | null
   motivoReprogramacion: string | null
+  origen: $Enums.OrigenTurno | null
+  modalidad: $Enums.ModalidadAtencion | null
   eliminadoAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -132,6 +136,8 @@ export type TurnoCountAggregateOutputType = {
   finAtencion: number
   canceladoAt: number
   motivoReprogramacion: number
+  origen: number
+  modalidad: number
   eliminadoAt: number
   createdAt: number
   updatedAt: number
@@ -191,6 +197,8 @@ export type TurnoMinAggregateInputType = {
   finAtencion?: true
   canceladoAt?: true
   motivoReprogramacion?: true
+  origen?: true
+  modalidad?: true
   eliminadoAt?: true
   createdAt?: true
   updatedAt?: true
@@ -218,6 +226,8 @@ export type TurnoMaxAggregateInputType = {
   finAtencion?: true
   canceladoAt?: true
   motivoReprogramacion?: true
+  origen?: true
+  modalidad?: true
   eliminadoAt?: true
   createdAt?: true
   updatedAt?: true
@@ -245,6 +255,8 @@ export type TurnoCountAggregateInputType = {
   finAtencion?: true
   canceladoAt?: true
   motivoReprogramacion?: true
+  origen?: true
+  modalidad?: true
   eliminadoAt?: true
   createdAt?: true
   updatedAt?: true
@@ -359,6 +371,8 @@ export type TurnoGroupByOutputType = {
   finAtencion: Date | null
   canceladoAt: Date | null
   motivoReprogramacion: string | null
+  origen: $Enums.OrigenTurno
+  modalidad: $Enums.ModalidadAtencion | null
   eliminadoAt: Date | null
   createdAt: Date
   updatedAt: Date
@@ -409,6 +423,8 @@ export type TurnoWhereInput = {
   finAtencion?: Prisma.DateTimeNullableFilter<"Turno"> | Date | string | null
   canceladoAt?: Prisma.DateTimeNullableFilter<"Turno"> | Date | string | null
   motivoReprogramacion?: Prisma.StringNullableFilter<"Turno"> | string | null
+  origen?: Prisma.EnumOrigenTurnoFilter<"Turno"> | $Enums.OrigenTurno
+  modalidad?: Prisma.EnumModalidadAtencionNullableFilter<"Turno"> | $Enums.ModalidadAtencion | null
   eliminadoAt?: Prisma.DateTimeNullableFilter<"Turno"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Turno"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Turno"> | Date | string
@@ -445,6 +461,8 @@ export type TurnoOrderByWithRelationInput = {
   finAtencion?: Prisma.SortOrderInput | Prisma.SortOrder
   canceladoAt?: Prisma.SortOrderInput | Prisma.SortOrder
   motivoReprogramacion?: Prisma.SortOrderInput | Prisma.SortOrder
+  origen?: Prisma.SortOrder
+  modalidad?: Prisma.SortOrderInput | Prisma.SortOrder
   eliminadoAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -485,6 +503,8 @@ export type TurnoWhereUniqueInput = Prisma.AtLeast<{
   finAtencion?: Prisma.DateTimeNullableFilter<"Turno"> | Date | string | null
   canceladoAt?: Prisma.DateTimeNullableFilter<"Turno"> | Date | string | null
   motivoReprogramacion?: Prisma.StringNullableFilter<"Turno"> | string | null
+  origen?: Prisma.EnumOrigenTurnoFilter<"Turno"> | $Enums.OrigenTurno
+  modalidad?: Prisma.EnumModalidadAtencionNullableFilter<"Turno"> | $Enums.ModalidadAtencion | null
   eliminadoAt?: Prisma.DateTimeNullableFilter<"Turno"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Turno"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Turno"> | Date | string
@@ -521,6 +541,8 @@ export type TurnoOrderByWithAggregationInput = {
   finAtencion?: Prisma.SortOrderInput | Prisma.SortOrder
   canceladoAt?: Prisma.SortOrderInput | Prisma.SortOrder
   motivoReprogramacion?: Prisma.SortOrderInput | Prisma.SortOrder
+  origen?: Prisma.SortOrder
+  modalidad?: Prisma.SortOrderInput | Prisma.SortOrder
   eliminadoAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -556,6 +578,8 @@ export type TurnoScalarWhereWithAggregatesInput = {
   finAtencion?: Prisma.DateTimeNullableWithAggregatesFilter<"Turno"> | Date | string | null
   canceladoAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Turno"> | Date | string | null
   motivoReprogramacion?: Prisma.StringNullableWithAggregatesFilter<"Turno"> | string | null
+  origen?: Prisma.EnumOrigenTurnoWithAggregatesFilter<"Turno"> | $Enums.OrigenTurno
+  modalidad?: Prisma.EnumModalidadAtencionNullableWithAggregatesFilter<"Turno"> | $Enums.ModalidadAtencion | null
   eliminadoAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Turno"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Turno"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Turno"> | Date | string
@@ -575,6 +599,8 @@ export type TurnoCreateInput = {
   finAtencion?: Date | string | null
   canceladoAt?: Date | string | null
   motivoReprogramacion?: string | null
+  origen?: $Enums.OrigenTurno
+  modalidad?: $Enums.ModalidadAtencion | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -611,6 +637,8 @@ export type TurnoUncheckedCreateInput = {
   finAtencion?: Date | string | null
   canceladoAt?: Date | string | null
   motivoReprogramacion?: string | null
+  origen?: $Enums.OrigenTurno
+  modalidad?: $Enums.ModalidadAtencion | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -632,6 +660,8 @@ export type TurnoUpdateInput = {
   finAtencion?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   canceladoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
+  modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -668,6 +698,8 @@ export type TurnoUncheckedUpdateInput = {
   finAtencion?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   canceladoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
+  modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -697,6 +729,8 @@ export type TurnoCreateManyInput = {
   finAtencion?: Date | string | null
   canceladoAt?: Date | string | null
   motivoReprogramacion?: string | null
+  origen?: $Enums.OrigenTurno
+  modalidad?: $Enums.ModalidadAtencion | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -716,6 +750,8 @@ export type TurnoUpdateManyMutationInput = {
   finAtencion?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   canceladoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
+  modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -743,6 +779,8 @@ export type TurnoUncheckedUpdateManyInput = {
   finAtencion?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   canceladoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
+  modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -786,6 +824,8 @@ export type TurnoCountOrderByAggregateInput = {
   finAtencion?: Prisma.SortOrder
   canceladoAt?: Prisma.SortOrder
   motivoReprogramacion?: Prisma.SortOrder
+  origen?: Prisma.SortOrder
+  modalidad?: Prisma.SortOrder
   eliminadoAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -828,6 +868,8 @@ export type TurnoMaxOrderByAggregateInput = {
   finAtencion?: Prisma.SortOrder
   canceladoAt?: Prisma.SortOrder
   motivoReprogramacion?: Prisma.SortOrder
+  origen?: Prisma.SortOrder
+  modalidad?: Prisma.SortOrder
   eliminadoAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -855,6 +897,8 @@ export type TurnoMinOrderByAggregateInput = {
   finAtencion?: Prisma.SortOrder
   canceladoAt?: Prisma.SortOrder
   motivoReprogramacion?: Prisma.SortOrder
+  origen?: Prisma.SortOrder
+  modalidad?: Prisma.SortOrder
   eliminadoAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -1107,6 +1151,14 @@ export type EnumEstadoTurnoFieldUpdateOperationsInput = {
   set?: $Enums.EstadoTurno
 }
 
+export type EnumOrigenTurnoFieldUpdateOperationsInput = {
+  set?: $Enums.OrigenTurno
+}
+
+export type NullableEnumModalidadAtencionFieldUpdateOperationsInput = {
+  set?: $Enums.ModalidadAtencion | null
+}
+
 export type TurnoCreateNestedManyWithoutSerieInput = {
   create?: Prisma.XOR<Prisma.TurnoCreateWithoutSerieInput, Prisma.TurnoUncheckedCreateWithoutSerieInput> | Prisma.TurnoCreateWithoutSerieInput[] | Prisma.TurnoUncheckedCreateWithoutSerieInput[]
   connectOrCreate?: Prisma.TurnoCreateOrConnectWithoutSerieInput | Prisma.TurnoCreateOrConnectWithoutSerieInput[]
@@ -1235,6 +1287,8 @@ export type TurnoCreateWithoutConsultorioInput = {
   finAtencion?: Date | string | null
   canceladoAt?: Date | string | null
   motivoReprogramacion?: string | null
+  origen?: $Enums.OrigenTurno
+  modalidad?: $Enums.ModalidadAtencion | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1269,6 +1323,8 @@ export type TurnoUncheckedCreateWithoutConsultorioInput = {
   finAtencion?: Date | string | null
   canceladoAt?: Date | string | null
   motivoReprogramacion?: string | null
+  origen?: $Enums.OrigenTurno
+  modalidad?: $Enums.ModalidadAtencion | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1327,6 +1383,8 @@ export type TurnoScalarWhereInput = {
   finAtencion?: Prisma.DateTimeNullableFilter<"Turno"> | Date | string | null
   canceladoAt?: Prisma.DateTimeNullableFilter<"Turno"> | Date | string | null
   motivoReprogramacion?: Prisma.StringNullableFilter<"Turno"> | string | null
+  origen?: Prisma.EnumOrigenTurnoFilter<"Turno"> | $Enums.OrigenTurno
+  modalidad?: Prisma.EnumModalidadAtencionNullableFilter<"Turno"> | $Enums.ModalidadAtencion | null
   eliminadoAt?: Prisma.DateTimeNullableFilter<"Turno"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Turno"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Turno"> | Date | string
@@ -1346,6 +1404,8 @@ export type TurnoCreateWithoutPacienteInput = {
   finAtencion?: Date | string | null
   canceladoAt?: Date | string | null
   motivoReprogramacion?: string | null
+  origen?: $Enums.OrigenTurno
+  modalidad?: $Enums.ModalidadAtencion | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1380,6 +1440,8 @@ export type TurnoUncheckedCreateWithoutPacienteInput = {
   finAtencion?: Date | string | null
   canceladoAt?: Date | string | null
   motivoReprogramacion?: string | null
+  origen?: $Enums.OrigenTurno
+  modalidad?: $Enums.ModalidadAtencion | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1427,6 +1489,8 @@ export type TurnoCreateWithoutProfesionalInput = {
   finAtencion?: Date | string | null
   canceladoAt?: Date | string | null
   motivoReprogramacion?: string | null
+  origen?: $Enums.OrigenTurno
+  modalidad?: $Enums.ModalidadAtencion | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1461,6 +1525,8 @@ export type TurnoUncheckedCreateWithoutProfesionalInput = {
   finAtencion?: Date | string | null
   canceladoAt?: Date | string | null
   motivoReprogramacion?: string | null
+  origen?: $Enums.OrigenTurno
+  modalidad?: $Enums.ModalidadAtencion | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1508,6 +1574,8 @@ export type TurnoCreateWithoutEspecialidadInput = {
   finAtencion?: Date | string | null
   canceladoAt?: Date | string | null
   motivoReprogramacion?: string | null
+  origen?: $Enums.OrigenTurno
+  modalidad?: $Enums.ModalidadAtencion | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1542,6 +1610,8 @@ export type TurnoUncheckedCreateWithoutEspecialidadInput = {
   finAtencion?: Date | string | null
   canceladoAt?: Date | string | null
   motivoReprogramacion?: string | null
+  origen?: $Enums.OrigenTurno
+  modalidad?: $Enums.ModalidadAtencion | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1589,6 +1659,8 @@ export type TurnoCreateWithoutObraSocialInput = {
   finAtencion?: Date | string | null
   canceladoAt?: Date | string | null
   motivoReprogramacion?: string | null
+  origen?: $Enums.OrigenTurno
+  modalidad?: $Enums.ModalidadAtencion | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1623,6 +1695,8 @@ export type TurnoUncheckedCreateWithoutObraSocialInput = {
   finAtencion?: Date | string | null
   canceladoAt?: Date | string | null
   motivoReprogramacion?: string | null
+  origen?: $Enums.OrigenTurno
+  modalidad?: $Enums.ModalidadAtencion | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1670,6 +1744,8 @@ export type TurnoCreateWithoutSerieInput = {
   finAtencion?: Date | string | null
   canceladoAt?: Date | string | null
   motivoReprogramacion?: string | null
+  origen?: $Enums.OrigenTurno
+  modalidad?: $Enums.ModalidadAtencion | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1704,6 +1780,8 @@ export type TurnoUncheckedCreateWithoutSerieInput = {
   finAtencion?: Date | string | null
   canceladoAt?: Date | string | null
   motivoReprogramacion?: string | null
+  origen?: $Enums.OrigenTurno
+  modalidad?: $Enums.ModalidadAtencion | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1751,6 +1829,8 @@ export type TurnoCreateWithoutEvolucionesInput = {
   finAtencion?: Date | string | null
   canceladoAt?: Date | string | null
   motivoReprogramacion?: string | null
+  origen?: $Enums.OrigenTurno
+  modalidad?: $Enums.ModalidadAtencion | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1786,6 +1866,8 @@ export type TurnoUncheckedCreateWithoutEvolucionesInput = {
   finAtencion?: Date | string | null
   canceladoAt?: Date | string | null
   motivoReprogramacion?: string | null
+  origen?: $Enums.OrigenTurno
+  modalidad?: $Enums.ModalidadAtencion | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1822,6 +1904,8 @@ export type TurnoUpdateWithoutEvolucionesInput = {
   finAtencion?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   canceladoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
+  modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1857,6 +1941,8 @@ export type TurnoUncheckedUpdateWithoutEvolucionesInput = {
   finAtencion?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   canceladoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
+  modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1877,6 +1963,8 @@ export type TurnoCreateWithoutGrupoInput = {
   finAtencion?: Date | string | null
   canceladoAt?: Date | string | null
   motivoReprogramacion?: string | null
+  origen?: $Enums.OrigenTurno
+  modalidad?: $Enums.ModalidadAtencion | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1911,6 +1999,8 @@ export type TurnoUncheckedCreateWithoutGrupoInput = {
   finAtencion?: Date | string | null
   canceladoAt?: Date | string | null
   motivoReprogramacion?: string | null
+  origen?: $Enums.OrigenTurno
+  modalidad?: $Enums.ModalidadAtencion | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1958,6 +2048,8 @@ export type TurnoCreateWithoutNotificacionesWhatsappInput = {
   finAtencion?: Date | string | null
   canceladoAt?: Date | string | null
   motivoReprogramacion?: string | null
+  origen?: $Enums.OrigenTurno
+  modalidad?: $Enums.ModalidadAtencion | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1993,6 +2085,8 @@ export type TurnoUncheckedCreateWithoutNotificacionesWhatsappInput = {
   finAtencion?: Date | string | null
   canceladoAt?: Date | string | null
   motivoReprogramacion?: string | null
+  origen?: $Enums.OrigenTurno
+  modalidad?: $Enums.ModalidadAtencion | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2029,6 +2123,8 @@ export type TurnoUpdateWithoutNotificacionesWhatsappInput = {
   finAtencion?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   canceladoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
+  modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2064,6 +2160,8 @@ export type TurnoUncheckedUpdateWithoutNotificacionesWhatsappInput = {
   finAtencion?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   canceladoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
+  modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2091,6 +2189,8 @@ export type TurnoCreateManyConsultorioInput = {
   finAtencion?: Date | string | null
   canceladoAt?: Date | string | null
   motivoReprogramacion?: string | null
+  origen?: $Enums.OrigenTurno
+  modalidad?: $Enums.ModalidadAtencion | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2110,6 +2210,8 @@ export type TurnoUpdateWithoutConsultorioInput = {
   finAtencion?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   canceladoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
+  modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2144,6 +2246,8 @@ export type TurnoUncheckedUpdateWithoutConsultorioInput = {
   finAtencion?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   canceladoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
+  modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2172,6 +2276,8 @@ export type TurnoUncheckedUpdateManyWithoutConsultorioInput = {
   finAtencion?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   canceladoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
+  modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2198,6 +2304,8 @@ export type TurnoCreateManyPacienteInput = {
   finAtencion?: Date | string | null
   canceladoAt?: Date | string | null
   motivoReprogramacion?: string | null
+  origen?: $Enums.OrigenTurno
+  modalidad?: $Enums.ModalidadAtencion | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2217,6 +2325,8 @@ export type TurnoUpdateWithoutPacienteInput = {
   finAtencion?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   canceladoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
+  modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2251,6 +2361,8 @@ export type TurnoUncheckedUpdateWithoutPacienteInput = {
   finAtencion?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   canceladoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
+  modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2279,6 +2391,8 @@ export type TurnoUncheckedUpdateManyWithoutPacienteInput = {
   finAtencion?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   canceladoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
+  modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2305,6 +2419,8 @@ export type TurnoCreateManyProfesionalInput = {
   finAtencion?: Date | string | null
   canceladoAt?: Date | string | null
   motivoReprogramacion?: string | null
+  origen?: $Enums.OrigenTurno
+  modalidad?: $Enums.ModalidadAtencion | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2324,6 +2440,8 @@ export type TurnoUpdateWithoutProfesionalInput = {
   finAtencion?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   canceladoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
+  modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2358,6 +2476,8 @@ export type TurnoUncheckedUpdateWithoutProfesionalInput = {
   finAtencion?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   canceladoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
+  modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2386,6 +2506,8 @@ export type TurnoUncheckedUpdateManyWithoutProfesionalInput = {
   finAtencion?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   canceladoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
+  modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2412,6 +2534,8 @@ export type TurnoCreateManyEspecialidadInput = {
   finAtencion?: Date | string | null
   canceladoAt?: Date | string | null
   motivoReprogramacion?: string | null
+  origen?: $Enums.OrigenTurno
+  modalidad?: $Enums.ModalidadAtencion | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2431,6 +2555,8 @@ export type TurnoUpdateWithoutEspecialidadInput = {
   finAtencion?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   canceladoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
+  modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2465,6 +2591,8 @@ export type TurnoUncheckedUpdateWithoutEspecialidadInput = {
   finAtencion?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   canceladoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
+  modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2493,6 +2621,8 @@ export type TurnoUncheckedUpdateManyWithoutEspecialidadInput = {
   finAtencion?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   canceladoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
+  modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2519,6 +2649,8 @@ export type TurnoCreateManyObraSocialInput = {
   finAtencion?: Date | string | null
   canceladoAt?: Date | string | null
   motivoReprogramacion?: string | null
+  origen?: $Enums.OrigenTurno
+  modalidad?: $Enums.ModalidadAtencion | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2538,6 +2670,8 @@ export type TurnoUpdateWithoutObraSocialInput = {
   finAtencion?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   canceladoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
+  modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2572,6 +2706,8 @@ export type TurnoUncheckedUpdateWithoutObraSocialInput = {
   finAtencion?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   canceladoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
+  modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2600,6 +2736,8 @@ export type TurnoUncheckedUpdateManyWithoutObraSocialInput = {
   finAtencion?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   canceladoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
+  modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2626,6 +2764,8 @@ export type TurnoCreateManySerieInput = {
   finAtencion?: Date | string | null
   canceladoAt?: Date | string | null
   motivoReprogramacion?: string | null
+  origen?: $Enums.OrigenTurno
+  modalidad?: $Enums.ModalidadAtencion | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2645,6 +2785,8 @@ export type TurnoUpdateWithoutSerieInput = {
   finAtencion?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   canceladoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
+  modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2679,6 +2821,8 @@ export type TurnoUncheckedUpdateWithoutSerieInput = {
   finAtencion?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   canceladoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
+  modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2707,6 +2851,8 @@ export type TurnoUncheckedUpdateManyWithoutSerieInput = {
   finAtencion?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   canceladoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
+  modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2733,6 +2879,8 @@ export type TurnoCreateManyGrupoInput = {
   finAtencion?: Date | string | null
   canceladoAt?: Date | string | null
   motivoReprogramacion?: string | null
+  origen?: $Enums.OrigenTurno
+  modalidad?: $Enums.ModalidadAtencion | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2752,6 +2900,8 @@ export type TurnoUpdateWithoutGrupoInput = {
   finAtencion?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   canceladoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
+  modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2786,6 +2936,8 @@ export type TurnoUncheckedUpdateWithoutGrupoInput = {
   finAtencion?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   canceladoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
+  modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2814,6 +2966,8 @@ export type TurnoUncheckedUpdateManyWithoutGrupoInput = {
   finAtencion?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   canceladoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
+  modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2881,6 +3035,8 @@ export type TurnoSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   finAtencion?: boolean
   canceladoAt?: boolean
   motivoReprogramacion?: boolean
+  origen?: boolean
+  modalidad?: boolean
   eliminadoAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -2920,12 +3076,14 @@ export type TurnoSelectScalar = {
   finAtencion?: boolean
   canceladoAt?: boolean
   motivoReprogramacion?: boolean
+  origen?: boolean
+  modalidad?: boolean
   eliminadoAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type TurnoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "consultorioId" | "pacienteId" | "profesionalId" | "especialidadId" | "obraSocialId" | "grupoId" | "serieId" | "ordenEnSerie" | "inicio" | "duracionMinutos" | "numeroSesion" | "esSesionConsulta" | "inicioModulo" | "monto" | "notas" | "estado" | "inicioAtencion" | "finAtencion" | "canceladoAt" | "motivoReprogramacion" | "eliminadoAt" | "createdAt" | "updatedAt", ExtArgs["result"]["turno"]>
+export type TurnoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "consultorioId" | "pacienteId" | "profesionalId" | "especialidadId" | "obraSocialId" | "grupoId" | "serieId" | "ordenEnSerie" | "inicio" | "duracionMinutos" | "numeroSesion" | "esSesionConsulta" | "inicioModulo" | "monto" | "notas" | "estado" | "inicioAtencion" | "finAtencion" | "canceladoAt" | "motivoReprogramacion" | "origen" | "modalidad" | "eliminadoAt" | "createdAt" | "updatedAt", ExtArgs["result"]["turno"]>
 export type TurnoInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   consultorio?: boolean | Prisma.ConsultorioDefaultArgs<ExtArgs>
   paciente?: boolean | Prisma.PacienteDefaultArgs<ExtArgs>
@@ -2974,6 +3132,8 @@ export type $TurnoPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     finAtencion: Date | null
     canceladoAt: Date | null
     motivoReprogramacion: string | null
+    origen: $Enums.OrigenTurno
+    modalidad: $Enums.ModalidadAtencion | null
     eliminadoAt: Date | null
     createdAt: Date
     updatedAt: Date
@@ -3376,6 +3536,8 @@ export interface TurnoFieldRefs {
   readonly finAtencion: Prisma.FieldRef<"Turno", 'DateTime'>
   readonly canceladoAt: Prisma.FieldRef<"Turno", 'DateTime'>
   readonly motivoReprogramacion: Prisma.FieldRef<"Turno", 'String'>
+  readonly origen: Prisma.FieldRef<"Turno", 'OrigenTurno'>
+  readonly modalidad: Prisma.FieldRef<"Turno", 'ModalidadAtencion'>
   readonly eliminadoAt: Prisma.FieldRef<"Turno", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Turno", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Turno", 'DateTime'>

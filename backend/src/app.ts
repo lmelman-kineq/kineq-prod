@@ -16,6 +16,7 @@ import { sanitizeRichText, stripToPlainText } from './sanitizeRichText'
 import { deleteFromBlob } from './blobStorage'
 import { renumerarSesionesPaciente, renumerarSesionesConsultorio } from './sesionesPack'
 import { cronWhatsappHandler } from './whatsappNotificaciones'
+import disponibilidadRoutes from './disponibilidadRoutes'
 import {
   ADMIN_DATA_ROLES,
   CLINICAL_ROLES,
@@ -101,6 +102,9 @@ app.use('/api', requireAuth)
 // seguir haciendo crecer este archivo — ver estadisticasRoutes.ts/estadisticasService.ts.
 app.use('/api/estadisticas', estadisticasRoutes)
 
+// Horarios de reserva online (Configuración → Reservas online).
+app.use('/api/disponibilidad', disponibilidadRoutes)
+
 // CONSULTORIO
 app.get('/api/consultorio', async (req, res) => {
   const consultorio = await prisma.consultorio.findUnique({ where: { id: req.usuario!.consultorioId } })
@@ -123,8 +127,30 @@ function isValidTimeZone(zone: string): boolean {
 app.patch('/api/consultorio', requireRole(RolUsuario.ADMINISTRADOR), async (req, res) => {
   const consultorioId = req.usuario!.consultorioId
   const allowed: any = {}
-  const fields = ['nombre', 'email', 'telefono', 'direccion', 'ciudad', 'provincia', 'zonaHoraria', 'diasCortePack']
+  const fields = [
+    'nombre', 'email', 'telefono', 'direccion', 'ciudad', 'provincia', 'zonaHoraria', 'diasCortePack',
+    'duracionTurnoMinutos', 'intervaloTurnoMinutos', 'anticipacionReservaMinutos', 'ventanaReservaDias', 'modalidadAtencion', 'reservasOnlineActivas',
+  ]
   for (const f of fields) if (f in req.body) allowed[f] = req.body[f]
+
+  // Agenda / reservas online: enteros en rangos razonables (duración 5 min a 8 h).
+  const rangos: Record<string, [number, number]> = {
+    duracionTurnoMinutos: [5, 480],
+    intervaloTurnoMinutos: [0, 240],
+    anticipacionReservaMinutos: [0, 30 * 24 * 60],
+    ventanaReservaDias: [1, 365],
+  }
+  for (const [campo, [min, max]] of Object.entries(rangos)) {
+    if (campo in allowed && (!Number.isInteger(allowed[campo]) || allowed[campo] < min || allowed[campo] > max)) {
+      return res.status(400).json({ error: `${campo} inválido` })
+    }
+  }
+  if ('modalidadAtencion' in allowed && !['PRESENCIAL', 'VIRTUAL', 'COMBINADA'].includes(allowed.modalidadAtencion)) {
+    return res.status(400).json({ error: 'modalidadAtencion inválida' })
+  }
+  if ('reservasOnlineActivas' in allowed && typeof allowed.reservasOnlineActivas !== 'boolean') {
+    return res.status(400).json({ error: 'reservasOnlineActivas inválido' })
+  }
 
   if ('diasCortePack' in allowed && (!Number.isInteger(allowed.diasCortePack) || allowed.diasCortePack < 1 || allowed.diasCortePack > 3650)) {
     return res.status(400).json({ error: 'diasCortePack inválido' })
@@ -584,8 +610,11 @@ app.patch('/api/profesionales/:profesionalId', requireRole(RolUsuario.ADMINISTRA
   if (Number.isNaN(profesionalId)) return res.status(400).json({ error: 'invalid id' })
 
   const allowed: any = {}
-  const fields = ['nombre', 'apellido', 'titulo', 'matricula', 'email', 'telefono', 'activo']
+  const fields = ['nombre', 'apellido', 'titulo', 'matricula', 'email', 'telefono', 'activo', 'aceptaReservasOnline']
   for (const f of fields) if (f in req.body) allowed[f] = req.body[f]
+  if ('aceptaReservasOnline' in allowed && typeof allowed.aceptaReservasOnline !== 'boolean') {
+    return res.status(400).json({ error: 'aceptaReservasOnline inválido' })
+  }
 
   const { especialidadIds } = req.body
   const especialidadIdList: number[] | undefined = Array.isArray(especialidadIds) ? especialidadIds.map(Number) : undefined

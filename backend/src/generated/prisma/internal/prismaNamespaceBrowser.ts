@@ -75,7 +75,8 @@ export const ModelName = {
   FichaEstudioComplementario: 'FichaEstudioComplementario',
   EstudioArchivo: 'EstudioArchivo',
   FichaSeccionEstado: 'FichaSeccionEstado',
-  NotificacionWhatsapp: 'NotificacionWhatsapp'
+  NotificacionWhatsapp: 'NotificacionWhatsapp',
+  DisponibilidadHoraria: 'DisponibilidadHoraria'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -105,6 +106,12 @@ export const ConsultorioScalarFieldEnum = {
   provincia: 'provincia',
   zonaHoraria: 'zonaHoraria',
   diasCortePack: 'diasCortePack',
+  duracionTurnoMinutos: 'duracionTurnoMinutos',
+  intervaloTurnoMinutos: 'intervaloTurnoMinutos',
+  anticipacionReservaMinutos: 'anticipacionReservaMinutos',
+  ventanaReservaDias: 'ventanaReservaDias',
+  modalidadAtencion: 'modalidadAtencion',
+  reservasOnlineActivas: 'reservasOnlineActivas',
   activo: 'activo',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -167,6 +174,7 @@ export const ProfesionalScalarFieldEnum = {
   telefono: 'telefono',
   activo: 'activo',
   deletedAt: 'deletedAt',
+  aceptaReservasOnline: 'aceptaReservasOnline',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -251,6 +259,8 @@ export const TurnoScalarFieldEnum = {
   finAtencion: 'finAtencion',
   canceladoAt: 'canceladoAt',
   motivoReprogramacion: 'motivoReprogramacion',
+  origen: 'origen',
+  modalidad: 'modalidad',
   eliminadoAt: 'eliminadoAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -532,6 +542,18 @@ export const NotificacionWhatsappScalarFieldEnum = {
 export type NotificacionWhatsappScalarFieldEnum = (typeof NotificacionWhatsappScalarFieldEnum)[keyof typeof NotificacionWhatsappScalarFieldEnum]
 
 
+export const DisponibilidadHorariaScalarFieldEnum = {
+  id: 'id',
+  consultorioId: 'consultorioId',
+  profesionalId: 'profesionalId',
+  diaSemana: 'diaSemana',
+  desde: 'desde',
+  hasta: 'hasta'
+} as const
+
+export type DisponibilidadHorariaScalarFieldEnum = (typeof DisponibilidadHorariaScalarFieldEnum)[keyof typeof DisponibilidadHorariaScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -763,4 +785,12 @@ export const NotificacionWhatsappOrderByRelevanceFieldEnum = {
 } as const
 
 export type NotificacionWhatsappOrderByRelevanceFieldEnum = (typeof NotificacionWhatsappOrderByRelevanceFieldEnum)[keyof typeof NotificacionWhatsappOrderByRelevanceFieldEnum]
+
+
+export const DisponibilidadHorariaOrderByRelevanceFieldEnum = {
+  desde: 'desde',
+  hasta: 'hasta'
+} as const
+
+export type DisponibilidadHorariaOrderByRelevanceFieldEnum = (typeof DisponibilidadHorariaOrderByRelevanceFieldEnum)[keyof typeof DisponibilidadHorariaOrderByRelevanceFieldEnum]
 

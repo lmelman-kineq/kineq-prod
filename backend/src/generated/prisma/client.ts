@@ -164,3 +164,8 @@ export type FichaSeccionEstado = Prisma.FichaSeccionEstadoModel
  * 
  */
 export type NotificacionWhatsapp = Prisma.NotificacionWhatsappModel
+/**
+ * Model DisponibilidadHoraria
+ * 
+ */
+export type DisponibilidadHoraria = Prisma.DisponibilidadHorariaModel

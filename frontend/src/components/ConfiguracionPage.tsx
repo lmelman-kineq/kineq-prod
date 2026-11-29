@@ -6,6 +6,7 @@ import ConfiguracionUsuarios from './ConfiguracionUsuarios'
 import ConfiguracionProfesionales from './ConfiguracionProfesionales'
 import ConfiguracionEspecialidades from './ConfiguracionEspecialidades'
 import ConfiguracionObrasSociales from './ConfiguracionObrasSociales'
+import ConfiguracionReservas from './ConfiguracionReservas'
 
 type ConfiguracionPageProps = {
   onRequestConfirm: (dialog: ConfirmDialogOptions) => void
@@ -18,6 +19,7 @@ const TABS: ClinicalTab[] = [
   { key: 'profesionales', label: 'Profesionales' },
   { key: 'especialidades', label: 'Especialidades' },
   { key: 'obras-sociales', label: 'Obras sociales' },
+  { key: 'reservas', label: 'Reservas online' },
 ]
 
 export default function ConfiguracionPage({ onRequestConfirm, onProfesionalesChanged }: ConfiguracionPageProps) {
@@ -29,6 +31,7 @@ export default function ConfiguracionPage({ onRequestConfirm, onProfesionalesCha
     profesionales: <ConfiguracionProfesionales onRequestConfirm={onRequestConfirm} onProfesionalesChanged={onProfesionalesChanged} />,
     especialidades: <ConfiguracionEspecialidades onRequestConfirm={onRequestConfirm} />,
     'obras-sociales': <ConfiguracionObrasSociales onRequestConfirm={onRequestConfirm} />,
+    reservas: <ConfiguracionReservas />,
   }
 
   return (

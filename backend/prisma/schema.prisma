@@ -110,6 +110,16 @@ model Consultorio {
   // el siguiente turno arranca un pack de sesiones nuevo (numeroSesion
   // vuelve a 1). Ver renumerarSesionesPaciente() en app.ts.
   diasCortePack Int     @default(60)
+  // Agenda y reservas online (página pública /reservar/:slug). La duración
+  // por defecto también precarga "Nuevo turno" en la app interna.
+  duracionTurnoMinutos       Int               @default(60)
+  intervaloTurnoMinutos      Int               @default(0)
+  // Con cuánta anticipación mínima / máxima puede reservar un paciente.
+  anticipacionReservaMinutos Int               @default(120)
+  ventanaReservaDias         Int               @default(30)
+  modalidadAtencion          ModalidadAtencion @default(PRESENCIAL)
+  // Apagado por defecto: la página pública responde 404 hasta activarla.
+  reservasOnlineActivas      Boolean           @default(false)
   activo      Boolean  @default(true)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
@@ -136,6 +146,7 @@ model Consultorio {
   plantillasEvolucion       PlantillaEvolucion[]
   seriesTurno               SerieTurno[]
   notificacionesWhatsapp    NotificacionWhatsapp[]
+  disponibilidades          DisponibilidadHoraria[]
 
   @@index([activo])
 }
@@ -221,6 +232,8 @@ model Profesional {
   // Configuración. Nunca se borra físicamente si tiene historial (turnos o
   // evoluciones) — ver DELETE /api/profesionales/:id.
   deletedAt     DateTime?
+  // Se ofrece en la página pública de reservas (si el consultorio la activó).
+  aceptaReservasOnline Boolean @default(true)
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
 
@@ -231,6 +244,7 @@ model Profesional {
   usuario           Usuario?
   fichasResponsable FichaInicial[]
   estudios          FichaEstudioComplementario[]
+  disponibilidades  DisponibilidadHoraria[]
 
   @@index([consultorioId, activo])
   @@index([consultorioId, apellido, nombre])
@@ -384,6 +398,11 @@ model Turno {
   // Justificación opcional al pasar a REPROGRAMADO. Solo tiene valor mientras
   // el turno está en ese estado: al salir de REPROGRAMADO se limpia (PATCH).
   motivoReprogramacion String? @db.Text
+  // Quién creó el turno: el consultorio desde Kineq o el paciente desde la
+  // página pública. Solo AUTORESERVA dispara el aviso de reserva por WhatsApp.
+  origen               OrigenTurno        @default(KINEQ)
+  // Solo con consultorio en modalidad COMBINADA: la que eligió el paciente.
+  modalidad            ModalidadAtencion?
   // Baja lógica — nunca DELETE físico. La FK Evolucion.turnoId ya es
   // onDelete: SetNull, así que un delete físico no destruiría evoluciones,
   // pero SÍ desaparecería silenciosamente de estadísticas históricas
@@ -887,4 +906,33 @@ model NotificacionWhatsapp {
   @@unique([turnoId, tipo, turnoInicio])
   @@index([consultorioId, estado])
   @@index([estado, proximoIntentoAt])
+}
+
+enum ModalidadAtencion {
+  PRESENCIAL
+  VIRTUAL
+  COMBINADA
+}
+
+enum OrigenTurno {
+  KINEQ
+  AUTORESERVA
+}
+
+// Franjas semanales en las que se pueden reservar turnos online. Las del
+// consultorio tienen profesionalId null; un profesional con al menos una
+// franja propia usa solo las suyas (ej. atiende martes y jueves). Horas de
+// pared del consultorio ('HH:MM', hasta exclusivo). Ver disponibilidad.ts.
+model DisponibilidadHoraria {
+  id            Int     @id @default(autoincrement())
+  consultorioId Int
+  profesionalId Int?
+  diaSemana     Int // 0 = domingo … 6 = sábado
+  desde         String
+  hasta         String
+
+  consultorio Consultorio  @relation(fields: [consultorioId], references: [id], onDelete: Cascade)
+  profesional Profesional? @relation(fields: [profesionalId], references: [id], onDelete: Cascade)
+
+  @@index([consultorioId, profesionalId])
 }

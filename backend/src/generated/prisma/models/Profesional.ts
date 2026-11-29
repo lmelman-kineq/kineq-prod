@@ -47,6 +47,7 @@ export type ProfesionalMinAggregateOutputType = {
   telefono: string | null
   activo: boolean | null
   deletedAt: Date | null
+  aceptaReservasOnline: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -62,6 +63,7 @@ export type ProfesionalMaxAggregateOutputType = {
   telefono: string | null
   activo: boolean | null
   deletedAt: Date | null
+  aceptaReservasOnline: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -77,6 +79,7 @@ export type ProfesionalCountAggregateOutputType = {
   telefono: number
   activo: number
   deletedAt: number
+  aceptaReservasOnline: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -104,6 +107,7 @@ export type ProfesionalMinAggregateInputType = {
   telefono?: true
   activo?: true
   deletedAt?: true
+  aceptaReservasOnline?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -119,6 +123,7 @@ export type ProfesionalMaxAggregateInputType = {
   telefono?: true
   activo?: true
   deletedAt?: true
+  aceptaReservasOnline?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -134,6 +139,7 @@ export type ProfesionalCountAggregateInputType = {
   telefono?: true
   activo?: true
   deletedAt?: true
+  aceptaReservasOnline?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -236,6 +242,7 @@ export type ProfesionalGroupByOutputType = {
   telefono: string | null
   activo: boolean
   deletedAt: Date | null
+  aceptaReservasOnline: boolean
   createdAt: Date
   updatedAt: Date
   _count: ProfesionalCountAggregateOutputType | null
@@ -274,6 +281,7 @@ export type ProfesionalWhereInput = {
   telefono?: Prisma.StringNullableFilter<"Profesional"> | string | null
   activo?: Prisma.BoolFilter<"Profesional"> | boolean
   deletedAt?: Prisma.DateTimeNullableFilter<"Profesional"> | Date | string | null
+  aceptaReservasOnline?: Prisma.BoolFilter<"Profesional"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Profesional"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Profesional"> | Date | string
   consultorio?: Prisma.XOR<Prisma.ConsultorioScalarRelationFilter, Prisma.ConsultorioWhereInput>
@@ -283,6 +291,7 @@ export type ProfesionalWhereInput = {
   usuario?: Prisma.XOR<Prisma.UsuarioNullableScalarRelationFilter, Prisma.UsuarioWhereInput> | null
   fichasResponsable?: Prisma.FichaInicialListRelationFilter
   estudios?: Prisma.FichaEstudioComplementarioListRelationFilter
+  disponibilidades?: Prisma.DisponibilidadHorariaListRelationFilter
 }
 
 export type ProfesionalOrderByWithRelationInput = {
@@ -296,6 +305,7 @@ export type ProfesionalOrderByWithRelationInput = {
   telefono?: Prisma.SortOrderInput | Prisma.SortOrder
   activo?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  aceptaReservasOnline?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   consultorio?: Prisma.ConsultorioOrderByWithRelationInput
@@ -305,6 +315,7 @@ export type ProfesionalOrderByWithRelationInput = {
   usuario?: Prisma.UsuarioOrderByWithRelationInput
   fichasResponsable?: Prisma.FichaInicialOrderByRelationAggregateInput
   estudios?: Prisma.FichaEstudioComplementarioOrderByRelationAggregateInput
+  disponibilidades?: Prisma.DisponibilidadHorariaOrderByRelationAggregateInput
   _relevance?: Prisma.ProfesionalOrderByRelevanceInput
 }
 
@@ -322,6 +333,7 @@ export type ProfesionalWhereUniqueInput = Prisma.AtLeast<{
   telefono?: Prisma.StringNullableFilter<"Profesional"> | string | null
   activo?: Prisma.BoolFilter<"Profesional"> | boolean
   deletedAt?: Prisma.DateTimeNullableFilter<"Profesional"> | Date | string | null
+  aceptaReservasOnline?: Prisma.BoolFilter<"Profesional"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Profesional"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Profesional"> | Date | string
   consultorio?: Prisma.XOR<Prisma.ConsultorioScalarRelationFilter, Prisma.ConsultorioWhereInput>
@@ -331,6 +343,7 @@ export type ProfesionalWhereUniqueInput = Prisma.AtLeast<{
   usuario?: Prisma.XOR<Prisma.UsuarioNullableScalarRelationFilter, Prisma.UsuarioWhereInput> | null
   fichasResponsable?: Prisma.FichaInicialListRelationFilter
   estudios?: Prisma.FichaEstudioComplementarioListRelationFilter
+  disponibilidades?: Prisma.DisponibilidadHorariaListRelationFilter
 }, "id">
 
 export type ProfesionalOrderByWithAggregationInput = {
@@ -344,6 +357,7 @@ export type ProfesionalOrderByWithAggregationInput = {
   telefono?: Prisma.SortOrderInput | Prisma.SortOrder
   activo?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  aceptaReservasOnline?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.ProfesionalCountOrderByAggregateInput
@@ -367,6 +381,7 @@ export type ProfesionalScalarWhereWithAggregatesInput = {
   telefono?: Prisma.StringNullableWithAggregatesFilter<"Profesional"> | string | null
   activo?: Prisma.BoolWithAggregatesFilter<"Profesional"> | boolean
   deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Profesional"> | Date | string | null
+  aceptaReservasOnline?: Prisma.BoolWithAggregatesFilter<"Profesional"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Profesional"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Profesional"> | Date | string
 }
@@ -380,6 +395,7 @@ export type ProfesionalCreateInput = {
   telefono?: string | null
   activo?: boolean
   deletedAt?: Date | string | null
+  aceptaReservasOnline?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   consultorio: Prisma.ConsultorioCreateNestedOneWithoutProfesionalesInput
@@ -389,6 +405,7 @@ export type ProfesionalCreateInput = {
   usuario?: Prisma.UsuarioCreateNestedOneWithoutProfesionalInput
   fichasResponsable?: Prisma.FichaInicialCreateNestedManyWithoutProfesionalResponsableInput
   estudios?: Prisma.FichaEstudioComplementarioCreateNestedManyWithoutProfesionalInput
+  disponibilidades?: Prisma.DisponibilidadHorariaCreateNestedManyWithoutProfesionalInput
 }
 
 export type ProfesionalUncheckedCreateInput = {
@@ -402,6 +419,7 @@ export type ProfesionalUncheckedCreateInput = {
   telefono?: string | null
   activo?: boolean
   deletedAt?: Date | string | null
+  aceptaReservasOnline?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   especialidades?: Prisma.ProfesionalEspecialidadUncheckedCreateNestedManyWithoutProfesionalInput
@@ -410,6 +428,7 @@ export type ProfesionalUncheckedCreateInput = {
   usuario?: Prisma.UsuarioUncheckedCreateNestedOneWithoutProfesionalInput
   fichasResponsable?: Prisma.FichaInicialUncheckedCreateNestedManyWithoutProfesionalResponsableInput
   estudios?: Prisma.FichaEstudioComplementarioUncheckedCreateNestedManyWithoutProfesionalInput
+  disponibilidades?: Prisma.DisponibilidadHorariaUncheckedCreateNestedManyWithoutProfesionalInput
 }
 
 export type ProfesionalUpdateInput = {
@@ -421,6 +440,7 @@ export type ProfesionalUpdateInput = {
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aceptaReservasOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   consultorio?: Prisma.ConsultorioUpdateOneRequiredWithoutProfesionalesNestedInput
@@ -430,6 +450,7 @@ export type ProfesionalUpdateInput = {
   usuario?: Prisma.UsuarioUpdateOneWithoutProfesionalNestedInput
   fichasResponsable?: Prisma.FichaInicialUpdateManyWithoutProfesionalResponsableNestedInput
   estudios?: Prisma.FichaEstudioComplementarioUpdateManyWithoutProfesionalNestedInput
+  disponibilidades?: Prisma.DisponibilidadHorariaUpdateManyWithoutProfesionalNestedInput
 }
 
 export type ProfesionalUncheckedUpdateInput = {
@@ -443,6 +464,7 @@ export type ProfesionalUncheckedUpdateInput = {
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aceptaReservasOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   especialidades?: Prisma.ProfesionalEspecialidadUncheckedUpdateManyWithoutProfesionalNestedInput
@@ -451,6 +473,7 @@ export type ProfesionalUncheckedUpdateInput = {
   usuario?: Prisma.UsuarioUncheckedUpdateOneWithoutProfesionalNestedInput
   fichasResponsable?: Prisma.FichaInicialUncheckedUpdateManyWithoutProfesionalResponsableNestedInput
   estudios?: Prisma.FichaEstudioComplementarioUncheckedUpdateManyWithoutProfesionalNestedInput
+  disponibilidades?: Prisma.DisponibilidadHorariaUncheckedUpdateManyWithoutProfesionalNestedInput
 }
 
 export type ProfesionalCreateManyInput = {
@@ -464,6 +487,7 @@ export type ProfesionalCreateManyInput = {
   telefono?: string | null
   activo?: boolean
   deletedAt?: Date | string | null
+  aceptaReservasOnline?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -477,6 +501,7 @@ export type ProfesionalUpdateManyMutationInput = {
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aceptaReservasOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -492,6 +517,7 @@ export type ProfesionalUncheckedUpdateManyInput = {
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aceptaReservasOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -528,6 +554,7 @@ export type ProfesionalCountOrderByAggregateInput = {
   telefono?: Prisma.SortOrder
   activo?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
+  aceptaReservasOnline?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -548,6 +575,7 @@ export type ProfesionalMaxOrderByAggregateInput = {
   telefono?: Prisma.SortOrder
   activo?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
+  aceptaReservasOnline?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -563,6 +591,7 @@ export type ProfesionalMinOrderByAggregateInput = {
   telefono?: Prisma.SortOrder
   activo?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
+  aceptaReservasOnline?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -709,6 +738,22 @@ export type ProfesionalUpdateOneWithoutEstudiosNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProfesionalUpdateToOneWithWhereWithoutEstudiosInput, Prisma.ProfesionalUpdateWithoutEstudiosInput>, Prisma.ProfesionalUncheckedUpdateWithoutEstudiosInput>
 }
 
+export type ProfesionalCreateNestedOneWithoutDisponibilidadesInput = {
+  create?: Prisma.XOR<Prisma.ProfesionalCreateWithoutDisponibilidadesInput, Prisma.ProfesionalUncheckedCreateWithoutDisponibilidadesInput>
+  connectOrCreate?: Prisma.ProfesionalCreateOrConnectWithoutDisponibilidadesInput
+  connect?: Prisma.ProfesionalWhereUniqueInput
+}
+
+export type ProfesionalUpdateOneWithoutDisponibilidadesNestedInput = {
+  create?: Prisma.XOR<Prisma.ProfesionalCreateWithoutDisponibilidadesInput, Prisma.ProfesionalUncheckedCreateWithoutDisponibilidadesInput>
+  connectOrCreate?: Prisma.ProfesionalCreateOrConnectWithoutDisponibilidadesInput
+  upsert?: Prisma.ProfesionalUpsertWithoutDisponibilidadesInput
+  disconnect?: Prisma.ProfesionalWhereInput | boolean
+  delete?: Prisma.ProfesionalWhereInput | boolean
+  connect?: Prisma.ProfesionalWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProfesionalUpdateToOneWithWhereWithoutDisponibilidadesInput, Prisma.ProfesionalUpdateWithoutDisponibilidadesInput>, Prisma.ProfesionalUncheckedUpdateWithoutDisponibilidadesInput>
+}
+
 export type ProfesionalCreateWithoutConsultorioInput = {
   nombre: string
   apellido: string
@@ -718,6 +763,7 @@ export type ProfesionalCreateWithoutConsultorioInput = {
   telefono?: string | null
   activo?: boolean
   deletedAt?: Date | string | null
+  aceptaReservasOnline?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   especialidades?: Prisma.ProfesionalEspecialidadCreateNestedManyWithoutProfesionalInput
@@ -726,6 +772,7 @@ export type ProfesionalCreateWithoutConsultorioInput = {
   usuario?: Prisma.UsuarioCreateNestedOneWithoutProfesionalInput
   fichasResponsable?: Prisma.FichaInicialCreateNestedManyWithoutProfesionalResponsableInput
   estudios?: Prisma.FichaEstudioComplementarioCreateNestedManyWithoutProfesionalInput
+  disponibilidades?: Prisma.DisponibilidadHorariaCreateNestedManyWithoutProfesionalInput
 }
 
 export type ProfesionalUncheckedCreateWithoutConsultorioInput = {
@@ -738,6 +785,7 @@ export type ProfesionalUncheckedCreateWithoutConsultorioInput = {
   telefono?: string | null
   activo?: boolean
   deletedAt?: Date | string | null
+  aceptaReservasOnline?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   especialidades?: Prisma.ProfesionalEspecialidadUncheckedCreateNestedManyWithoutProfesionalInput
@@ -746,6 +794,7 @@ export type ProfesionalUncheckedCreateWithoutConsultorioInput = {
   usuario?: Prisma.UsuarioUncheckedCreateNestedOneWithoutProfesionalInput
   fichasResponsable?: Prisma.FichaInicialUncheckedCreateNestedManyWithoutProfesionalResponsableInput
   estudios?: Prisma.FichaEstudioComplementarioUncheckedCreateNestedManyWithoutProfesionalInput
+  disponibilidades?: Prisma.DisponibilidadHorariaUncheckedCreateNestedManyWithoutProfesionalInput
 }
 
 export type ProfesionalCreateOrConnectWithoutConsultorioInput = {
@@ -788,6 +837,7 @@ export type ProfesionalScalarWhereInput = {
   telefono?: Prisma.StringNullableFilter<"Profesional"> | string | null
   activo?: Prisma.BoolFilter<"Profesional"> | boolean
   deletedAt?: Prisma.DateTimeNullableFilter<"Profesional"> | Date | string | null
+  aceptaReservasOnline?: Prisma.BoolFilter<"Profesional"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Profesional"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Profesional"> | Date | string
 }
@@ -801,6 +851,7 @@ export type ProfesionalCreateWithoutUsuarioInput = {
   telefono?: string | null
   activo?: boolean
   deletedAt?: Date | string | null
+  aceptaReservasOnline?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   consultorio: Prisma.ConsultorioCreateNestedOneWithoutProfesionalesInput
@@ -809,6 +860,7 @@ export type ProfesionalCreateWithoutUsuarioInput = {
   evoluciones?: Prisma.EvolucionCreateNestedManyWithoutProfesionalInput
   fichasResponsable?: Prisma.FichaInicialCreateNestedManyWithoutProfesionalResponsableInput
   estudios?: Prisma.FichaEstudioComplementarioCreateNestedManyWithoutProfesionalInput
+  disponibilidades?: Prisma.DisponibilidadHorariaCreateNestedManyWithoutProfesionalInput
 }
 
 export type ProfesionalUncheckedCreateWithoutUsuarioInput = {
@@ -822,6 +874,7 @@ export type ProfesionalUncheckedCreateWithoutUsuarioInput = {
   telefono?: string | null
   activo?: boolean
   deletedAt?: Date | string | null
+  aceptaReservasOnline?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   especialidades?: Prisma.ProfesionalEspecialidadUncheckedCreateNestedManyWithoutProfesionalInput
@@ -829,6 +882,7 @@ export type ProfesionalUncheckedCreateWithoutUsuarioInput = {
   evoluciones?: Prisma.EvolucionUncheckedCreateNestedManyWithoutProfesionalInput
   fichasResponsable?: Prisma.FichaInicialUncheckedCreateNestedManyWithoutProfesionalResponsableInput
   estudios?: Prisma.FichaEstudioComplementarioUncheckedCreateNestedManyWithoutProfesionalInput
+  disponibilidades?: Prisma.DisponibilidadHorariaUncheckedCreateNestedManyWithoutProfesionalInput
 }
 
 export type ProfesionalCreateOrConnectWithoutUsuarioInput = {
@@ -856,6 +910,7 @@ export type ProfesionalUpdateWithoutUsuarioInput = {
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aceptaReservasOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   consultorio?: Prisma.ConsultorioUpdateOneRequiredWithoutProfesionalesNestedInput
@@ -864,6 +919,7 @@ export type ProfesionalUpdateWithoutUsuarioInput = {
   evoluciones?: Prisma.EvolucionUpdateManyWithoutProfesionalNestedInput
   fichasResponsable?: Prisma.FichaInicialUpdateManyWithoutProfesionalResponsableNestedInput
   estudios?: Prisma.FichaEstudioComplementarioUpdateManyWithoutProfesionalNestedInput
+  disponibilidades?: Prisma.DisponibilidadHorariaUpdateManyWithoutProfesionalNestedInput
 }
 
 export type ProfesionalUncheckedUpdateWithoutUsuarioInput = {
@@ -877,6 +933,7 @@ export type ProfesionalUncheckedUpdateWithoutUsuarioInput = {
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aceptaReservasOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   especialidades?: Prisma.ProfesionalEspecialidadUncheckedUpdateManyWithoutProfesionalNestedInput
@@ -884,6 +941,7 @@ export type ProfesionalUncheckedUpdateWithoutUsuarioInput = {
   evoluciones?: Prisma.EvolucionUncheckedUpdateManyWithoutProfesionalNestedInput
   fichasResponsable?: Prisma.FichaInicialUncheckedUpdateManyWithoutProfesionalResponsableNestedInput
   estudios?: Prisma.FichaEstudioComplementarioUncheckedUpdateManyWithoutProfesionalNestedInput
+  disponibilidades?: Prisma.DisponibilidadHorariaUncheckedUpdateManyWithoutProfesionalNestedInput
 }
 
 export type ProfesionalCreateWithoutEspecialidadesInput = {
@@ -895,6 +953,7 @@ export type ProfesionalCreateWithoutEspecialidadesInput = {
   telefono?: string | null
   activo?: boolean
   deletedAt?: Date | string | null
+  aceptaReservasOnline?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   consultorio: Prisma.ConsultorioCreateNestedOneWithoutProfesionalesInput
@@ -903,6 +962,7 @@ export type ProfesionalCreateWithoutEspecialidadesInput = {
   usuario?: Prisma.UsuarioCreateNestedOneWithoutProfesionalInput
   fichasResponsable?: Prisma.FichaInicialCreateNestedManyWithoutProfesionalResponsableInput
   estudios?: Prisma.FichaEstudioComplementarioCreateNestedManyWithoutProfesionalInput
+  disponibilidades?: Prisma.DisponibilidadHorariaCreateNestedManyWithoutProfesionalInput
 }
 
 export type ProfesionalUncheckedCreateWithoutEspecialidadesInput = {
@@ -916,6 +976,7 @@ export type ProfesionalUncheckedCreateWithoutEspecialidadesInput = {
   telefono?: string | null
   activo?: boolean
   deletedAt?: Date | string | null
+  aceptaReservasOnline?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   turnos?: Prisma.TurnoUncheckedCreateNestedManyWithoutProfesionalInput
@@ -923,6 +984,7 @@ export type ProfesionalUncheckedCreateWithoutEspecialidadesInput = {
   usuario?: Prisma.UsuarioUncheckedCreateNestedOneWithoutProfesionalInput
   fichasResponsable?: Prisma.FichaInicialUncheckedCreateNestedManyWithoutProfesionalResponsableInput
   estudios?: Prisma.FichaEstudioComplementarioUncheckedCreateNestedManyWithoutProfesionalInput
+  disponibilidades?: Prisma.DisponibilidadHorariaUncheckedCreateNestedManyWithoutProfesionalInput
 }
 
 export type ProfesionalCreateOrConnectWithoutEspecialidadesInput = {
@@ -950,6 +1012,7 @@ export type ProfesionalUpdateWithoutEspecialidadesInput = {
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aceptaReservasOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   consultorio?: Prisma.ConsultorioUpdateOneRequiredWithoutProfesionalesNestedInput
@@ -958,6 +1021,7 @@ export type ProfesionalUpdateWithoutEspecialidadesInput = {
   usuario?: Prisma.UsuarioUpdateOneWithoutProfesionalNestedInput
   fichasResponsable?: Prisma.FichaInicialUpdateManyWithoutProfesionalResponsableNestedInput
   estudios?: Prisma.FichaEstudioComplementarioUpdateManyWithoutProfesionalNestedInput
+  disponibilidades?: Prisma.DisponibilidadHorariaUpdateManyWithoutProfesionalNestedInput
 }
 
 export type ProfesionalUncheckedUpdateWithoutEspecialidadesInput = {
@@ -971,6 +1035,7 @@ export type ProfesionalUncheckedUpdateWithoutEspecialidadesInput = {
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aceptaReservasOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   turnos?: Prisma.TurnoUncheckedUpdateManyWithoutProfesionalNestedInput
@@ -978,6 +1043,7 @@ export type ProfesionalUncheckedUpdateWithoutEspecialidadesInput = {
   usuario?: Prisma.UsuarioUncheckedUpdateOneWithoutProfesionalNestedInput
   fichasResponsable?: Prisma.FichaInicialUncheckedUpdateManyWithoutProfesionalResponsableNestedInput
   estudios?: Prisma.FichaEstudioComplementarioUncheckedUpdateManyWithoutProfesionalNestedInput
+  disponibilidades?: Prisma.DisponibilidadHorariaUncheckedUpdateManyWithoutProfesionalNestedInput
 }
 
 export type ProfesionalCreateWithoutTurnosInput = {
@@ -989,6 +1055,7 @@ export type ProfesionalCreateWithoutTurnosInput = {
   telefono?: string | null
   activo?: boolean
   deletedAt?: Date | string | null
+  aceptaReservasOnline?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   consultorio: Prisma.ConsultorioCreateNestedOneWithoutProfesionalesInput
@@ -997,6 +1064,7 @@ export type ProfesionalCreateWithoutTurnosInput = {
   usuario?: Prisma.UsuarioCreateNestedOneWithoutProfesionalInput
   fichasResponsable?: Prisma.FichaInicialCreateNestedManyWithoutProfesionalResponsableInput
   estudios?: Prisma.FichaEstudioComplementarioCreateNestedManyWithoutProfesionalInput
+  disponibilidades?: Prisma.DisponibilidadHorariaCreateNestedManyWithoutProfesionalInput
 }
 
 export type ProfesionalUncheckedCreateWithoutTurnosInput = {
@@ -1010,6 +1078,7 @@ export type ProfesionalUncheckedCreateWithoutTurnosInput = {
   telefono?: string | null
   activo?: boolean
   deletedAt?: Date | string | null
+  aceptaReservasOnline?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   especialidades?: Prisma.ProfesionalEspecialidadUncheckedCreateNestedManyWithoutProfesionalInput
@@ -1017,6 +1086,7 @@ export type ProfesionalUncheckedCreateWithoutTurnosInput = {
   usuario?: Prisma.UsuarioUncheckedCreateNestedOneWithoutProfesionalInput
   fichasResponsable?: Prisma.FichaInicialUncheckedCreateNestedManyWithoutProfesionalResponsableInput
   estudios?: Prisma.FichaEstudioComplementarioUncheckedCreateNestedManyWithoutProfesionalInput
+  disponibilidades?: Prisma.DisponibilidadHorariaUncheckedCreateNestedManyWithoutProfesionalInput
 }
 
 export type ProfesionalCreateOrConnectWithoutTurnosInput = {
@@ -1044,6 +1114,7 @@ export type ProfesionalUpdateWithoutTurnosInput = {
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aceptaReservasOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   consultorio?: Prisma.ConsultorioUpdateOneRequiredWithoutProfesionalesNestedInput
@@ -1052,6 +1123,7 @@ export type ProfesionalUpdateWithoutTurnosInput = {
   usuario?: Prisma.UsuarioUpdateOneWithoutProfesionalNestedInput
   fichasResponsable?: Prisma.FichaInicialUpdateManyWithoutProfesionalResponsableNestedInput
   estudios?: Prisma.FichaEstudioComplementarioUpdateManyWithoutProfesionalNestedInput
+  disponibilidades?: Prisma.DisponibilidadHorariaUpdateManyWithoutProfesionalNestedInput
 }
 
 export type ProfesionalUncheckedUpdateWithoutTurnosInput = {
@@ -1065,6 +1137,7 @@ export type ProfesionalUncheckedUpdateWithoutTurnosInput = {
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aceptaReservasOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   especialidades?: Prisma.ProfesionalEspecialidadUncheckedUpdateManyWithoutProfesionalNestedInput
@@ -1072,6 +1145,7 @@ export type ProfesionalUncheckedUpdateWithoutTurnosInput = {
   usuario?: Prisma.UsuarioUncheckedUpdateOneWithoutProfesionalNestedInput
   fichasResponsable?: Prisma.FichaInicialUncheckedUpdateManyWithoutProfesionalResponsableNestedInput
   estudios?: Prisma.FichaEstudioComplementarioUncheckedUpdateManyWithoutProfesionalNestedInput
+  disponibilidades?: Prisma.DisponibilidadHorariaUncheckedUpdateManyWithoutProfesionalNestedInput
 }
 
 export type ProfesionalCreateWithoutEvolucionesInput = {
@@ -1083,6 +1157,7 @@ export type ProfesionalCreateWithoutEvolucionesInput = {
   telefono?: string | null
   activo?: boolean
   deletedAt?: Date | string | null
+  aceptaReservasOnline?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   consultorio: Prisma.ConsultorioCreateNestedOneWithoutProfesionalesInput
@@ -1091,6 +1166,7 @@ export type ProfesionalCreateWithoutEvolucionesInput = {
   usuario?: Prisma.UsuarioCreateNestedOneWithoutProfesionalInput
   fichasResponsable?: Prisma.FichaInicialCreateNestedManyWithoutProfesionalResponsableInput
   estudios?: Prisma.FichaEstudioComplementarioCreateNestedManyWithoutProfesionalInput
+  disponibilidades?: Prisma.DisponibilidadHorariaCreateNestedManyWithoutProfesionalInput
 }
 
 export type ProfesionalUncheckedCreateWithoutEvolucionesInput = {
@@ -1104,6 +1180,7 @@ export type ProfesionalUncheckedCreateWithoutEvolucionesInput = {
   telefono?: string | null
   activo?: boolean
   deletedAt?: Date | string | null
+  aceptaReservasOnline?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   especialidades?: Prisma.ProfesionalEspecialidadUncheckedCreateNestedManyWithoutProfesionalInput
@@ -1111,6 +1188,7 @@ export type ProfesionalUncheckedCreateWithoutEvolucionesInput = {
   usuario?: Prisma.UsuarioUncheckedCreateNestedOneWithoutProfesionalInput
   fichasResponsable?: Prisma.FichaInicialUncheckedCreateNestedManyWithoutProfesionalResponsableInput
   estudios?: Prisma.FichaEstudioComplementarioUncheckedCreateNestedManyWithoutProfesionalInput
+  disponibilidades?: Prisma.DisponibilidadHorariaUncheckedCreateNestedManyWithoutProfesionalInput
 }
 
 export type ProfesionalCreateOrConnectWithoutEvolucionesInput = {
@@ -1138,6 +1216,7 @@ export type ProfesionalUpdateWithoutEvolucionesInput = {
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aceptaReservasOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   consultorio?: Prisma.ConsultorioUpdateOneRequiredWithoutProfesionalesNestedInput
@@ -1146,6 +1225,7 @@ export type ProfesionalUpdateWithoutEvolucionesInput = {
   usuario?: Prisma.UsuarioUpdateOneWithoutProfesionalNestedInput
   fichasResponsable?: Prisma.FichaInicialUpdateManyWithoutProfesionalResponsableNestedInput
   estudios?: Prisma.FichaEstudioComplementarioUpdateManyWithoutProfesionalNestedInput
+  disponibilidades?: Prisma.DisponibilidadHorariaUpdateManyWithoutProfesionalNestedInput
 }
 
 export type ProfesionalUncheckedUpdateWithoutEvolucionesInput = {
@@ -1159,6 +1239,7 @@ export type ProfesionalUncheckedUpdateWithoutEvolucionesInput = {
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aceptaReservasOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   especialidades?: Prisma.ProfesionalEspecialidadUncheckedUpdateManyWithoutProfesionalNestedInput
@@ -1166,6 +1247,7 @@ export type ProfesionalUncheckedUpdateWithoutEvolucionesInput = {
   usuario?: Prisma.UsuarioUncheckedUpdateOneWithoutProfesionalNestedInput
   fichasResponsable?: Prisma.FichaInicialUncheckedUpdateManyWithoutProfesionalResponsableNestedInput
   estudios?: Prisma.FichaEstudioComplementarioUncheckedUpdateManyWithoutProfesionalNestedInput
+  disponibilidades?: Prisma.DisponibilidadHorariaUncheckedUpdateManyWithoutProfesionalNestedInput
 }
 
 export type ProfesionalCreateWithoutFichasResponsableInput = {
@@ -1177,6 +1259,7 @@ export type ProfesionalCreateWithoutFichasResponsableInput = {
   telefono?: string | null
   activo?: boolean
   deletedAt?: Date | string | null
+  aceptaReservasOnline?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   consultorio: Prisma.ConsultorioCreateNestedOneWithoutProfesionalesInput
@@ -1185,6 +1268,7 @@ export type ProfesionalCreateWithoutFichasResponsableInput = {
   evoluciones?: Prisma.EvolucionCreateNestedManyWithoutProfesionalInput
   usuario?: Prisma.UsuarioCreateNestedOneWithoutProfesionalInput
   estudios?: Prisma.FichaEstudioComplementarioCreateNestedManyWithoutProfesionalInput
+  disponibilidades?: Prisma.DisponibilidadHorariaCreateNestedManyWithoutProfesionalInput
 }
 
 export type ProfesionalUncheckedCreateWithoutFichasResponsableInput = {
@@ -1198,6 +1282,7 @@ export type ProfesionalUncheckedCreateWithoutFichasResponsableInput = {
   telefono?: string | null
   activo?: boolean
   deletedAt?: Date | string | null
+  aceptaReservasOnline?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   especialidades?: Prisma.ProfesionalEspecialidadUncheckedCreateNestedManyWithoutProfesionalInput
@@ -1205,6 +1290,7 @@ export type ProfesionalUncheckedCreateWithoutFichasResponsableInput = {
   evoluciones?: Prisma.EvolucionUncheckedCreateNestedManyWithoutProfesionalInput
   usuario?: Prisma.UsuarioUncheckedCreateNestedOneWithoutProfesionalInput
   estudios?: Prisma.FichaEstudioComplementarioUncheckedCreateNestedManyWithoutProfesionalInput
+  disponibilidades?: Prisma.DisponibilidadHorariaUncheckedCreateNestedManyWithoutProfesionalInput
 }
 
 export type ProfesionalCreateOrConnectWithoutFichasResponsableInput = {
@@ -1232,6 +1318,7 @@ export type ProfesionalUpdateWithoutFichasResponsableInput = {
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aceptaReservasOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   consultorio?: Prisma.ConsultorioUpdateOneRequiredWithoutProfesionalesNestedInput
@@ -1240,6 +1327,7 @@ export type ProfesionalUpdateWithoutFichasResponsableInput = {
   evoluciones?: Prisma.EvolucionUpdateManyWithoutProfesionalNestedInput
   usuario?: Prisma.UsuarioUpdateOneWithoutProfesionalNestedInput
   estudios?: Prisma.FichaEstudioComplementarioUpdateManyWithoutProfesionalNestedInput
+  disponibilidades?: Prisma.DisponibilidadHorariaUpdateManyWithoutProfesionalNestedInput
 }
 
 export type ProfesionalUncheckedUpdateWithoutFichasResponsableInput = {
@@ -1253,6 +1341,7 @@ export type ProfesionalUncheckedUpdateWithoutFichasResponsableInput = {
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aceptaReservasOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   especialidades?: Prisma.ProfesionalEspecialidadUncheckedUpdateManyWithoutProfesionalNestedInput
@@ -1260,6 +1349,7 @@ export type ProfesionalUncheckedUpdateWithoutFichasResponsableInput = {
   evoluciones?: Prisma.EvolucionUncheckedUpdateManyWithoutProfesionalNestedInput
   usuario?: Prisma.UsuarioUncheckedUpdateOneWithoutProfesionalNestedInput
   estudios?: Prisma.FichaEstudioComplementarioUncheckedUpdateManyWithoutProfesionalNestedInput
+  disponibilidades?: Prisma.DisponibilidadHorariaUncheckedUpdateManyWithoutProfesionalNestedInput
 }
 
 export type ProfesionalCreateWithoutEstudiosInput = {
@@ -1271,6 +1361,7 @@ export type ProfesionalCreateWithoutEstudiosInput = {
   telefono?: string | null
   activo?: boolean
   deletedAt?: Date | string | null
+  aceptaReservasOnline?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   consultorio: Prisma.ConsultorioCreateNestedOneWithoutProfesionalesInput
@@ -1279,6 +1370,7 @@ export type ProfesionalCreateWithoutEstudiosInput = {
   evoluciones?: Prisma.EvolucionCreateNestedManyWithoutProfesionalInput
   usuario?: Prisma.UsuarioCreateNestedOneWithoutProfesionalInput
   fichasResponsable?: Prisma.FichaInicialCreateNestedManyWithoutProfesionalResponsableInput
+  disponibilidades?: Prisma.DisponibilidadHorariaCreateNestedManyWithoutProfesionalInput
 }
 
 export type ProfesionalUncheckedCreateWithoutEstudiosInput = {
@@ -1292,6 +1384,7 @@ export type ProfesionalUncheckedCreateWithoutEstudiosInput = {
   telefono?: string | null
   activo?: boolean
   deletedAt?: Date | string | null
+  aceptaReservasOnline?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   especialidades?: Prisma.ProfesionalEspecialidadUncheckedCreateNestedManyWithoutProfesionalInput
@@ -1299,6 +1392,7 @@ export type ProfesionalUncheckedCreateWithoutEstudiosInput = {
   evoluciones?: Prisma.EvolucionUncheckedCreateNestedManyWithoutProfesionalInput
   usuario?: Prisma.UsuarioUncheckedCreateNestedOneWithoutProfesionalInput
   fichasResponsable?: Prisma.FichaInicialUncheckedCreateNestedManyWithoutProfesionalResponsableInput
+  disponibilidades?: Prisma.DisponibilidadHorariaUncheckedCreateNestedManyWithoutProfesionalInput
 }
 
 export type ProfesionalCreateOrConnectWithoutEstudiosInput = {
@@ -1326,6 +1420,7 @@ export type ProfesionalUpdateWithoutEstudiosInput = {
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aceptaReservasOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   consultorio?: Prisma.ConsultorioUpdateOneRequiredWithoutProfesionalesNestedInput
@@ -1334,6 +1429,7 @@ export type ProfesionalUpdateWithoutEstudiosInput = {
   evoluciones?: Prisma.EvolucionUpdateManyWithoutProfesionalNestedInput
   usuario?: Prisma.UsuarioUpdateOneWithoutProfesionalNestedInput
   fichasResponsable?: Prisma.FichaInicialUpdateManyWithoutProfesionalResponsableNestedInput
+  disponibilidades?: Prisma.DisponibilidadHorariaUpdateManyWithoutProfesionalNestedInput
 }
 
 export type ProfesionalUncheckedUpdateWithoutEstudiosInput = {
@@ -1347,6 +1443,7 @@ export type ProfesionalUncheckedUpdateWithoutEstudiosInput = {
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aceptaReservasOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   especialidades?: Prisma.ProfesionalEspecialidadUncheckedUpdateManyWithoutProfesionalNestedInput
@@ -1354,6 +1451,109 @@ export type ProfesionalUncheckedUpdateWithoutEstudiosInput = {
   evoluciones?: Prisma.EvolucionUncheckedUpdateManyWithoutProfesionalNestedInput
   usuario?: Prisma.UsuarioUncheckedUpdateOneWithoutProfesionalNestedInput
   fichasResponsable?: Prisma.FichaInicialUncheckedUpdateManyWithoutProfesionalResponsableNestedInput
+  disponibilidades?: Prisma.DisponibilidadHorariaUncheckedUpdateManyWithoutProfesionalNestedInput
+}
+
+export type ProfesionalCreateWithoutDisponibilidadesInput = {
+  nombre: string
+  apellido: string
+  titulo?: string | null
+  matricula?: string | null
+  email?: string | null
+  telefono?: string | null
+  activo?: boolean
+  deletedAt?: Date | string | null
+  aceptaReservasOnline?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  consultorio: Prisma.ConsultorioCreateNestedOneWithoutProfesionalesInput
+  especialidades?: Prisma.ProfesionalEspecialidadCreateNestedManyWithoutProfesionalInput
+  turnos?: Prisma.TurnoCreateNestedManyWithoutProfesionalInput
+  evoluciones?: Prisma.EvolucionCreateNestedManyWithoutProfesionalInput
+  usuario?: Prisma.UsuarioCreateNestedOneWithoutProfesionalInput
+  fichasResponsable?: Prisma.FichaInicialCreateNestedManyWithoutProfesionalResponsableInput
+  estudios?: Prisma.FichaEstudioComplementarioCreateNestedManyWithoutProfesionalInput
+}
+
+export type ProfesionalUncheckedCreateWithoutDisponibilidadesInput = {
+  id?: number
+  consultorioId: number
+  nombre: string
+  apellido: string
+  titulo?: string | null
+  matricula?: string | null
+  email?: string | null
+  telefono?: string | null
+  activo?: boolean
+  deletedAt?: Date | string | null
+  aceptaReservasOnline?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  especialidades?: Prisma.ProfesionalEspecialidadUncheckedCreateNestedManyWithoutProfesionalInput
+  turnos?: Prisma.TurnoUncheckedCreateNestedManyWithoutProfesionalInput
+  evoluciones?: Prisma.EvolucionUncheckedCreateNestedManyWithoutProfesionalInput
+  usuario?: Prisma.UsuarioUncheckedCreateNestedOneWithoutProfesionalInput
+  fichasResponsable?: Prisma.FichaInicialUncheckedCreateNestedManyWithoutProfesionalResponsableInput
+  estudios?: Prisma.FichaEstudioComplementarioUncheckedCreateNestedManyWithoutProfesionalInput
+}
+
+export type ProfesionalCreateOrConnectWithoutDisponibilidadesInput = {
+  where: Prisma.ProfesionalWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProfesionalCreateWithoutDisponibilidadesInput, Prisma.ProfesionalUncheckedCreateWithoutDisponibilidadesInput>
+}
+
+export type ProfesionalUpsertWithoutDisponibilidadesInput = {
+  update: Prisma.XOR<Prisma.ProfesionalUpdateWithoutDisponibilidadesInput, Prisma.ProfesionalUncheckedUpdateWithoutDisponibilidadesInput>
+  create: Prisma.XOR<Prisma.ProfesionalCreateWithoutDisponibilidadesInput, Prisma.ProfesionalUncheckedCreateWithoutDisponibilidadesInput>
+  where?: Prisma.ProfesionalWhereInput
+}
+
+export type ProfesionalUpdateToOneWithWhereWithoutDisponibilidadesInput = {
+  where?: Prisma.ProfesionalWhereInput
+  data: Prisma.XOR<Prisma.ProfesionalUpdateWithoutDisponibilidadesInput, Prisma.ProfesionalUncheckedUpdateWithoutDisponibilidadesInput>
+}
+
+export type ProfesionalUpdateWithoutDisponibilidadesInput = {
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  apellido?: Prisma.StringFieldUpdateOperationsInput | string
+  titulo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  matricula?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aceptaReservasOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  consultorio?: Prisma.ConsultorioUpdateOneRequiredWithoutProfesionalesNestedInput
+  especialidades?: Prisma.ProfesionalEspecialidadUpdateManyWithoutProfesionalNestedInput
+  turnos?: Prisma.TurnoUpdateManyWithoutProfesionalNestedInput
+  evoluciones?: Prisma.EvolucionUpdateManyWithoutProfesionalNestedInput
+  usuario?: Prisma.UsuarioUpdateOneWithoutProfesionalNestedInput
+  fichasResponsable?: Prisma.FichaInicialUpdateManyWithoutProfesionalResponsableNestedInput
+  estudios?: Prisma.FichaEstudioComplementarioUpdateManyWithoutProfesionalNestedInput
+}
+
+export type ProfesionalUncheckedUpdateWithoutDisponibilidadesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  consultorioId?: Prisma.IntFieldUpdateOperationsInput | number
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  apellido?: Prisma.StringFieldUpdateOperationsInput | string
+  titulo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  matricula?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aceptaReservasOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  especialidades?: Prisma.ProfesionalEspecialidadUncheckedUpdateManyWithoutProfesionalNestedInput
+  turnos?: Prisma.TurnoUncheckedUpdateManyWithoutProfesionalNestedInput
+  evoluciones?: Prisma.EvolucionUncheckedUpdateManyWithoutProfesionalNestedInput
+  usuario?: Prisma.UsuarioUncheckedUpdateOneWithoutProfesionalNestedInput
+  fichasResponsable?: Prisma.FichaInicialUncheckedUpdateManyWithoutProfesionalResponsableNestedInput
+  estudios?: Prisma.FichaEstudioComplementarioUncheckedUpdateManyWithoutProfesionalNestedInput
 }
 
 export type ProfesionalCreateManyConsultorioInput = {
@@ -1366,6 +1566,7 @@ export type ProfesionalCreateManyConsultorioInput = {
   telefono?: string | null
   activo?: boolean
   deletedAt?: Date | string | null
+  aceptaReservasOnline?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1379,6 +1580,7 @@ export type ProfesionalUpdateWithoutConsultorioInput = {
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aceptaReservasOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   especialidades?: Prisma.ProfesionalEspecialidadUpdateManyWithoutProfesionalNestedInput
@@ -1387,6 +1589,7 @@ export type ProfesionalUpdateWithoutConsultorioInput = {
   usuario?: Prisma.UsuarioUpdateOneWithoutProfesionalNestedInput
   fichasResponsable?: Prisma.FichaInicialUpdateManyWithoutProfesionalResponsableNestedInput
   estudios?: Prisma.FichaEstudioComplementarioUpdateManyWithoutProfesionalNestedInput
+  disponibilidades?: Prisma.DisponibilidadHorariaUpdateManyWithoutProfesionalNestedInput
 }
 
 export type ProfesionalUncheckedUpdateWithoutConsultorioInput = {
@@ -1399,6 +1602,7 @@ export type ProfesionalUncheckedUpdateWithoutConsultorioInput = {
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aceptaReservasOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   especialidades?: Prisma.ProfesionalEspecialidadUncheckedUpdateManyWithoutProfesionalNestedInput
@@ -1407,6 +1611,7 @@ export type ProfesionalUncheckedUpdateWithoutConsultorioInput = {
   usuario?: Prisma.UsuarioUncheckedUpdateOneWithoutProfesionalNestedInput
   fichasResponsable?: Prisma.FichaInicialUncheckedUpdateManyWithoutProfesionalResponsableNestedInput
   estudios?: Prisma.FichaEstudioComplementarioUncheckedUpdateManyWithoutProfesionalNestedInput
+  disponibilidades?: Prisma.DisponibilidadHorariaUncheckedUpdateManyWithoutProfesionalNestedInput
 }
 
 export type ProfesionalUncheckedUpdateManyWithoutConsultorioInput = {
@@ -1419,6 +1624,7 @@ export type ProfesionalUncheckedUpdateManyWithoutConsultorioInput = {
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aceptaReservasOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1434,6 +1640,7 @@ export type ProfesionalCountOutputType = {
   evoluciones: number
   fichasResponsable: number
   estudios: number
+  disponibilidades: number
 }
 
 export type ProfesionalCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1442,6 +1649,7 @@ export type ProfesionalCountOutputTypeSelect<ExtArgs extends runtime.Types.Exten
   evoluciones?: boolean | ProfesionalCountOutputTypeCountEvolucionesArgs
   fichasResponsable?: boolean | ProfesionalCountOutputTypeCountFichasResponsableArgs
   estudios?: boolean | ProfesionalCountOutputTypeCountEstudiosArgs
+  disponibilidades?: boolean | ProfesionalCountOutputTypeCountDisponibilidadesArgs
 }
 
 /**
@@ -1489,6 +1697,13 @@ export type ProfesionalCountOutputTypeCountEstudiosArgs<ExtArgs extends runtime.
   where?: Prisma.FichaEstudioComplementarioWhereInput
 }
 
+/**
+ * ProfesionalCountOutputType without action
+ */
+export type ProfesionalCountOutputTypeCountDisponibilidadesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DisponibilidadHorariaWhereInput
+}
+
 
 export type ProfesionalSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1501,6 +1716,7 @@ export type ProfesionalSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   telefono?: boolean
   activo?: boolean
   deletedAt?: boolean
+  aceptaReservasOnline?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   consultorio?: boolean | Prisma.ConsultorioDefaultArgs<ExtArgs>
@@ -1510,6 +1726,7 @@ export type ProfesionalSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   usuario?: boolean | Prisma.Profesional$usuarioArgs<ExtArgs>
   fichasResponsable?: boolean | Prisma.Profesional$fichasResponsableArgs<ExtArgs>
   estudios?: boolean | Prisma.Profesional$estudiosArgs<ExtArgs>
+  disponibilidades?: boolean | Prisma.Profesional$disponibilidadesArgs<ExtArgs>
   _count?: boolean | Prisma.ProfesionalCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["profesional"]>
 
@@ -1526,11 +1743,12 @@ export type ProfesionalSelectScalar = {
   telefono?: boolean
   activo?: boolean
   deletedAt?: boolean
+  aceptaReservasOnline?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ProfesionalOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "consultorioId" | "nombre" | "apellido" | "titulo" | "matricula" | "email" | "telefono" | "activo" | "deletedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["profesional"]>
+export type ProfesionalOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "consultorioId" | "nombre" | "apellido" | "titulo" | "matricula" | "email" | "telefono" | "activo" | "deletedAt" | "aceptaReservasOnline" | "createdAt" | "updatedAt", ExtArgs["result"]["profesional"]>
 export type ProfesionalInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   consultorio?: boolean | Prisma.ConsultorioDefaultArgs<ExtArgs>
   especialidades?: boolean | Prisma.Profesional$especialidadesArgs<ExtArgs>
@@ -1539,6 +1757,7 @@ export type ProfesionalInclude<ExtArgs extends runtime.Types.Extensions.Internal
   usuario?: boolean | Prisma.Profesional$usuarioArgs<ExtArgs>
   fichasResponsable?: boolean | Prisma.Profesional$fichasResponsableArgs<ExtArgs>
   estudios?: boolean | Prisma.Profesional$estudiosArgs<ExtArgs>
+  disponibilidades?: boolean | Prisma.Profesional$disponibilidadesArgs<ExtArgs>
   _count?: boolean | Prisma.ProfesionalCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -1552,6 +1771,7 @@ export type $ProfesionalPayload<ExtArgs extends runtime.Types.Extensions.Interna
     usuario: Prisma.$UsuarioPayload<ExtArgs> | null
     fichasResponsable: Prisma.$FichaInicialPayload<ExtArgs>[]
     estudios: Prisma.$FichaEstudioComplementarioPayload<ExtArgs>[]
+    disponibilidades: Prisma.$DisponibilidadHorariaPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1564,6 +1784,7 @@ export type $ProfesionalPayload<ExtArgs extends runtime.Types.Extensions.Interna
     telefono: string | null
     activo: boolean
     deletedAt: Date | null
+    aceptaReservasOnline: boolean
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["profesional"]>
@@ -1913,6 +2134,7 @@ export interface Prisma__ProfesionalClient<T, Null = never, ExtArgs extends runt
   usuario<T extends Prisma.Profesional$usuarioArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Profesional$usuarioArgs<ExtArgs>>): Prisma.Prisma__UsuarioClient<runtime.Types.Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   fichasResponsable<T extends Prisma.Profesional$fichasResponsableArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Profesional$fichasResponsableArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FichaInicialPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   estudios<T extends Prisma.Profesional$estudiosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Profesional$estudiosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FichaEstudioComplementarioPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  disponibilidades<T extends Prisma.Profesional$disponibilidadesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Profesional$disponibilidadesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DisponibilidadHorariaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1952,6 +2174,7 @@ export interface ProfesionalFieldRefs {
   readonly telefono: Prisma.FieldRef<"Profesional", 'String'>
   readonly activo: Prisma.FieldRef<"Profesional", 'Boolean'>
   readonly deletedAt: Prisma.FieldRef<"Profesional", 'DateTime'>
+  readonly aceptaReservasOnline: Prisma.FieldRef<"Profesional", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Profesional", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Profesional", 'DateTime'>
 }
@@ -2438,6 +2661,30 @@ export type Profesional$estudiosArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.FichaEstudioComplementarioScalarFieldEnum | Prisma.FichaEstudioComplementarioScalarFieldEnum[]
+}
+
+/**
+ * Profesional.disponibilidades
+ */
+export type Profesional$disponibilidadesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DisponibilidadHoraria
+   */
+  select?: Prisma.DisponibilidadHorariaSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DisponibilidadHoraria
+   */
+  omit?: Prisma.DisponibilidadHorariaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DisponibilidadHorariaInclude<ExtArgs> | null
+  where?: Prisma.DisponibilidadHorariaWhereInput
+  orderBy?: Prisma.DisponibilidadHorariaOrderByWithRelationInput | Prisma.DisponibilidadHorariaOrderByWithRelationInput[]
+  cursor?: Prisma.DisponibilidadHorariaWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DisponibilidadHorariaScalarFieldEnum | Prisma.DisponibilidadHorariaScalarFieldEnum[]
 }
 
 /**

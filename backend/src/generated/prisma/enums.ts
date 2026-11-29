@@ -128,3 +128,20 @@ export const EstadoNotificacionWhatsapp = {
 } as const
 
 export type EstadoNotificacionWhatsapp = (typeof EstadoNotificacionWhatsapp)[keyof typeof EstadoNotificacionWhatsapp]
+
+
+export const ModalidadAtencion = {
+  PRESENCIAL: 'PRESENCIAL',
+  VIRTUAL: 'VIRTUAL',
+  COMBINADA: 'COMBINADA'
+} as const
+
+export type ModalidadAtencion = (typeof ModalidadAtencion)[keyof typeof ModalidadAtencion]
+
+
+export const OrigenTurno = {
+  KINEQ: 'KINEQ',
+  AUTORESERVA: 'AUTORESERVA'
+} as const
+
+export type OrigenTurno = (typeof OrigenTurno)[keyof typeof OrigenTurno]

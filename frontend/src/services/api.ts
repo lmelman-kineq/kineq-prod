@@ -3,6 +3,7 @@ import type {
   CategoriaCatalogoClinico,
   Consultorio,
   ConsultorioInput,
+  FranjaDisponibilidad,
   CreateSerieTurnoInput,
   CreateTurnoInput,
   Especialidad,
@@ -69,6 +70,18 @@ export function setConsultorioDiasCortePack(dias: number): void {
 
 export function getConsultorioDiasCortePack(): number {
   return consultorioDiasCortePack
+}
+
+// Duración por defecto de un turno (Consultorio.duracionTurnoMinutos): la que
+// propone "Nuevo turno". Mismo mecanismo: App.tsx la setea al cargar.
+let consultorioDuracionTurno = 60
+
+export function setConsultorioDuracionTurno(minutos: number): void {
+  consultorioDuracionTurno = minutos
+}
+
+export function getConsultorioDuracionTurno(): number {
+  return consultorioDuracionTurno
 }
 
 type ApiErrorBody = {
@@ -245,6 +258,15 @@ export function register(data: {
 
 export function getConsultorio(): Promise<Consultorio> {
   return request('/api/consultorio')
+}
+
+export function getDisponibilidad(): Promise<FranjaDisponibilidad[]> {
+  return request('/api/disponibilidad')
+}
+
+/** Reemplaza todas las franjas del consultorio (profesionalId null) o de un profesional. */
+export function putDisponibilidad(profesionalId: number | null, franjas: Omit<FranjaDisponibilidad, 'profesionalId'>[]): Promise<{ ok: true }> {
+  return request('/api/disponibilidad', { method: 'PUT', body: JSON.stringify({ profesionalId, franjas }) })
 }
 
 export function patchConsultorio(data: ConsultorioInput): Promise<Consultorio> {

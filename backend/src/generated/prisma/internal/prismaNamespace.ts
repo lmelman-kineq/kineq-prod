@@ -421,7 +421,8 @@ export const ModelName = {
   FichaEstudioComplementario: 'FichaEstudioComplementario',
   EstudioArchivo: 'EstudioArchivo',
   FichaSeccionEstado: 'FichaSeccionEstado',
-  NotificacionWhatsapp: 'NotificacionWhatsapp'
+  NotificacionWhatsapp: 'NotificacionWhatsapp',
+  DisponibilidadHoraria: 'DisponibilidadHoraria'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -437,7 +438,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "consultorio" | "usuario" | "paciente" | "profesional" | "especialidad" | "consultorioEspecialidadOculta" | "profesionalEspecialidad" | "obraSocial" | "consultorioObraSocialOculta" | "turno" | "serieTurno" | "evolucion" | "evolucionImagen" | "grupoEvolucion" | "plantillaEvolucion" | "fichaInicial" | "fichaAlertaCampo" | "catalogoClinicoItem" | "fichaAntecedente" | "fichaAlergia" | "fichaMedicacion" | "fichaEstudioComplementario" | "estudioArchivo" | "fichaSeccionEstado" | "notificacionWhatsapp"
+    modelProps: "consultorio" | "usuario" | "paciente" | "profesional" | "especialidad" | "consultorioEspecialidadOculta" | "profesionalEspecialidad" | "obraSocial" | "consultorioObraSocialOculta" | "turno" | "serieTurno" | "evolucion" | "evolucionImagen" | "grupoEvolucion" | "plantillaEvolucion" | "fichaInicial" | "fichaAlertaCampo" | "catalogoClinicoItem" | "fichaAntecedente" | "fichaAlergia" | "fichaMedicacion" | "fichaEstudioComplementario" | "estudioArchivo" | "fichaSeccionEstado" | "notificacionWhatsapp" | "disponibilidadHoraria"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2091,6 +2092,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    DisponibilidadHoraria: {
+      payload: Prisma.$DisponibilidadHorariaPayload<ExtArgs>
+      fields: Prisma.DisponibilidadHorariaFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DisponibilidadHorariaFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DisponibilidadHorariaPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DisponibilidadHorariaFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DisponibilidadHorariaPayload>
+        }
+        findFirst: {
+          args: Prisma.DisponibilidadHorariaFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DisponibilidadHorariaPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DisponibilidadHorariaFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DisponibilidadHorariaPayload>
+        }
+        findMany: {
+          args: Prisma.DisponibilidadHorariaFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DisponibilidadHorariaPayload>[]
+        }
+        create: {
+          args: Prisma.DisponibilidadHorariaCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DisponibilidadHorariaPayload>
+        }
+        createMany: {
+          args: Prisma.DisponibilidadHorariaCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.DisponibilidadHorariaDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DisponibilidadHorariaPayload>
+        }
+        update: {
+          args: Prisma.DisponibilidadHorariaUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DisponibilidadHorariaPayload>
+        }
+        deleteMany: {
+          args: Prisma.DisponibilidadHorariaDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DisponibilidadHorariaUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.DisponibilidadHorariaUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DisponibilidadHorariaPayload>
+        }
+        aggregate: {
+          args: Prisma.DisponibilidadHorariaAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDisponibilidadHoraria>
+        }
+        groupBy: {
+          args: Prisma.DisponibilidadHorariaGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DisponibilidadHorariaGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DisponibilidadHorariaCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DisponibilidadHorariaCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2141,6 +2208,12 @@ export const ConsultorioScalarFieldEnum = {
   provincia: 'provincia',
   zonaHoraria: 'zonaHoraria',
   diasCortePack: 'diasCortePack',
+  duracionTurnoMinutos: 'duracionTurnoMinutos',
+  intervaloTurnoMinutos: 'intervaloTurnoMinutos',
+  anticipacionReservaMinutos: 'anticipacionReservaMinutos',
+  ventanaReservaDias: 'ventanaReservaDias',
+  modalidadAtencion: 'modalidadAtencion',
+  reservasOnlineActivas: 'reservasOnlineActivas',
   activo: 'activo',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -2203,6 +2276,7 @@ export const ProfesionalScalarFieldEnum = {
   telefono: 'telefono',
   activo: 'activo',
   deletedAt: 'deletedAt',
+  aceptaReservasOnline: 'aceptaReservasOnline',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -2287,6 +2361,8 @@ export const TurnoScalarFieldEnum = {
   finAtencion: 'finAtencion',
   canceladoAt: 'canceladoAt',
   motivoReprogramacion: 'motivoReprogramacion',
+  origen: 'origen',
+  modalidad: 'modalidad',
   eliminadoAt: 'eliminadoAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -2568,6 +2644,18 @@ export const NotificacionWhatsappScalarFieldEnum = {
 export type NotificacionWhatsappScalarFieldEnum = (typeof NotificacionWhatsappScalarFieldEnum)[keyof typeof NotificacionWhatsappScalarFieldEnum]
 
 
+export const DisponibilidadHorariaScalarFieldEnum = {
+  id: 'id',
+  consultorioId: 'consultorioId',
+  profesionalId: 'profesionalId',
+  diaSemana: 'diaSemana',
+  desde: 'desde',
+  hasta: 'hasta'
+} as const
+
+export type DisponibilidadHorariaScalarFieldEnum = (typeof DisponibilidadHorariaScalarFieldEnum)[keyof typeof DisponibilidadHorariaScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -2801,6 +2889,14 @@ export const NotificacionWhatsappOrderByRelevanceFieldEnum = {
 export type NotificacionWhatsappOrderByRelevanceFieldEnum = (typeof NotificacionWhatsappOrderByRelevanceFieldEnum)[keyof typeof NotificacionWhatsappOrderByRelevanceFieldEnum]
 
 
+export const DisponibilidadHorariaOrderByRelevanceFieldEnum = {
+  desde: 'desde',
+  hasta: 'hasta'
+} as const
+
+export type DisponibilidadHorariaOrderByRelevanceFieldEnum = (typeof DisponibilidadHorariaOrderByRelevanceFieldEnum)[keyof typeof DisponibilidadHorariaOrderByRelevanceFieldEnum]
+
+
 
 /**
  * Field references
@@ -2818,6 +2914,13 @@ export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'In
  * Reference to a field of type 'String'
  */
 export type StringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String'>
+    
+
+
+/**
+ * Reference to a field of type 'ModalidadAtencion'
+ */
+export type EnumModalidadAtencionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ModalidadAtencion'>
     
 
 
@@ -2853,6 +2956,13 @@ export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, '
  * Reference to a field of type 'EstadoTurno'
  */
 export type EnumEstadoTurnoFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EstadoTurno'>
+    
+
+
+/**
+ * Reference to a field of type 'OrigenTurno'
+ */
+export type EnumOrigenTurnoFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrigenTurno'>
     
 
 
@@ -3101,6 +3211,7 @@ export type GlobalOmitConfig = {
   estudioArchivo?: Prisma.EstudioArchivoOmit
   fichaSeccionEstado?: Prisma.FichaSeccionEstadoOmit
   notificacionWhatsapp?: Prisma.NotificacionWhatsappOmit
+  disponibilidadHoraria?: Prisma.DisponibilidadHorariaOmit
 }
 
 /* Types for Logging */
