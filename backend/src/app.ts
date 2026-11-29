@@ -1121,7 +1121,7 @@ app.patch(
       const turnoAjeno = esProfesional && turno.profesionalId !== req.usuario!.profesionalId
       const fields = turnoAjeno
         ? ['estado']
-        : ['pacienteId', ...(esProfesional ? [] : ['profesionalId']), 'especialidadId', 'obraSocialId', 'grupoId', 'inicio', 'duracionMinutos', 'esSesionConsulta', 'inicioModulo', 'monto', 'notas', 'estado']
+        : ['pacienteId', ...(esProfesional ? [] : ['profesionalId']), 'especialidadId', 'obraSocialId', 'grupoId', 'inicio', 'duracionMinutos', 'esSesionConsulta', 'inicioModulo', 'monto', 'notas', 'estado', 'motivoReprogramacion']
       for (const f of fields) if (f in req.body) payload[f] = req.body[f]
       if ('inicioModulo' in payload) payload.inicioModulo = Boolean(payload.inicioModulo)
 
@@ -1191,6 +1191,21 @@ app.patch(
         }
         if (payload.estado === 'FINALIZADO') payload.finAtencion = new Date()
         if (payload.estado === 'CANCELADO') payload.canceladoAt = new Date()
+      }
+
+      // La justificación solo existe con el turno en REPROGRAMADO: vacía → null,
+      // y al quedar en cualquier otro estado se descarta.
+      if ('motivoReprogramacion' in payload) {
+        if (payload.motivoReprogramacion != null && typeof payload.motivoReprogramacion !== 'string') {
+          return res.status(400).json({ error: 'invalid motivoReprogramacion' })
+        }
+        payload.motivoReprogramacion = payload.motivoReprogramacion?.trim() || null
+        if (payload.motivoReprogramacion && payload.motivoReprogramacion.length > 1000) {
+          return res.status(400).json({ error: 'La justificación puede tener hasta 1000 caracteres' })
+        }
+      }
+      if ((payload.estado ?? turno.estado) !== 'REPROGRAMADO') {
+        if (payload.motivoReprogramacion || turno.motivoReprogramacion) payload.motivoReprogramacion = null
       }
 
       const updated = await prisma.turno.update({ where: { id: turnoId }, data: payload })

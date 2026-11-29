@@ -20,8 +20,6 @@ import {
 // Ciclo de vida de los avisos de turnos por WhatsApp. No hay hooks en las
 // rutas de turnos: cada ejecución (cron o manual) DETECTA qué corresponde
 // enviar a partir del estado vigente de Turno:
-//   RESERVA       turno ASIGNADO creado desde WHATSAPP_EVENTOS_DESDE, todavía futuro
-//                 (en una serie: la 1ra al crearla, cada una de las demás cuando falta <= 7 días)
 //   CANCELACION   turno CANCELADO desde WHATSAPP_EVENTOS_DESDE, todavía futuro
 //   RECORDATORIO_* turno ASIGNADO cuyo inicio-24h / inicio-2h venció en los últimos
 //                 toleranciaMinutos (si venció en horario de silencio, cuenta desde que terminó)
@@ -32,6 +30,12 @@ import {
 // antes de llamar a Meta se relee el turno y se revalida todo. Reprogramar,
 // eliminar o cambiar de estado no requiere invalidar nada: el turno deja de
 // detectarse o la revalidación lo descarta.
+//
+// RESERVA no se detecta (2026-11-28): un turno creado por el consultorio desde
+// Kineq no lleva aviso de reserva, solo recordatorios y cancelación. El aviso
+// de reserva queda para la futura autoreserva del paciente (página pública):
+// al implementarla, marcar el origen del turno y detectar RESERVA solo para
+// esos. La plantilla, su config y motivoDescarte ya lo soportan.
 
 const HORA_MS = 60 * 60 * 1000
 const MAX_INTENTOS = 3
@@ -40,10 +44,6 @@ const BACKOFF_BASE_MS = 5 * 60 * 1000
 // mitad del envío): pasa a INCIERTA para revisión manual, nunca se reenvía sola.
 const ENVIANDO_COLGADA_MS = 10 * 60 * 1000
 const LOTE = 50
-// Ocurrencias de una serie (salvo la 1ra) se confirman de a una, cuando
-// faltan <= estos días: confirmar 60 de golpe choca con el límite de Meta por
-// destinatario y con los topes de plantillas Marketing.
-const CONFIRMACION_SERIE_MS = 7 * 24 * HORA_MS
 
 const ANTICIPACION_MS: Partial<Record<TipoNotificacionWhatsapp, number>> = {
   RECORDATORIO_24H: 24 * HORA_MS,
@@ -63,7 +63,13 @@ export type ResumenProceso = {
 }
 
 // Pura: por qué NO corresponde enviar esta notificación ahora (null = enviar).
-export function motivoDescarte(tipo: TipoNotificacionWhatsapp, turnoInicio: Date, turno: TurnoCompleto | null, now: Date): string | null {
+export function motivoDescarte(
+  tipo: TipoNotificacionWhatsapp,
+  turnoInicio: Date,
+  turno: TurnoCompleto | null,
+  now: Date,
+  requiereConsentimiento = true,
+): string | null {
   if (!turno || turno.eliminadoAt) return 'turno inexistente o eliminado'
   if (turno.inicio.getTime() !== turnoInicio.getTime()) return 'turno reprogramado'
   if (turno.inicio <= now) return 'turno ya pasó'
@@ -72,11 +78,12 @@ export function motivoDescarte(tipo: TipoNotificacionWhatsapp, turnoInicio: Date
   if (!turno.consultorio.activo) return 'consultorio inactivo'
   if (!turno.paciente.activo) return 'paciente inactivo'
   const optIn = turno.paciente.whatsappOptInAt
-  if (!optIn) return 'paciente sin consentimiento de WhatsApp'
+  if (!optIn && requiereConsentimiento) return 'paciente sin consentimiento de WhatsApp'
   // Nunca avisos de eventos anteriores al consentimiento: evita una ráfaga
   // retroactiva al habilitar la integración o al registrar el opt-in.
-  if (tipo === 'RESERVA' && turno.createdAt < optIn) return 'reserva anterior al consentimiento'
-  if (tipo === 'CANCELACION' && (!turno.canceladoAt || turno.canceladoAt < optIn)) return 'cancelación anterior al consentimiento'
+  if (tipo === 'CANCELACION' && !turno.canceladoAt) return 'cancelación sin fecha'
+  if (optIn && tipo === 'RESERVA' && turno.createdAt < optIn) return 'reserva anterior al consentimiento'
+  if (optIn && tipo === 'CANCELACION' && turno.canceladoAt! < optIn) return 'cancelación anterior al consentimiento'
   const anticipacion = ANTICIPACION_MS[tipo]
   if (anticipacion && turno.createdAt.getTime() > turno.inicio.getTime() - anticipacion) {
     return 'reservado con menos anticipación que el recordatorio'
@@ -93,7 +100,7 @@ async function detectarCandidatos(config: WhatsappConfig, now: Date): Promise<{ 
     eliminadoAt: null,
     inicio: { gt: now },
     consultorio: { activo: true },
-    paciente: { activo: true, whatsappOptInAt: { not: null } },
+    paciente: { activo: true, ...(config.requireOptIn ? { whatsappOptInAt: { not: null } } : {}) },
   }
   const desdeEvento = config.eventosDesde!
   const toleranciaMs = config.toleranciaMinutos * 60 * 1000
@@ -105,19 +112,6 @@ async function detectarCandidatos(config: WhatsappConfig, now: Date): Promise<{ 
     orderBy: { canceladoAt: 'asc' },
     take: LOTE,
   })
-  const reservas = await prisma.turno.findMany({
-    where: {
-      ...base,
-      estado: 'ASIGNADO',
-      createdAt: { gte: desdeEvento },
-      OR: [{ serieId: null }, { ordenEnSerie: 1 }, { inicio: { lte: new Date(now.getTime() + CONFIRMACION_SERIE_MS) } }],
-      notificacionesWhatsapp: { none: { tipo: 'RESERVA' } },
-    },
-    include: INCLUDE_TURNO,
-    orderBy: { createdAt: 'asc' },
-    take: LOTE,
-  })
-
   const recordatorios: { tipo: TipoNotificacionWhatsapp; turno: TurnoCompleto }[] = []
   for (const tipo of ['RECORDATORIO_24H', 'RECORDATORIO_2H'] as const) {
     const anticipacion = ANTICIPACION_MS[tipo]!
@@ -145,7 +139,6 @@ async function detectarCandidatos(config: WhatsappConfig, now: Date): Promise<{ 
 
   return [
     ...cancelaciones.map((turno) => ({ tipo: 'CANCELACION' as const, turno })),
-    ...reservas.map((turno) => ({ tipo: 'RESERVA' as const, turno })),
     ...recordatorios,
   ]
 }
@@ -163,7 +156,7 @@ async function despachar(notif: Notif, config: WhatsappConfig, now: Date, fetchI
 
   // Revalidación con el estado vigente, siempre acotada al consultorio de la fila.
   const turno = await prisma.turno.findFirst({ where: { id: notif.turnoId, consultorioId: notif.consultorioId }, include: INCLUDE_TURNO })
-  const motivo = motivoDescarte(notif.tipo, notif.turnoInicio, turno, now)
+  const motivo = motivoDescarte(notif.tipo, notif.turnoInicio, turno, now, config.requireOptIn)
   if (motivo || !turno) return descartar(motivo ?? 'turno inexistente')
 
   const to = normalizarTelefonoWhatsapp(turno.paciente.telefono, config.defaultCountryCode)

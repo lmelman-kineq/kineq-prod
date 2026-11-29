@@ -845,6 +845,7 @@ function Dashboard() {
     monto: '',
     grupoId: null,
     status: 'Asignado',
+    motivoReprogramacion: '',
     duration: 60,
     recurrenceFrequency: 'none',
     recurrenceCount: 2,
@@ -950,6 +951,7 @@ function Dashboard() {
       grupoId: t.grupoId ?? null,
       notes: t.notas ?? undefined,
       status: mapEstadoToStatus(t.estado),
+      motivoReprogramacion: t.motivoReprogramacion ?? null,
       startAttention: t.inicioAtencion ?? null,
       color: t.especialidad.color || 'var(--color-primary)',
       updatedAt: t.updatedAt,
@@ -972,6 +974,7 @@ function Dashboard() {
       monto: turno.monto != null ? String(turno.monto) : '',
       grupoId: turno.grupoId ?? null,
       status: turno.status,
+      motivoReprogramacion: turno.motivoReprogramacion ?? '',
       duration: turno.duration,
       // La recurrencia no se edita desde este formulario (ver el diálogo
       // "Este turno / Este turno y los siguientes" en openTurnoDetails) —
@@ -1504,6 +1507,7 @@ function Dashboard() {
       monto: '',
       grupoId: null,
       status: 'Asignado',
+      motivoReprogramacion: '',
       duration: 60,
       recurrenceFrequency: 'none',
       recurrenceCount: 2,
@@ -2048,6 +2052,7 @@ function Dashboard() {
         monto: editingTurnoForm.monto.trim() ? Number(editingTurnoForm.monto) : null,
         grupoId: editingTurnoForm.grupoId,
         estado: mapUiStatusToApi(editingTurnoForm.status),
+        motivoReprogramacion: editingTurnoForm.status === 'Reprogramado' ? editingTurnoForm.motivoReprogramacion.trim() || null : null,
       })
 
       const mappedTurno = mapApiTurnoToUi(updated)
@@ -3673,6 +3678,12 @@ function Dashboard() {
                   <p className="details-label">Estado</p>
                   <p>{selectedTurno.status}</p>
                 </div>
+                {selectedTurno.status === 'Reprogramado' && selectedTurno.motivoReprogramacion ? (
+                  <div className="details-full-row">
+                    <p className="details-label">Justificación</p>
+                    <p>{selectedTurno.motivoReprogramacion}</p>
+                  </div>
+                ) : null}
                 <div>
                   <p className="details-label">Duración</p>
                   <p>{selectedTurno.duration} min</p>

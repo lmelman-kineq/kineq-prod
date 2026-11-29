@@ -12,6 +12,9 @@ export type PlantillaConfig = { name: string; language: string }
 export type WhatsappConfig = {
   enabled: boolean
   automationEnabled: boolean
+  // Exigir Paciente.whatsappOptInAt para enviar. Default true (fail-closed);
+  // solo se apaga con WHATSAPP_REQUIRE_OPT_IN=false (decisión del consultorio).
+  requireOptIn: boolean
   // Modo prueba (default): solo se envía a WHATSAPP_ALLOWED_RECIPIENTS.
   testMode: boolean
   allowedRecipients: string[]
@@ -34,7 +37,7 @@ export type WhatsappConfig = {
 // Nombres definitivos en Meta (es_AR). Se pisan por env sin tocar la lógica,
 // ej. al pasar a versiones Utility.
 const TEMPLATES_DEFAULT: Record<TipoNotificacionWhatsapp, PlantillaConfig> = {
-  RESERVA: { name: 'kineq_turno_reservado', language: 'es_AR' },
+  RESERVA: { name: 'kineq_turno_reservado_utility', language: 'es_AR' },
   RECORDATORIO_24H: { name: 'kineq_recordatorio_24h_es', language: 'es_AR' },
   RECORDATORIO_2H: { name: 'kineq_recordatorio_2h_es', language: 'es_AR' },
   CANCELACION: { name: 'kineq_turno_cancelado_es', language: 'es_AR' },
@@ -65,6 +68,7 @@ export function loadWhatsappConfig(env: NodeJS.ProcessEnv = process.env): Whatsa
   const config: WhatsappConfig = {
     enabled: env.WHATSAPP_ENABLED === 'true',
     automationEnabled: env.WHATSAPP_AUTOMATION_ENABLED === 'true',
+    requireOptIn: env.WHATSAPP_REQUIRE_OPT_IN !== 'false',
     // Cualquier valor que no sea exactamente "false" deja el modo prueba activo.
     testMode: env.WHATSAPP_TEST_MODE !== 'false',
     allowedRecipients: allowedRecipients.filter((r): r is string => r !== null),

@@ -250,6 +250,7 @@ export const TurnoScalarFieldEnum = {
   inicioAtencion: 'inicioAtencion',
   finAtencion: 'finAtencion',
   canceladoAt: 'canceladoAt',
+  motivoReprogramacion: 'motivoReprogramacion',
   eliminadoAt: 'eliminadoAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -617,7 +618,8 @@ export type ObraSocialOrderByRelevanceFieldEnum = (typeof ObraSocialOrderByRelev
 
 
 export const TurnoOrderByRelevanceFieldEnum = {
-  notas: 'notas'
+  notas: 'notas',
+  motivoReprogramacion: 'motivoReprogramacion'
 } as const
 
 export type TurnoOrderByRelevanceFieldEnum = (typeof TurnoOrderByRelevanceFieldEnum)[keyof typeof TurnoOrderByRelevanceFieldEnum]

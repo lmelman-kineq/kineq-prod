@@ -2192,6 +2192,32 @@ describe('auth, roles y aislamiento por consultorio', () => {
   })
 
   describe('turno: transiciones de estado', () => {
+    it('reprogramado: guarda la justificación y la descarta al salir de ese estado', async () => {
+      const turno = await prisma.turno.create({
+        data: { consultorioId: consultorioAId, pacienteId: pacienteAId, profesionalId: profesionalAId, especialidadId: especialidadAId, inicio: new Date('2026-08-01T15:00:00.000Z'), duracionMinutos: 60 },
+      })
+      const patch = (body: object) => request(app).patch(`/api/turnos/${turno.id}`).set('Cookie', cookies.adminA).send(body)
+
+      const reprogramado = await patch({ estado: 'REPROGRAMADO', motivoReprogramacion: '  Paciente con fiebre  ' })
+      expect(reprogramado.status).toBe(200)
+      expect(reprogramado.body.motivoReprogramacion).toBe('Paciente con fiebre')
+
+      // Justificación sin estado REPROGRAMADO: se ignora.
+      const otro = await prisma.turno.create({
+        data: { consultorioId: consultorioAId, pacienteId: pacienteAId, profesionalId: profesionalAId, especialidadId: especialidadAId, inicio: new Date('2026-08-01T14:00:00.000Z'), duracionMinutos: 60 },
+      })
+      const ignorado = await request(app).patch(`/api/turnos/${otro.id}`).set('Cookie', cookies.adminA).send({ motivoReprogramacion: 'no aplica' })
+      expect(ignorado.body.motivoReprogramacion).toBeNull()
+
+      expect((await patch({ motivoReprogramacion: 'x'.repeat(1001) })).status).toBe(400)
+
+      const vuelto = await patch({ estado: 'ASIGNADO' })
+      expect(vuelto.status).toBe(200)
+      expect(vuelto.body.motivoReprogramacion).toBeNull()
+
+      await prisma.turno.deleteMany({ where: { id: { in: [turno.id, otro.id] } } })
+    })
+
     it('no duplica el timestamp de inicio ni reinicia el timer al reenviar el mismo estado', async () => {
       const turno = await prisma.turno.create({
         data: { consultorioId: consultorioAId, pacienteId: pacienteAId, profesionalId: profesionalAId, especialidadId: especialidadAId, inicio: new Date('2026-08-01T16:00:00.000Z'), duracionMinutos: 60 },

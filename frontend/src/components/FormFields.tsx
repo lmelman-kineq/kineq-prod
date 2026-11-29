@@ -92,6 +92,8 @@ export type TurnoFormValue = {
   monto: string
   grupoId: number | null
   status: TurnoStatus
+  // Justificación, solo visible y enviada con status 'Reprogramado'.
+  motivoReprogramacion: string
   duration: number
   // Solo tiene efecto en la creación (alta rápida compacta) — ver
   // `allowRecurrence` más abajo. 'none' = turno único, 1/2 = cada cuántas
@@ -980,6 +982,20 @@ export function TurnoFormFields({
               disabled={disabled}
             />
           </label>
+
+          {value.status === 'Reprogramado' ? (
+            <label className="appointment-form-full-row appointment-field-motivo">
+              Justificación de la reprogramación
+              <textarea
+                rows={2}
+                maxLength={1000}
+                placeholder="Ej.: el paciente pidió cambiar el día por un viaje"
+                value={value.motivoReprogramacion}
+                onChange={(event) => updateValue({ motivoReprogramacion: event.target.value })}
+                disabled={disabled}
+              />
+            </label>
+          ) : null}
         </>
       )}
 

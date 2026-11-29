@@ -34,6 +34,7 @@ export type TurnosPageItem = {
   monto?: number | null
   grupoId?: number | null
   status: TurnoStatus
+  motivoReprogramacion?: string | null
   startAttention?: string | null
   color: string
   updatedAt?: string
@@ -125,6 +126,7 @@ function mapApiTurno(
     monto: turno.monto ?? null,
     grupoId: turno.grupoId ?? null,
     status: mapEstadoToStatus(turno.estado),
+    motivoReprogramacion: turno.motivoReprogramacion ?? null,
     startAttention: turno.inicioAtencion ?? null,
     color: turno.especialidad.color || 'var(--color-primary)',
     updatedAt: turno.updatedAt,

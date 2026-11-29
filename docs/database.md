@@ -36,6 +36,8 @@ New model + backfill, migration `20260906120000_estudio_archivo_multiple`: `Estu
 
 New model + additive column, migration `20261029120000_whatsapp_notificaciones` (**not yet applied to Aiven**): `NotificacionWhatsapp` (one row per WhatsApp template send attempt for a turno; unique `(turnoId, tipo, turnoInicio)` is the idempotency/claim key; FKs to `Turno` and `Consultorio` with `onDelete: Cascade`, so the hard `DELETE` of a paciente keeps working) and `Paciente.whatsappOptInAt DateTime?` (consent; `null` = never messaged). Hand-written SQL (same pre-existing drift as above, `migrate dev` wanted a reset), applied locally with `prisma migrate deploy`, verified with `prisma migrate diff --from-config-datasource --to-schema` → empty. See "Notificaciones de turnos por WhatsApp" in `docs/architecture.md`.
 
+Additive column, migration `20261128120000_turno_motivo_reprogramacion` (**not yet applied to Aiven — apply BEFORE deploying the code**, the new Prisma client selects this column on every Turno query): `Turno.motivoReprogramacion String? @db.Text`. Hand-written SQL (local DB was pointing to production, `migrate dev` not usable). See "REPROGRAMADO — justificación" in `docs/modules/appointments.md`.
+
 Main entities (original draft, generic names, not the real schema):
 
 - User

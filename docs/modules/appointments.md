@@ -284,6 +284,10 @@ Es terminal salvo una excepción: puede volver a `ASIGNADO` (se limpia `cancelad
 
 Debe diferenciarse claramente de un turno ausente.
 
+### REPROGRAMADO — justificación (implementado, 2026-11-28)
+
+Al elegir el estado `Reprogramado` en "Editar turno" aparece el campo **"Justificación de la reprogramación"** (opcional, hasta 1000 caracteres; con cualquier otro estado el campo no se muestra). Se guarda en `Turno.motivoReprogramacion` y se ve en el panel "Datos del turno" de Inicio. Solo existe mientras el turno está en `REPROGRAMADO`: si vuelve a otro estado, el backend la borra (`PATCH /api/turnos/:id`). "Editar este turno y los siguientes" de una serie no cambia el estado, así que tampoco la justificación.
+
 ---
 
 ## Reglas de negocio

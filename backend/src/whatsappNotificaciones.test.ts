@@ -108,22 +108,23 @@ describe('notificaciones WhatsApp — procesador', () => {
     expect(fetchImpl).not.toHaveBeenCalled()
   })
 
-  it('reserva, cancelación y recordatorios 24 h / 2 h con la plantilla y parámetros correctos', async () => {
-    const reserva = await turno({ pacienteId: pac.ok, inicio: at(3 * 24 * H), createdAt: at(-1 * H) })
+  it('cancelación y recordatorios 24 h / 2 h con la plantilla y parámetros correctos; un turno recién creado no recibe aviso de reserva', async () => {
+    const recienCreado = await turno({ pacienteId: pac.ok, inicio: at(3 * 24 * H), createdAt: at(-1 * H) })
     const r24 = await turno({ pacienteId: pac.ok, inicio: at(24 * H - 10 * M) })
     const r2 = await turno({ pacienteId: pac.ok, inicio: at(2 * H - 5 * M) })
     const cancelado = await turno({ pacienteId: pac.ok, inicio: at(2 * 24 * H), estado: 'CANCELADO', canceladoAt: at(-30 * M) })
 
     const { fetchImpl, llamadas } = metaMock()
     const resumen = await procesarNotificacionesWhatsapp({ now: NOW, env: ENV, fetchImpl })
-    expect(resumen).toMatchObject({ estado: 'ok', aceptadas: 4 })
-    expect(llamadas.map((l) => l.template).sort()).toEqual(['kineq_recordatorio_24h_es', 'kineq_recordatorio_2h_es', 'kineq_turno_cancelado_es', 'kineq_turno_reservado'])
+    expect(resumen).toMatchObject({ estado: 'ok', aceptadas: 3 })
+    expect(llamadas.map((l) => l.template).sort()).toEqual(['kineq_recordatorio_24h_es', 'kineq_recordatorio_2h_es', 'kineq_turno_cancelado_es'])
     expect(llamadas.every((l) => l.to === PERMITIDO)).toBe(true)
     const consultorio = `Kine Norte ${RUN_ID}`
     expect(llamadas.find((l) => l.template === 'kineq_recordatorio_2h_es')!.params).toEqual(['Ana', '13:55', 'Juan Pérez', consultorio])
     expect(llamadas.find((l) => l.template === 'kineq_turno_cancelado_es')!.params).toEqual(['Ana', 'jueves 14 de marzo', '12:00', consultorio])
 
-    for (const t of [reserva, r24, r2, cancelado]) {
+    expect(await notifs(recienCreado.id)).toHaveLength(0)
+    for (const t of [r24, r2, cancelado]) {
       const [n] = await notifs(t.id)
       expect(n).toMatchObject({ estado: 'ACEPTADA', consultorioId: consultorioA, intentos: 1 })
       expect(n.wamid).toMatch(/^wamid\./)
@@ -167,63 +168,54 @@ describe('notificaciones WhatsApp — procesador', () => {
     expect(fetchImpl).not.toHaveBeenCalled()
   })
 
-  it('reserva de último momento: confirma la reserva pero no manda el de 24 h', async () => {
+  it('turno creado con menos de 24 h: no manda el de 24 h (ni aviso de reserva)', async () => {
     const t = await turno({ pacienteId: pac.ok, inicio: at(24 * H - 10 * M), createdAt: at(-5 * M) })
-    const { fetchImpl, llamadas } = metaMock()
+    const { fetchImpl } = metaMock()
     await procesarNotificacionesWhatsapp({ now: NOW, env: ENV, fetchImpl })
-    expect(llamadas.map((l) => l.template)).toEqual(['kineq_turno_reservado'])
+    expect(fetchImpl).not.toHaveBeenCalled()
     expect(await notifs(t.id)).toEqual([
-      expect.objectContaining({ tipo: 'RESERVA', estado: 'ACEPTADA' }),
       expect.objectContaining({ tipo: 'RECORDATORIO_24H', estado: 'DESCARTADA', ultimoError: 'reservado con menos anticipación que el recordatorio' }),
     ])
   })
 
-  it('serie: la 1ra se confirma al crearla y cada una de las demás cuando faltan <= 7 días', async () => {
+  it('serie creada desde Kineq: ningún aviso de reserva, solo recordatorios a su hora', async () => {
     const serie = await prisma.serieTurno.create({ data: { consultorioId: consultorioA, cantidadSesiones: 3, frecuenciaSemanas: 1 } })
     for (let i = 1; i <= 3; i++) {
       await turno({ pacienteId: pac.ok, inicio: at(i * 10 * 24 * H), createdAt: at(-H), serieId: serie.id, ordenEnSerie: i })
     }
     const { fetchImpl, llamadas } = metaMock()
     await procesarNotificacionesWhatsapp({ now: NOW, env: ENV, fetchImpl })
-    expect(llamadas.map((l) => l.params[1])).toEqual(['viernes 22 de marzo'])
-    await procesarNotificacionesWhatsapp({ now: at(12 * 24 * H), env: ENV, fetchImpl }) // 2da a 8 días: todavía no
-    expect(llamadas).toHaveLength(1)
-    await procesarNotificacionesWhatsapp({ now: at(13 * 24 * H), env: ENV, fetchImpl })
-    expect(llamadas.map((l) => l.params[1])).toEqual(['viernes 22 de marzo', 'lunes 1 de abril'])
-    await procesarNotificacionesWhatsapp({ now: at(23 * 24 * H), env: ENV, fetchImpl })
-    expect(llamadas.map((l) => l.template)).toEqual(Array(3).fill('kineq_turno_reservado'))
+    expect(llamadas).toHaveLength(0)
+    await procesarNotificacionesWhatsapp({ now: at(9 * 24 * H + 5 * M), env: ENV, fetchImpl }) // 24 h antes de la 1ra
+    expect(llamadas.map((l) => l.template)).toEqual(['kineq_recordatorio_24h_es'])
   })
 
-  it('eventos: se conservan aunque el cron no haya corrido en horas; nunca anteriores a WHATSAPP_EVENTOS_DESDE', async () => {
-    const tarde = await turno({ pacienteId: pac.ok, inicio: at(3 * 24 * H), createdAt: at(-20 * H) })
+  it('cancelaciones: se conservan aunque el cron no haya corrido en horas; nunca anteriores a WHATSAPP_EVENTOS_DESDE', async () => {
     const cancelTarde = await turno({ pacienteId: pac.ok, inicio: at(4 * 24 * H), estado: 'CANCELADO', canceladoAt: at(-20 * H) })
-    const previa = await turno({ pacienteId: pac.ok, inicio: at(5 * 24 * H), createdAt: at(-2 * 24 * H) })
     const cancelPrevia = await turno({ pacienteId: pac.ok, inicio: at(6 * 24 * H), estado: 'CANCELADO', canceladoAt: at(-2 * 24 * H) })
     const { fetchImpl, llamadas } = metaMock()
     await procesarNotificacionesWhatsapp({ now: NOW, env: ENV, fetchImpl })
-    expect(llamadas.map((l) => l.template).sort()).toEqual(['kineq_turno_cancelado_es', 'kineq_turno_reservado'])
-    expect(await notifs(tarde.id)).toHaveLength(1)
+    expect(llamadas.map((l) => l.template)).toEqual(['kineq_turno_cancelado_es'])
     expect(await notifs(cancelTarde.id)).toHaveLength(1)
-    expect(await notifs(previa.id)).toHaveLength(0)
     expect(await notifs(cancelPrevia.id)).toHaveLength(0)
   })
 
-  it('reprogramación: el recordatorio sigue al horario nuevo; una edición irrelevante no reenvía la reserva', async () => {
-    const t = await turno({ pacienteId: pac.ok, inicio: at(2 * H - 5 * M), createdAt: at(-H) })
+  it('reprogramación: el recordatorio sigue al horario nuevo; una edición irrelevante no manda nada', async () => {
+    const t = await turno({ pacienteId: pac.ok, inicio: at(2 * H - 5 * M) })
     const { fetchImpl, llamadas } = metaMock()
     await procesarNotificacionesWhatsapp({ now: NOW, env: ENV, fetchImpl })
-    expect(llamadas.map((l) => l.template).sort()).toEqual(['kineq_recordatorio_2h_es', 'kineq_turno_reservado'])
+    expect(llamadas.map((l) => l.template)).toEqual(['kineq_recordatorio_2h_es'])
 
     await prisma.turno.update({ where: { id: t.id }, data: { notas: 'traer estudios' } })
     const nuevoInicio = at(5 * 24 * H)
     await prisma.turno.update({ where: { id: t.id }, data: { inicio: nuevoInicio } })
     await procesarNotificacionesWhatsapp({ now: at(10 * M), env: ENV, fetchImpl })
-    expect(llamadas).toHaveLength(2) // ni reserva nueva ni recordatorio del horario viejo
+    expect(llamadas).toHaveLength(1) // ni reserva ni recordatorio del horario viejo
 
     const due24 = new Date(nuevoInicio.getTime() - 24 * H + 5 * M)
     await procesarNotificacionesWhatsapp({ now: due24, env: ENV, fetchImpl })
-    expect(llamadas).toHaveLength(3)
-    expect(llamadas[2].template).toBe('kineq_recordatorio_24h_es')
+    expect(llamadas).toHaveLength(2)
+    expect(llamadas[1].template).toBe('kineq_recordatorio_24h_es')
     const filas = await notifs(t.id)
     expect(filas.find((n) => n.tipo === 'RECORDATORIO_24H')!.turnoInicio).toEqual(nuevoInicio)
   })
@@ -240,14 +232,14 @@ describe('notificaciones WhatsApp — procesador', () => {
     expect(await notifs(otro.id)).toEqual([expect.objectContaining({ estado: 'DESCARTADA', ultimoError: 'destinatario fuera de la allowlist (modo prueba)' })])
   })
 
-  it('reserva/cancelación anteriores al consentimiento no se envían (sin ráfaga retroactiva)', async () => {
+  it('cancelación anterior al consentimiento no se envía (sin ráfaga retroactiva)', async () => {
     await prisma.paciente.update({ where: { id: pac.ok }, data: { whatsappOptInAt: at(-10 * M) } })
     try {
-      const t = await turno({ pacienteId: pac.ok, inicio: at(3 * 24 * H), createdAt: at(-H) })
+      const t = await turno({ pacienteId: pac.ok, inicio: at(3 * 24 * H), estado: 'CANCELADO', canceladoAt: at(-H) })
       const { fetchImpl } = metaMock()
       await procesarNotificacionesWhatsapp({ now: NOW, env: ENV, fetchImpl })
       expect(fetchImpl).not.toHaveBeenCalled()
-      expect(await notifs(t.id)).toEqual([expect.objectContaining({ estado: 'DESCARTADA', ultimoError: 'reserva anterior al consentimiento' })])
+      expect(await notifs(t.id)).toEqual([expect.objectContaining({ estado: 'DESCARTADA', ultimoError: 'cancelación anterior al consentimiento' })])
     } finally {
       await prisma.paciente.update({ where: { id: pac.ok }, data: { whatsappOptInAt: at(-30 * 24 * H) } })
     }
@@ -388,6 +380,13 @@ describe('motivoDescarte (revalidación justo antes de enviar)', () => {
   it('cancelación reabierta a ASIGNADO', () => expect(motivoDescarte('CANCELACION', inicio, base, NOW)).toBe('estado ASIGNADO no elegible'))
   it('paciente archivado', () => expect(motivoDescarte('RESERVA', inicio, { ...base, paciente: { ...base.paciente, activo: false } }, NOW)).toBe('paciente inactivo'))
   it('consentimiento revocado', () => expect(motivoDescarte('RESERVA', inicio, { ...base, paciente: { activo: true, whatsappOptInAt: null } }, NOW)).toBe('paciente sin consentimiento de WhatsApp'))
+  it('sin consentimiento pero con WHATSAPP_REQUIRE_OPT_IN=false: se envía', () => {
+    const sinOptIn = { ...base, paciente: { activo: true, whatsappOptInAt: null } }
+    expect(motivoDescarte('RECORDATORIO_2H', inicio, sinOptIn, NOW, false)).toBeNull()
+    expect(motivoDescarte('CANCELACION', inicio, { ...sinOptIn, estado: 'CANCELADO', canceladoAt: NOW }, NOW, false)).toBeNull()
+    // Los demás chequeos siguen igual.
+    expect(motivoDescarte('RECORDATORIO_2H', inicio, { ...sinOptIn, estado: 'CANCELADO' }, NOW, false)).toBe('estado CANCELADO no elegible')
+  })
 })
 
 describe('GET /cron/whatsapp', () => {

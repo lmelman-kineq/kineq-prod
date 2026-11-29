@@ -1731,7 +1731,8 @@ body,
 }
 
 .appointment-form--readonly input:disabled,
-.appointment-form--readonly select:disabled {
+.appointment-form--readonly select:disabled,
+.appointment-form--readonly textarea:disabled {
   opacity: 1;
   background: var(--color-surface-muted);
   color: var(--color-text-muted);
@@ -3307,6 +3308,15 @@ select:disabled {
   grid-template-columns: 1fr 1fr;
   align-items: start;
   gap: 12px 24px;
+}
+
+.details-full-row {
+  grid-column: 1 / -1;
+}
+
+.details-full-row p:last-child {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
 }
 
 .details-label {
@@ -6762,6 +6772,10 @@ select:disabled {
 
   .appointment-field-monto {
     order: 4;
+  }
+
+  .appointment-field-motivo {
+    order: 5;
   }
 
   /* Nuevo/Editar turno en mobile: el placeholder (buscadores) o el valor ya

@@ -41,6 +41,9 @@ describe('configuración WhatsApp', () => {
     expect(config.enabled).toBe(false)
     expect(config.automationEnabled).toBe(false)
     expect(config.testMode).toBe(true)
+    expect(config.requireOptIn).toBe(true)
+    expect(loadWhatsappConfig({ WHATSAPP_REQUIRE_OPT_IN: 'no' }).requireOptIn).toBe(true)
+    expect(loadWhatsappConfig({ WHATSAPP_REQUIRE_OPT_IN: 'false' }).requireOptIn).toBe(false)
     expect(puedeEnviar(config)).toBe(false)
 
     const habilitadoSinCredenciales = loadWhatsappConfig({ WHATSAPP_ENABLED: 'true' })
@@ -71,14 +74,14 @@ describe('plantillas', () => {
   it('nombres e idioma definitivos por defecto, configurables por env', () => {
     const { templates } = loadWhatsappConfig({})
     expect(templates).toEqual({
-      RESERVA: { name: 'kineq_turno_reservado', language: 'es_AR' },
+      RESERVA: { name: 'kineq_turno_reservado_utility', language: 'es_AR' },
       RECORDATORIO_24H: { name: 'kineq_recordatorio_24h_es', language: 'es_AR' },
       RECORDATORIO_2H: { name: 'kineq_recordatorio_2h_es', language: 'es_AR' },
       CANCELACION: { name: 'kineq_turno_cancelado_es', language: 'es_AR' },
     })
     const override = loadWhatsappConfig({ WHATSAPP_TEMPLATE_RECORDATORIO_2H: 'kineq_r2_utility', WHATSAPP_TEMPLATE_RECORDATORIO_2H_LANG: 'es' })
     expect(override.templates.RECORDATORIO_2H).toEqual({ name: 'kineq_r2_utility', language: 'es' })
-    expect(override.templates.RESERVA.name).toBe('kineq_turno_reservado')
+    expect(override.templates.RESERVA.name).toBe('kineq_turno_reservado_utility')
   })
 
   it('orden de parámetros de cada plantilla', () => {

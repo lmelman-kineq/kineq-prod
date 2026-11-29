@@ -126,6 +126,8 @@ export interface Turno {
   monto?: number | null
   notas?: string | null
   estado: EstadoTurno
+  /** Justificación al pasar a REPROGRAMADO (null en cualquier otro estado). */
+  motivoReprogramacion?: string | null
   inicioAtencion?: string | null
   finAtencion?: string | null
   canceladoAt?: string | null
@@ -505,6 +507,7 @@ export interface CreateTurnoInput {
   grupoId?: number | null
   notas?: string
   estado?: EstadoTurno
+  motivoReprogramacion?: string | null
 }
 
 export type UpdateTurnoInput = Partial<CreateTurnoInput>
