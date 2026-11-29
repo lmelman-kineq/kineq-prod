@@ -82,3 +82,14 @@ export function slotsDelDia(opts: {
   }
   return slots
 }
+
+/** Fecha de calendario 'YYYY-MM-DD' de un instante, en `zonaHoraria`. */
+export function fechaLocal(instante: Date, zonaHoraria: string): string {
+  return new Date(horaDePared(instante, zonaHoraria)).toISOString().slice(0, 10)
+}
+
+/** 'YYYY-MM-DD' + n días (aritmética de calendario, sin zona horaria). */
+export function sumarDias(fecha: string, dias: number): string {
+  const [y, mo, d] = fecha.split('-').map(Number)
+  return new Date(Date.UTC(y, mo - 1, d + dias)).toISOString().slice(0, 10)
+}

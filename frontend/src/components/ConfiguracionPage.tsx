@@ -31,7 +31,10 @@ export default function ConfiguracionPage({ onRequestConfirm, onProfesionalesCha
     profesionales: <ConfiguracionProfesionales onRequestConfirm={onRequestConfirm} onProfesionalesChanged={onProfesionalesChanged} />,
     especialidades: <ConfiguracionEspecialidades onRequestConfirm={onRequestConfirm} />,
     'obras-sociales': <ConfiguracionObrasSociales onRequestConfirm={onRequestConfirm} />,
-    reservas: <ConfiguracionReservas />,
+    // Se monta al abrirla (las pestañas quedan montadas aunque estén ocultas):
+    // así trae profesionales y horarios al día, incluidos los recién cargados
+    // en la pestaña Profesionales.
+    reservas: activeTab === 'reservas' ? <ConfiguracionReservas /> : null,
   }
 
   return (

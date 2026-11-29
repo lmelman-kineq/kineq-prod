@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { diaSemana, horaLocalAUtc, slotsDelDia } from './disponibilidad'
+import { diaSemana, fechaLocal, horaLocalAUtc, slotsDelDia, sumarDias } from './disponibilidad'
 
 const BA = 'America/Argentina/Buenos_Aires'
 const base = {
@@ -23,6 +23,11 @@ describe('horaLocalAUtc / diaSemana', () => {
   it('respeta horario de verano (Madrid: UTC+1 en invierno, UTC+2 en verano)', () => {
     expect(horaLocalAUtc('2026-01-15', '10:00', 'Europe/Madrid')).toEqual(new Date('2026-01-15T09:00:00Z'))
     expect(horaLocalAUtc('2026-07-15', '10:00', 'Europe/Madrid')).toEqual(new Date('2026-07-15T08:00:00Z'))
+  })
+  it('fecha local de un instante y suma de días', () => {
+    expect(fechaLocal(new Date('2026-12-02T01:30:00Z'), BA)).toBe('2026-12-01') // 22:30 del 1/12 en BA
+    expect(fechaLocal(new Date('2026-12-02T01:30:00Z'), 'UTC')).toBe('2026-12-02')
+    expect(sumarDias('2026-12-30', 3)).toBe('2027-01-02')
   })
   it('día de la semana de la fecha de calendario', () => {
     expect(diaSemana('2026-12-01')).toBe(2)

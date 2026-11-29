@@ -354,6 +354,9 @@ export default function ConfiguracionReservas() {
       <h3 className="kq-subtitle">Profesionales</h3>
       <p className="ficha-saving-hint">Quién aparece en la página de reservas. Cada profesional usa el horario del consultorio, salvo que le cargues uno propio.</p>
       <div className="kq-prof-list">
+        {profesionales.length === 0 ? (
+          <p className="kq-example">Todavía no hay profesionales activos. Cargalos en la pestaña Profesionales.</p>
+        ) : null}
         {profesionales.map((p) => {
           const propio = franjasGuardadas.some((f) => f.profesionalId === p.id)
           const abierto = editandoProfesional === p.id

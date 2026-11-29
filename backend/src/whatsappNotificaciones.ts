@@ -31,11 +31,9 @@ import {
 // eliminar o cambiar de estado no requiere invalidar nada: el turno deja de
 // detectarse o la revalidación lo descarta.
 //
-// RESERVA no se detecta (2026-11-28): un turno creado por el consultorio desde
-// Kineq no lleva aviso de reserva, solo recordatorios y cancelación. El aviso
-// de reserva queda para la futura autoreserva del paciente (página pública):
-// al implementarla, marcar el origen del turno y detectar RESERVA solo para
-// esos. La plantilla, su config y motivoDescarte ya lo soportan.
+//   RESERVA       solo turnos con origen AUTORESERVA (el paciente reservó desde la
+//                 página pública), creados desde WHATSAPP_EVENTOS_DESDE. Un turno
+//                 creado por el consultorio desde Kineq no lleva aviso de reserva.
 
 const HORA_MS = 60 * 60 * 1000
 const MAX_INTENTOS = 3
@@ -112,6 +110,13 @@ async function detectarCandidatos(config: WhatsappConfig, now: Date): Promise<{ 
     orderBy: { canceladoAt: 'asc' },
     take: LOTE,
   })
+  const reservas = await prisma.turno.findMany({
+    where: { ...base, estado: 'ASIGNADO', origen: 'AUTORESERVA', createdAt: { gte: desdeEvento }, notificacionesWhatsapp: { none: { tipo: 'RESERVA' } } },
+    include: INCLUDE_TURNO,
+    orderBy: { createdAt: 'asc' },
+    take: LOTE,
+  })
+
   const recordatorios: { tipo: TipoNotificacionWhatsapp; turno: TurnoCompleto }[] = []
   for (const tipo of ['RECORDATORIO_24H', 'RECORDATORIO_2H'] as const) {
     const anticipacion = ANTICIPACION_MS[tipo]!
@@ -139,6 +144,7 @@ async function detectarCandidatos(config: WhatsappConfig, now: Date): Promise<{ 
 
   return [
     ...cancelaciones.map((turno) => ({ tipo: 'CANCELACION' as const, turno })),
+    ...reservas.map((turno) => ({ tipo: 'RESERVA' as const, turno })),
     ...recordatorios,
   ]
 }

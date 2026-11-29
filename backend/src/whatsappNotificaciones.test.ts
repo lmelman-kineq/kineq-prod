@@ -178,6 +178,15 @@ describe('notificaciones WhatsApp — procesador', () => {
     ])
   })
 
+  it('autoreserva desde la página pública: sí manda el aviso de reserva, una sola vez', async () => {
+    const t = await turno({ pacienteId: pac.ok, inicio: at(3 * 24 * H), createdAt: at(-H), origen: 'AUTORESERVA' })
+    const { fetchImpl, llamadas } = metaMock()
+    await procesarNotificacionesWhatsapp({ now: NOW, env: ENV, fetchImpl })
+    await procesarNotificacionesWhatsapp({ now: at(10 * M), env: ENV, fetchImpl })
+    expect(llamadas.map((l) => l.template)).toEqual(['kineq_turno_reservado_utility'])
+    expect((await notifs(t.id))[0]).toMatchObject({ tipo: 'RESERVA', estado: 'ACEPTADA' })
+  })
+
   it('serie creada desde Kineq: ningún aviso de reserva, solo recordatorios a su hora', async () => {
     const serie = await prisma.serieTurno.create({ data: { consultorioId: consultorioA, cantidadSesiones: 3, frecuenciaSemanas: 1 } })
     for (let i = 1; i <= 3; i++) {

@@ -1,0 +1,3 @@
+{
+  "rewrites": [{ "source": "/reservar/:slug", "destination": "/index.html" }]
+}

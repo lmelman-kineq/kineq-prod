@@ -17,6 +17,7 @@ import { deleteFromBlob } from './blobStorage'
 import { renumerarSesionesPaciente, renumerarSesionesConsultorio } from './sesionesPack'
 import { cronWhatsappHandler } from './whatsappNotificaciones'
 import disponibilidadRoutes from './disponibilidadRoutes'
+import reservasPublicasRoutes from './reservasPublicasRoutes'
 import {
   ADMIN_DATA_ROLES,
   CLINICAL_ROLES,
@@ -91,6 +92,9 @@ app.use('/auth', authRoutes)
 // Procesador de avisos de turnos por WhatsApp: autenticado con CRON_SECRET,
 // no con sesión de usuario (ver whatsappNotificaciones.ts).
 app.get('/cron/whatsapp', cronWhatsappHandler)
+
+// Página pública de reservas: sin sesión, por slug de consultorio.
+app.use('/public/reservas', reservasPublicasRoutes)
 
 // A partir de acá, todas las rutas requieren sesión válida.
 // El consultorio activo se toma siempre de `req.usuario`, nunca de un

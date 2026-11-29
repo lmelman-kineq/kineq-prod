@@ -3,6 +3,7 @@ import type {
   CategoriaCatalogoClinico,
   Consultorio,
   ConsultorioInput,
+  ModalidadAtencion,
   FranjaDisponibilidad,
   CreateSerieTurnoInput,
   CreateTurnoInput,
@@ -758,4 +759,60 @@ export function getEstadisticasResumen(filtros: EstadisticasFiltros): Promise<Es
   if (filtros.profesionalId) query.set('profesionalId', String(filtros.profesionalId))
   if (filtros.especialidadId) query.set('especialidadId', String(filtros.especialidadId))
   return request(`/api/estadisticas/resumen?${query.toString()}`)
+}
+
+// --- Página pública de reservas (sin sesión) ---
+
+export type ReservaPublicaInfo = {
+  consultorio: {
+    nombre: string
+    direccion: string | null
+    ciudad: string | null
+    telefono: string | null
+    zonaHoraria: string
+    duracionTurnoMinutos: number
+    ventanaReservaDias: number
+    modalidadAtencion: ModalidadAtencion
+    hoy: string
+  }
+  especialidades: { id: number; nombre: string; color: string }[]
+  profesionales: { id: number; nombre: string; especialidadIds: number[] }[]
+}
+
+export type SlotReserva = { hora: string; inicio: string; profesionalIds: number[] }
+
+export type ReservaCreada = {
+  inicio: string
+  fecha: string
+  hora: string
+  duracionMinutos: number
+  profesional: string
+  especialidad: string
+  modalidad: ModalidadAtencion
+}
+
+export type ReservaInput = {
+  especialidadId: number
+  profesionalId?: number
+  inicio: string
+  modalidad?: 'PRESENCIAL' | 'VIRTUAL'
+  nombre: string
+  documento: string
+  telefono: string
+  email: string
+  nota?: string
+}
+
+export function getReservaPublica(slug: string): Promise<ReservaPublicaInfo> {
+  return request(`/public/reservas/${encodeURIComponent(slug)}`)
+}
+
+export function getDisponibilidadPublica(slug: string, params: { especialidadId: number; profesionalId?: number; desde: string; hasta: string }): Promise<{ dias: Record<string, SlotReserva[]> }> {
+  const query = new URLSearchParams({ especialidadId: String(params.especialidadId), desde: params.desde, hasta: params.hasta })
+  if (params.profesionalId) query.set('profesionalId', String(params.profesionalId))
+  return request(`/public/reservas/${encodeURIComponent(slug)}/disponibilidad?${query}`)
+}
+
+export function crearReservaPublica(slug: string, data: ReservaInput): Promise<ReservaCreada> {
+  return request(`/public/reservas/${encodeURIComponent(slug)}`, { method: 'POST', body: JSON.stringify(data) })
 }

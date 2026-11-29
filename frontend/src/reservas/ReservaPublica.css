@@ -1,0 +1,677 @@
+/* Página pública de reservas (/reservar/:slug). Usa los tokens de App.css
+   (--color-*, modo claro/oscuro vía data-theme). Prefijo rp- para no chocar
+   con la app interna. */
+
+.rp-page {
+  min-height: 100vh;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 20px 40px;
+  display: grid;
+  align-content: start;
+  gap: 20px;
+  color: var(--color-text);
+  background:
+    radial-gradient(1200px 400px at 50% -200px, var(--color-primary-subtle), transparent),
+    var(--color-bg, var(--color-surface-soft));
+  animation: rp-fade 0.35s ease;
+}
+
+.rp-center {
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+}
+
+.rp-card {
+  border: 1px solid var(--color-border);
+  border-radius: 22px;
+  background: var(--color-surface);
+  box-shadow: 0 10px 30px rgb(15 23 42 / 0.06);
+}
+
+.rp-muted {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.rp-empty {
+  max-width: 460px;
+  padding: 32px;
+}
+
+.rp-empty h1 {
+  margin: 0 0 8px;
+  font-size: 22px;
+}
+
+/* Header del consultorio. */
+.rp-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+}
+
+.rp-header h1 {
+  margin: 0 0 4px;
+  font-size: 24px;
+}
+
+.rp-logo {
+  flex: none;
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--color-primary), #a78bfa);
+  color: #fff;
+  font-size: 22px;
+  font-weight: 800;
+  box-shadow: 0 8px 20px var(--color-primary-subtle);
+}
+
+.rp-chip {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Layout principal + resumen. */
+.rp-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 20px;
+  align-items: start;
+}
+
+.rp-main {
+  padding: 22px;
+  min-width: 0;
+}
+
+.rp-panel {
+  animation: rp-slide 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rp-panel h2 {
+  margin: 4px 0 16px;
+  font-size: 20px;
+}
+
+.rp-panel h3 {
+  margin: 22px 0 10px;
+  font-size: 15px;
+}
+
+/* Pasos. */
+.rp-steps {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.rp-step {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.rp-step:not(:last-child)::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  margin: 0 8px;
+  border-radius: 2px;
+  background: var(--color-border);
+  transition: background-color 0.3s ease;
+}
+
+.rp-step--done:not(:last-child)::after {
+  background: var(--color-primary);
+}
+
+.rp-step button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.rp-step--done button {
+  cursor: pointer;
+}
+
+.rp-step-dot {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  font-size: 13px;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.rp-step--on button,
+.rp-step--done button {
+  color: var(--color-text);
+}
+
+.rp-step--on .rp-step-dot {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-on-primary, #fff);
+  transform: scale(1.08);
+}
+
+.rp-step--done .rp-step-dot {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+/* Opciones (especialidad) y pills (profesional, modalidad). */
+.rp-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.rp-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.rp-option:hover {
+  border-color: var(--color-primary-border);
+  transform: translateY(-1px);
+}
+
+.rp-option--on {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+  box-shadow: inset 0 0 0 1px var(--color-primary);
+}
+
+.rp-dot {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.rp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rp-pill {
+  padding: 9px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.rp-pill:hover {
+  border-color: var(--color-primary-border);
+}
+
+.rp-pill--on {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-on-primary, #fff);
+}
+
+.rp-reveal {
+  animation: rp-slide 0.3s ease;
+}
+
+/* Calendario + horarios. */
+.rp-calendar-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: 24px;
+}
+
+.rp-calendar {
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+}
+
+.rp-calendar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.rp-nav {
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.rp-nav:hover:not(:disabled) {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.rp-nav:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.rp-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  transition: opacity 0.2s ease;
+}
+
+.rp-grid--loading {
+  opacity: 0.5;
+}
+
+.rp-grid-label {
+  padding: 6px 0;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.rp-day {
+  position: relative;
+  aspect-ratio: 1;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-weight: 600;
+  opacity: 0.45;
+}
+
+.rp-day--available {
+  color: var(--color-text);
+  opacity: 1;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.rp-day--available::after {
+  content: '';
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #10b981;
+  transform: translateX(-50%);
+}
+
+.rp-day--available:hover {
+  background: var(--color-primary-soft);
+}
+
+.rp-day--on,
+.rp-day--on:hover {
+  background: var(--color-primary);
+  color: var(--color-on-primary, #fff);
+  transform: scale(1.05);
+}
+
+.rp-day--on::after {
+  background: #fff;
+}
+
+.rp-times-title {
+  margin: 0 0 12px;
+  font-weight: 700;
+}
+
+.rp-times-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 8px;
+  animation: rp-fade 0.25s ease;
+}
+
+.rp-time {
+  padding: 12px 0;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+}
+
+.rp-time:hover {
+  border-color: var(--color-primary-border);
+}
+
+.rp-time--on {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-on-primary, #fff);
+  transform: scale(1.03);
+}
+
+/* Formulario de datos. */
+.rp-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.rp-form label,
+.rp-label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.rp-form input:not([type="checkbox"]),
+.rp-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-input-bg, var(--color-surface));
+  color: var(--color-text);
+  font: inherit;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rp-form input:focus,
+.rp-form textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-subtle);
+}
+
+.rp-wide {
+  grid-column: 1 / -1;
+}
+
+.rp-optional {
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.rp-remember {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+
+.rp-remember input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-primary);
+}
+
+/* Confirmación y resumen. */
+.rp-confirm,
+.rp-summary dl {
+  display: grid;
+  margin: 0;
+}
+
+.rp-confirm div,
+.rp-summary dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.rp-confirm dt,
+.rp-summary dt {
+  color: var(--color-text-muted);
+}
+
+.rp-confirm dd,
+.rp-summary dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+
+.rp-summary {
+  position: sticky;
+  top: 20px;
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+}
+
+.rp-summary h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.rp-next {
+  width: 100%;
+  padding: 14px;
+  font-size: 16px;
+}
+
+.rp-pending {
+  margin: 0;
+  color: #dc2626;
+  font-size: 13px;
+  text-align: center;
+}
+
+.rp-error {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgb(220 38 38 / 0.08);
+  color: #dc2626;
+  font-weight: 600;
+}
+
+/* Éxito. */
+.rp-success {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  max-width: 620px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 36px 24px;
+  text-align: center;
+  animation: rp-slide 0.4s ease;
+}
+
+.rp-success h2 {
+  margin: 0;
+}
+
+.rp-check svg {
+  width: 72px;
+  height: 72px;
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rp-check circle {
+  stroke: #10b981;
+  fill: rgb(16 185 129 / 0.12);
+  stroke-dasharray: 160;
+  stroke-dashoffset: 160;
+  animation: rp-draw 0.6s ease forwards;
+}
+
+.rp-check path {
+  stroke: #10b981;
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+  animation: rp-draw 0.35s 0.45s ease forwards;
+}
+
+.rp-success-box {
+  display: grid;
+  gap: 4px;
+  margin: 8px 0;
+  padding: 16px 22px;
+  border: 1px solid var(--color-primary-border);
+  border-radius: 16px;
+  background: var(--color-primary-soft);
+}
+
+.rp-success-box span {
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+.rp-firma {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.rp-firma a {
+  color: var(--color-primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.rp-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--color-primary-subtle);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: rp-spin 0.8s linear infinite;
+}
+
+@keyframes rp-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes rp-slide {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes rp-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes rp-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rp-page *,
+  .rp-page {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .rp-check circle,
+  .rp-check path {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Celular: resumen como barra fija abajo con el botón Continuar. */
+@media (max-width: 820px) {
+  .rp-page {
+    padding: 16px 14px 120px;
+  }
+
+  .rp-layout,
+  .rp-calendar-layout,
+  .rp-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rp-header h1 {
+    font-size: 20px;
+  }
+
+  .rp-step-text {
+    display: none;
+  }
+
+  .rp-step--on .rp-step-text {
+    display: inline;
+  }
+
+  .rp-summary {
+    position: fixed;
+    inset: auto 0 0;
+    top: auto;
+    z-index: 20;
+    gap: 8px;
+    padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -10px 30px rgb(15 23 42 / 0.12);
+  }
+
+  .rp-summary h2,
+  .rp-summary dl div:not(:nth-child(3)) {
+    display: none;
+  }
+
+  .rp-summary dl div {
+    padding: 0;
+    border: none;
+  }
+}
