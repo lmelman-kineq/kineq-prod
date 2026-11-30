@@ -42,6 +42,7 @@ export interface Consultorio {
   ventanaReservaDias: number
   modalidadAtencion: ModalidadAtencion
   reservasOnlineActivas: boolean
+  reservasSoloConsulta: boolean
   activo: boolean
   createdAt: string
   updatedAt: string
@@ -596,7 +597,7 @@ export type UsuarioUpdateInput = Partial<Pick<UsuarioInput, 'nombre' | 'apellido
 
 export type ConsultorioInput = Partial<Pick<Consultorio,
   | 'nombre' | 'email' | 'telefono' | 'direccion' | 'ciudad' | 'provincia' | 'zonaHoraria' | 'diasCortePack'
-  | 'duracionTurnoMinutos' | 'intervaloTurnoMinutos' | 'anticipacionReservaMinutos' | 'ventanaReservaDias' | 'modalidadAtencion' | 'reservasOnlineActivas'
+  | 'duracionTurnoMinutos' | 'intervaloTurnoMinutos' | 'anticipacionReservaMinutos' | 'ventanaReservaDias' | 'modalidadAtencion' | 'reservasOnlineActivas' | 'reservasSoloConsulta'
 >>
 
 export type ProfesionalInput = Partial<Pick<Profesional, 'nombre' | 'apellido' | 'titulo' | 'matricula' | 'email' | 'telefono' | 'activo' | 'aceptaReservasOnline'>> & {

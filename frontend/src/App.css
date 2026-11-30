@@ -5625,6 +5625,14 @@ select:disabled {
   white-space: normal;
 }
 
+.config-checkbox-item .config-checkbox-hint {
+  margin-left: auto;
+  padding-left: 8px;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
 .config-checkbox-dot {
   flex: 0 0 auto;
   margin-top: 5px;
@@ -6950,18 +6958,26 @@ select:disabled {
      el nombre baja un poco de tamaño y la card en general achica su
      padding — pedido explícito para mobile, sin tocar el layout de
      escritorio (columna angosta, donde sí entra todo cómodo). */
-  .patient-profile-contact-email,
-  .patient-profile-contact-sep {
+  /* Actualización: tampoco el teléfono — la línea de contacto completa se
+     oculta en mobile, para que las Evoluciones (lo importante) suban. Email y
+     teléfono siguen en "Ver datos del paciente" / "Editar paciente". */
+  .patient-profile-contact {
     display: none;
   }
 
   .patient-detail-title-row h1 {
-    font-size: 21px;
+    font-size: 20px;
   }
 
   .patient-profile-header {
-    padding: 14px;
-    gap: 12px;
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .patient-profile-header .patient-avatar--xl {
+    width: 64px;
+    height: 64px;
+    font-size: 22px;
   }
 
   /* "Ver Datos del Paciente" (PatientViewModal): en mobile, Nombre/Email/
@@ -8332,6 +8348,24 @@ select:disabled {
   border-radius: 12px;
   background: var(--color-primary-soft);
   color: var(--color-text);
+  font-size: 13px;
+}
+
+/* Opción con interruptor (ej. "Solo sesiones de consulta"). */
+.kq-option-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 6px;
+  padding: 14px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+}
+
+.kq-option-row p {
+  margin: 4px 0 0;
+  color: var(--color-text-muted);
   font-size: 13px;
 }
 

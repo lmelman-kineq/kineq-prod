@@ -120,6 +120,10 @@ model Consultorio {
   modalidadAtencion          ModalidadAtencion @default(PRESENCIAL)
   // Apagado por defecto: la página pública responde 404 hasta activarla.
   reservasOnlineActivas      Boolean           @default(false)
+  // Lo que reserva un paciente desde la página pública entra como sesión de
+  // consulta (esSesionConsulta): no arma ni consume packs, que siguen a cargo
+  // del profesional desde Kineq.
+  reservasSoloConsulta       Boolean           @default(false)
   activo      Boolean  @default(true)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt

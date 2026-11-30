@@ -61,6 +61,7 @@ export type ConsultorioMinAggregateOutputType = {
   ventanaReservaDias: number | null
   modalidadAtencion: $Enums.ModalidadAtencion | null
   reservasOnlineActivas: boolean | null
+  reservasSoloConsulta: boolean | null
   activo: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -83,6 +84,7 @@ export type ConsultorioMaxAggregateOutputType = {
   ventanaReservaDias: number | null
   modalidadAtencion: $Enums.ModalidadAtencion | null
   reservasOnlineActivas: boolean | null
+  reservasSoloConsulta: boolean | null
   activo: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -105,6 +107,7 @@ export type ConsultorioCountAggregateOutputType = {
   ventanaReservaDias: number
   modalidadAtencion: number
   reservasOnlineActivas: number
+  reservasSoloConsulta: number
   activo: number
   createdAt: number
   updatedAt: number
@@ -147,6 +150,7 @@ export type ConsultorioMinAggregateInputType = {
   ventanaReservaDias?: true
   modalidadAtencion?: true
   reservasOnlineActivas?: true
+  reservasSoloConsulta?: true
   activo?: true
   createdAt?: true
   updatedAt?: true
@@ -169,6 +173,7 @@ export type ConsultorioMaxAggregateInputType = {
   ventanaReservaDias?: true
   modalidadAtencion?: true
   reservasOnlineActivas?: true
+  reservasSoloConsulta?: true
   activo?: true
   createdAt?: true
   updatedAt?: true
@@ -191,6 +196,7 @@ export type ConsultorioCountAggregateInputType = {
   ventanaReservaDias?: true
   modalidadAtencion?: true
   reservasOnlineActivas?: true
+  reservasSoloConsulta?: true
   activo?: true
   createdAt?: true
   updatedAt?: true
@@ -300,6 +306,7 @@ export type ConsultorioGroupByOutputType = {
   ventanaReservaDias: number
   modalidadAtencion: $Enums.ModalidadAtencion
   reservasOnlineActivas: boolean
+  reservasSoloConsulta: boolean
   activo: boolean
   createdAt: Date
   updatedAt: Date
@@ -345,6 +352,7 @@ export type ConsultorioWhereInput = {
   ventanaReservaDias?: Prisma.IntFilter<"Consultorio"> | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFilter<"Consultorio"> | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFilter<"Consultorio"> | boolean
+  reservasSoloConsulta?: Prisma.BoolFilter<"Consultorio"> | boolean
   activo?: Prisma.BoolFilter<"Consultorio"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Consultorio"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Consultorio"> | Date | string
@@ -390,6 +398,7 @@ export type ConsultorioOrderByWithRelationInput = {
   ventanaReservaDias?: Prisma.SortOrder
   modalidadAtencion?: Prisma.SortOrder
   reservasOnlineActivas?: Prisma.SortOrder
+  reservasSoloConsulta?: Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -439,6 +448,7 @@ export type ConsultorioWhereUniqueInput = Prisma.AtLeast<{
   ventanaReservaDias?: Prisma.IntFilter<"Consultorio"> | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFilter<"Consultorio"> | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFilter<"Consultorio"> | boolean
+  reservasSoloConsulta?: Prisma.BoolFilter<"Consultorio"> | boolean
   activo?: Prisma.BoolFilter<"Consultorio"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Consultorio"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Consultorio"> | Date | string
@@ -484,6 +494,7 @@ export type ConsultorioOrderByWithAggregationInput = {
   ventanaReservaDias?: Prisma.SortOrder
   modalidadAtencion?: Prisma.SortOrder
   reservasOnlineActivas?: Prisma.SortOrder
+  reservasSoloConsulta?: Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -514,6 +525,7 @@ export type ConsultorioScalarWhereWithAggregatesInput = {
   ventanaReservaDias?: Prisma.IntWithAggregatesFilter<"Consultorio"> | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionWithAggregatesFilter<"Consultorio"> | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolWithAggregatesFilter<"Consultorio"> | boolean
+  reservasSoloConsulta?: Prisma.BoolWithAggregatesFilter<"Consultorio"> | boolean
   activo?: Prisma.BoolWithAggregatesFilter<"Consultorio"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Consultorio"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Consultorio"> | Date | string
@@ -535,6 +547,7 @@ export type ConsultorioCreateInput = {
   ventanaReservaDias?: number
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -580,6 +593,7 @@ export type ConsultorioUncheckedCreateInput = {
   ventanaReservaDias?: number
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -624,6 +638,7 @@ export type ConsultorioUpdateInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -669,6 +684,7 @@ export type ConsultorioUncheckedUpdateInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -714,6 +730,7 @@ export type ConsultorioCreateManyInput = {
   ventanaReservaDias?: number
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -735,6 +752,7 @@ export type ConsultorioUpdateManyMutationInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -757,6 +775,7 @@ export type ConsultorioUncheckedUpdateManyInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -785,6 +804,7 @@ export type ConsultorioCountOrderByAggregateInput = {
   ventanaReservaDias?: Prisma.SortOrder
   modalidadAtencion?: Prisma.SortOrder
   reservasOnlineActivas?: Prisma.SortOrder
+  reservasSoloConsulta?: Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -816,6 +836,7 @@ export type ConsultorioMaxOrderByAggregateInput = {
   ventanaReservaDias?: Prisma.SortOrder
   modalidadAtencion?: Prisma.SortOrder
   reservasOnlineActivas?: Prisma.SortOrder
+  reservasSoloConsulta?: Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -838,6 +859,7 @@ export type ConsultorioMinOrderByAggregateInput = {
   ventanaReservaDias?: Prisma.SortOrder
   modalidadAtencion?: Prisma.SortOrder
   reservasOnlineActivas?: Prisma.SortOrder
+  reservasSoloConsulta?: Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -1234,6 +1256,7 @@ export type ConsultorioCreateWithoutUsuariosInput = {
   ventanaReservaDias?: number
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1278,6 +1301,7 @@ export type ConsultorioUncheckedCreateWithoutUsuariosInput = {
   ventanaReservaDias?: number
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1337,6 +1361,7 @@ export type ConsultorioUpdateWithoutUsuariosInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1381,6 +1406,7 @@ export type ConsultorioUncheckedUpdateWithoutUsuariosInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1424,6 +1450,7 @@ export type ConsultorioCreateWithoutPacientesInput = {
   ventanaReservaDias?: number
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1468,6 +1495,7 @@ export type ConsultorioUncheckedCreateWithoutPacientesInput = {
   ventanaReservaDias?: number
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1527,6 +1555,7 @@ export type ConsultorioUpdateWithoutPacientesInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1571,6 +1600,7 @@ export type ConsultorioUncheckedUpdateWithoutPacientesInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1614,6 +1644,7 @@ export type ConsultorioCreateWithoutProfesionalesInput = {
   ventanaReservaDias?: number
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1658,6 +1689,7 @@ export type ConsultorioUncheckedCreateWithoutProfesionalesInput = {
   ventanaReservaDias?: number
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1717,6 +1749,7 @@ export type ConsultorioUpdateWithoutProfesionalesInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1761,6 +1794,7 @@ export type ConsultorioUncheckedUpdateWithoutProfesionalesInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1804,6 +1838,7 @@ export type ConsultorioCreateWithoutEspecialidadesInput = {
   ventanaReservaDias?: number
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1848,6 +1883,7 @@ export type ConsultorioUncheckedCreateWithoutEspecialidadesInput = {
   ventanaReservaDias?: number
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1907,6 +1943,7 @@ export type ConsultorioUpdateWithoutEspecialidadesInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1951,6 +1988,7 @@ export type ConsultorioUncheckedUpdateWithoutEspecialidadesInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1994,6 +2032,7 @@ export type ConsultorioCreateWithoutEspecialidadesOcultasInput = {
   ventanaReservaDias?: number
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2038,6 +2077,7 @@ export type ConsultorioUncheckedCreateWithoutEspecialidadesOcultasInput = {
   ventanaReservaDias?: number
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2097,6 +2137,7 @@ export type ConsultorioUpdateWithoutEspecialidadesOcultasInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2141,6 +2182,7 @@ export type ConsultorioUncheckedUpdateWithoutEspecialidadesOcultasInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2184,6 +2226,7 @@ export type ConsultorioCreateWithoutProfesionalEspecialidadesInput = {
   ventanaReservaDias?: number
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2228,6 +2271,7 @@ export type ConsultorioUncheckedCreateWithoutProfesionalEspecialidadesInput = {
   ventanaReservaDias?: number
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2287,6 +2331,7 @@ export type ConsultorioUpdateWithoutProfesionalEspecialidadesInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2331,6 +2376,7 @@ export type ConsultorioUncheckedUpdateWithoutProfesionalEspecialidadesInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2374,6 +2420,7 @@ export type ConsultorioCreateWithoutObrasSocialesInput = {
   ventanaReservaDias?: number
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2418,6 +2465,7 @@ export type ConsultorioUncheckedCreateWithoutObrasSocialesInput = {
   ventanaReservaDias?: number
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2477,6 +2525,7 @@ export type ConsultorioUpdateWithoutObrasSocialesInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2521,6 +2570,7 @@ export type ConsultorioUncheckedUpdateWithoutObrasSocialesInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2564,6 +2614,7 @@ export type ConsultorioCreateWithoutObrasSocialesOcultasInput = {
   ventanaReservaDias?: number
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2608,6 +2659,7 @@ export type ConsultorioUncheckedCreateWithoutObrasSocialesOcultasInput = {
   ventanaReservaDias?: number
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2667,6 +2719,7 @@ export type ConsultorioUpdateWithoutObrasSocialesOcultasInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2711,6 +2764,7 @@ export type ConsultorioUncheckedUpdateWithoutObrasSocialesOcultasInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2754,6 +2808,7 @@ export type ConsultorioCreateWithoutTurnosInput = {
   ventanaReservaDias?: number
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2798,6 +2853,7 @@ export type ConsultorioUncheckedCreateWithoutTurnosInput = {
   ventanaReservaDias?: number
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2857,6 +2913,7 @@ export type ConsultorioUpdateWithoutTurnosInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2901,6 +2958,7 @@ export type ConsultorioUncheckedUpdateWithoutTurnosInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2944,6 +3002,7 @@ export type ConsultorioCreateWithoutSeriesTurnoInput = {
   ventanaReservaDias?: number
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2988,6 +3047,7 @@ export type ConsultorioUncheckedCreateWithoutSeriesTurnoInput = {
   ventanaReservaDias?: number
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3047,6 +3107,7 @@ export type ConsultorioUpdateWithoutSeriesTurnoInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3091,6 +3152,7 @@ export type ConsultorioUncheckedUpdateWithoutSeriesTurnoInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3134,6 +3196,7 @@ export type ConsultorioCreateWithoutEvolucionesInput = {
   ventanaReservaDias?: number
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3178,6 +3241,7 @@ export type ConsultorioUncheckedCreateWithoutEvolucionesInput = {
   ventanaReservaDias?: number
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3237,6 +3301,7 @@ export type ConsultorioUpdateWithoutEvolucionesInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3281,6 +3346,7 @@ export type ConsultorioUncheckedUpdateWithoutEvolucionesInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3324,6 +3390,7 @@ export type ConsultorioCreateWithoutGruposEvolucionInput = {
   ventanaReservaDias?: number
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3368,6 +3435,7 @@ export type ConsultorioUncheckedCreateWithoutGruposEvolucionInput = {
   ventanaReservaDias?: number
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3427,6 +3495,7 @@ export type ConsultorioUpdateWithoutGruposEvolucionInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3471,6 +3540,7 @@ export type ConsultorioUncheckedUpdateWithoutGruposEvolucionInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3514,6 +3584,7 @@ export type ConsultorioCreateWithoutPlantillasEvolucionInput = {
   ventanaReservaDias?: number
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3558,6 +3629,7 @@ export type ConsultorioUncheckedCreateWithoutPlantillasEvolucionInput = {
   ventanaReservaDias?: number
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3617,6 +3689,7 @@ export type ConsultorioUpdateWithoutPlantillasEvolucionInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3661,6 +3734,7 @@ export type ConsultorioUncheckedUpdateWithoutPlantillasEvolucionInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3704,6 +3778,7 @@ export type ConsultorioCreateWithoutFichasInicialesInput = {
   ventanaReservaDias?: number
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3748,6 +3823,7 @@ export type ConsultorioUncheckedCreateWithoutFichasInicialesInput = {
   ventanaReservaDias?: number
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3807,6 +3883,7 @@ export type ConsultorioUpdateWithoutFichasInicialesInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3851,6 +3928,7 @@ export type ConsultorioUncheckedUpdateWithoutFichasInicialesInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3894,6 +3972,7 @@ export type ConsultorioCreateWithoutFichaAlertasCampoInput = {
   ventanaReservaDias?: number
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3938,6 +4017,7 @@ export type ConsultorioUncheckedCreateWithoutFichaAlertasCampoInput = {
   ventanaReservaDias?: number
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3997,6 +4077,7 @@ export type ConsultorioUpdateWithoutFichaAlertasCampoInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4041,6 +4122,7 @@ export type ConsultorioUncheckedUpdateWithoutFichaAlertasCampoInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4084,6 +4166,7 @@ export type ConsultorioCreateWithoutCatalogoClinicoItemsInput = {
   ventanaReservaDias?: number
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4128,6 +4211,7 @@ export type ConsultorioUncheckedCreateWithoutCatalogoClinicoItemsInput = {
   ventanaReservaDias?: number
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4187,6 +4271,7 @@ export type ConsultorioUpdateWithoutCatalogoClinicoItemsInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4231,6 +4316,7 @@ export type ConsultorioUncheckedUpdateWithoutCatalogoClinicoItemsInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4274,6 +4360,7 @@ export type ConsultorioCreateWithoutFichaAntecedentesInput = {
   ventanaReservaDias?: number
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4318,6 +4405,7 @@ export type ConsultorioUncheckedCreateWithoutFichaAntecedentesInput = {
   ventanaReservaDias?: number
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4377,6 +4465,7 @@ export type ConsultorioUpdateWithoutFichaAntecedentesInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4421,6 +4510,7 @@ export type ConsultorioUncheckedUpdateWithoutFichaAntecedentesInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4464,6 +4554,7 @@ export type ConsultorioCreateWithoutFichaAlergiasInput = {
   ventanaReservaDias?: number
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4508,6 +4599,7 @@ export type ConsultorioUncheckedCreateWithoutFichaAlergiasInput = {
   ventanaReservaDias?: number
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4567,6 +4659,7 @@ export type ConsultorioUpdateWithoutFichaAlergiasInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4611,6 +4704,7 @@ export type ConsultorioUncheckedUpdateWithoutFichaAlergiasInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4654,6 +4748,7 @@ export type ConsultorioCreateWithoutFichaMedicacionesInput = {
   ventanaReservaDias?: number
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4698,6 +4793,7 @@ export type ConsultorioUncheckedCreateWithoutFichaMedicacionesInput = {
   ventanaReservaDias?: number
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4757,6 +4853,7 @@ export type ConsultorioUpdateWithoutFichaMedicacionesInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4801,6 +4898,7 @@ export type ConsultorioUncheckedUpdateWithoutFichaMedicacionesInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4844,6 +4942,7 @@ export type ConsultorioCreateWithoutFichaEstudiosInput = {
   ventanaReservaDias?: number
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4888,6 +4987,7 @@ export type ConsultorioUncheckedCreateWithoutFichaEstudiosInput = {
   ventanaReservaDias?: number
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4947,6 +5047,7 @@ export type ConsultorioUpdateWithoutFichaEstudiosInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4991,6 +5092,7 @@ export type ConsultorioUncheckedUpdateWithoutFichaEstudiosInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5034,6 +5136,7 @@ export type ConsultorioCreateWithoutFichaSeccionesEstadoInput = {
   ventanaReservaDias?: number
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5078,6 +5181,7 @@ export type ConsultorioUncheckedCreateWithoutFichaSeccionesEstadoInput = {
   ventanaReservaDias?: number
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5137,6 +5241,7 @@ export type ConsultorioUpdateWithoutFichaSeccionesEstadoInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5181,6 +5286,7 @@ export type ConsultorioUncheckedUpdateWithoutFichaSeccionesEstadoInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5224,6 +5330,7 @@ export type ConsultorioCreateWithoutNotificacionesWhatsappInput = {
   ventanaReservaDias?: number
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5268,6 +5375,7 @@ export type ConsultorioUncheckedCreateWithoutNotificacionesWhatsappInput = {
   ventanaReservaDias?: number
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5327,6 +5435,7 @@ export type ConsultorioUpdateWithoutNotificacionesWhatsappInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5371,6 +5480,7 @@ export type ConsultorioUncheckedUpdateWithoutNotificacionesWhatsappInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5414,6 +5524,7 @@ export type ConsultorioCreateWithoutDisponibilidadesInput = {
   ventanaReservaDias?: number
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5458,6 +5569,7 @@ export type ConsultorioUncheckedCreateWithoutDisponibilidadesInput = {
   ventanaReservaDias?: number
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5517,6 +5629,7 @@ export type ConsultorioUpdateWithoutDisponibilidadesInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5561,6 +5674,7 @@ export type ConsultorioUncheckedUpdateWithoutDisponibilidadesInput = {
   ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5834,6 +5948,7 @@ export type ConsultorioSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   ventanaReservaDias?: boolean
   modalidadAtencion?: boolean
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -5882,12 +5997,13 @@ export type ConsultorioSelectScalar = {
   ventanaReservaDias?: boolean
   modalidadAtencion?: boolean
   reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
   activo?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ConsultorioOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nombre" | "slug" | "email" | "telefono" | "direccion" | "ciudad" | "provincia" | "zonaHoraria" | "diasCortePack" | "duracionTurnoMinutos" | "intervaloTurnoMinutos" | "anticipacionReservaMinutos" | "ventanaReservaDias" | "modalidadAtencion" | "reservasOnlineActivas" | "activo" | "createdAt" | "updatedAt", ExtArgs["result"]["consultorio"]>
+export type ConsultorioOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nombre" | "slug" | "email" | "telefono" | "direccion" | "ciudad" | "provincia" | "zonaHoraria" | "diasCortePack" | "duracionTurnoMinutos" | "intervaloTurnoMinutos" | "anticipacionReservaMinutos" | "ventanaReservaDias" | "modalidadAtencion" | "reservasOnlineActivas" | "reservasSoloConsulta" | "activo" | "createdAt" | "updatedAt", ExtArgs["result"]["consultorio"]>
 export type ConsultorioInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   pacientes?: boolean | Prisma.Consultorio$pacientesArgs<ExtArgs>
   profesionales?: boolean | Prisma.Consultorio$profesionalesArgs<ExtArgs>
@@ -5959,6 +6075,7 @@ export type $ConsultorioPayload<ExtArgs extends runtime.Types.Extensions.Interna
     ventanaReservaDias: number
     modalidadAtencion: $Enums.ModalidadAtencion
     reservasOnlineActivas: boolean
+    reservasSoloConsulta: boolean
     activo: boolean
     createdAt: Date
     updatedAt: Date
@@ -6370,6 +6487,7 @@ export interface ConsultorioFieldRefs {
   readonly ventanaReservaDias: Prisma.FieldRef<"Consultorio", 'Int'>
   readonly modalidadAtencion: Prisma.FieldRef<"Consultorio", 'ModalidadAtencion'>
   readonly reservasOnlineActivas: Prisma.FieldRef<"Consultorio", 'Boolean'>
+  readonly reservasSoloConsulta: Prisma.FieldRef<"Consultorio", 'Boolean'>
   readonly activo: Prisma.FieldRef<"Consultorio", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Consultorio", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Consultorio", 'DateTime'>

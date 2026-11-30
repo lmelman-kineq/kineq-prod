@@ -62,6 +62,26 @@ async function especialidadNoAsignadaAlProfesional(consultorioId: number, profes
   return !asignada
 }
 
+// Asignar especialidades a un profesional nunca frena por "no pertenece al
+// consultorio" si la especialidad es del consultorio o una predeterminada:
+// una predeterminada oculta vuelve a mostrarse y una propia desactivada se
+// reactiva (ej. Daniel tenía asignadas dos predeterminadas que después se
+// ocultaron, y no se podía guardar su ficha). Solo rechaza ids inexistentes,
+// de otro consultorio o predeterminadas dadas de baja en el sistema.
+async function habilitarEspecialidadesParaProfesional(especialidadIds: number[], consultorioId: number): Promise<boolean> {
+  const ids = [...new Set(especialidadIds)]
+  if (ids.length === 0) return true
+  const validas = await prisma.especialidad.count({
+    where: { id: { in: ids }, OR: [{ consultorioId }, { consultorioId: null, esSistema: true, activo: true }] },
+  })
+  if (validas !== ids.length) return false
+  await prisma.$transaction([
+    prisma.consultorioEspecialidadOculta.deleteMany({ where: { consultorioId, especialidadId: { in: ids } } }),
+    prisma.especialidad.updateMany({ where: { id: { in: ids }, consultorioId, activo: false }, data: { activo: true } }),
+  ])
+  return true
+}
+
 async function especialidadesInvalidasParaConsultorio(especialidadIds: number[], consultorioId: number): Promise<boolean> {
   if (especialidadIds.length === 0) return false
   const validas = await prisma.especialidad.count({
@@ -133,7 +153,7 @@ app.patch('/api/consultorio', requireRole(RolUsuario.ADMINISTRADOR), async (req,
   const allowed: any = {}
   const fields = [
     'nombre', 'email', 'telefono', 'direccion', 'ciudad', 'provincia', 'zonaHoraria', 'diasCortePack',
-    'duracionTurnoMinutos', 'intervaloTurnoMinutos', 'anticipacionReservaMinutos', 'ventanaReservaDias', 'modalidadAtencion', 'reservasOnlineActivas',
+    'duracionTurnoMinutos', 'intervaloTurnoMinutos', 'anticipacionReservaMinutos', 'ventanaReservaDias', 'modalidadAtencion', 'reservasOnlineActivas', 'reservasSoloConsulta',
   ]
   for (const f of fields) if (f in req.body) allowed[f] = req.body[f]
 
@@ -152,8 +172,8 @@ app.patch('/api/consultorio', requireRole(RolUsuario.ADMINISTRADOR), async (req,
   if ('modalidadAtencion' in allowed && !['PRESENCIAL', 'VIRTUAL', 'COMBINADA'].includes(allowed.modalidadAtencion)) {
     return res.status(400).json({ error: 'modalidadAtencion inválida' })
   }
-  if ('reservasOnlineActivas' in allowed && typeof allowed.reservasOnlineActivas !== 'boolean') {
-    return res.status(400).json({ error: 'reservasOnlineActivas inválido' })
+  for (const campo of ['reservasOnlineActivas', 'reservasSoloConsulta']) {
+    if (campo in allowed && typeof allowed[campo] !== 'boolean') return res.status(400).json({ error: `${campo} inválido` })
   }
 
   if ('diasCortePack' in allowed && (!Number.isInteger(allowed.diasCortePack) || allowed.diasCortePack < 1 || allowed.diasCortePack > 3650)) {
@@ -568,7 +588,7 @@ app.post('/api/profesionales', requireRole(RolUsuario.ADMINISTRADOR), async (req
   const especialidadIdList: number[] = Array.isArray(especialidadIds) ? especialidadIds.map(Number) : []
 
   try {
-    if (await especialidadesInvalidasParaConsultorio(especialidadIdList, consultorioId)) {
+    if (!(await habilitarEspecialidadesParaProfesional(especialidadIdList, consultorioId))) {
       return res.status(404).json({ error: 'una o más especialidades no pertenecen al consultorio' })
     }
 
@@ -633,7 +653,7 @@ app.patch('/api/profesionales/:profesionalId', requireRole(RolUsuario.ADMINISTRA
     const profesional = await prisma.profesional.findFirst({ where: { id: profesionalId, consultorioId } })
     if (!profesional) return res.status(404).json({ error: 'profesional not found' })
 
-    if (especialidadIdList && await especialidadesInvalidasParaConsultorio(especialidadIdList, consultorioId)) {
+    if (especialidadIdList && !(await habilitarEspecialidadesParaProfesional(especialidadIdList, consultorioId))) {
       return res.status(404).json({ error: 'una o más especialidades no pertenecen al consultorio' })
     }
 

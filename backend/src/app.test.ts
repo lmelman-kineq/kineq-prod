@@ -3649,6 +3649,23 @@ describe('catálogo global/custom, paciente archivado y profesional inactivo/eli
       await prisma.profesional.delete({ where: { id: profesionalConGlobal.id } })
     })
 
+    it('asignar una especialidad oculta o desactivada del consultorio la vuelve a habilitar (nunca frena al profesional)', async () => {
+      await request(app).post(`/api/especialidades/${especialidadGlobalId}/ocultar`).set('Cookie', cookies.admin)
+      const propiaInactiva = await prisma.especialidad.create({ data: { consultorioId, nombre: `Inactiva ${RUN_ID}`, color: '#222222', activo: false } })
+
+      const res = await request(app)
+        .post('/api/profesionales')
+        .set('Cookie', cookies.admin)
+        .send({ nombre: 'Habilita', apellido: `Especialidad${RUN_ID}`, especialidadIds: [especialidadGlobalId, propiaInactiva.id] })
+      expect(res.status).toBe(201)
+      expect(await prisma.consultorioEspecialidadOculta.count({ where: { consultorioId, especialidadId: especialidadGlobalId } })).toBe(0)
+      expect((await prisma.especialidad.findUniqueOrThrow({ where: { id: propiaInactiva.id } })).activo).toBe(true)
+
+      await prisma.profesionalEspecialidad.deleteMany({ where: { profesionalId: res.body.id } })
+      await prisma.profesional.delete({ where: { id: res.body.id } })
+      await prisma.especialidad.delete({ where: { id: propiaInactiva.id } })
+    })
+
     it('una especialidad custom de otro consultorio no puede asignarse a un profesional', async () => {
       const especialidadOtro = await prisma.especialidad.create({ data: { consultorioId: otherConsultorioId, nombre: `Otro Custom ${RUN_ID}`, color: '#111111' } })
       const res = await request(app)

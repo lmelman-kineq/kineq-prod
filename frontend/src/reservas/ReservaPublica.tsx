@@ -19,6 +19,7 @@ const PASOS: { n: Paso; texto: string }[] = [
 ]
 const DIAS_CORTOS = ['LU', 'MA', 'MI', 'JU', 'VI', 'SA', 'DO']
 const RECORDAR_KEY = 'kineq-reserva-datos'
+const TEMA_KEY = 'kineq-reserva-tema'
 const DATOS_VACIOS: Datos = { nombre: '', documento: '', telefono: '', email: '', nota: '' }
 
 function leerDatosGuardados(): Datos {
@@ -87,14 +88,38 @@ export default function ReservaPublica({ slug }: { slug: string }) {
   const [reserva, setReserva] = useState<ReservaCreada | null>(null)
   const [recarga, setRecarga] = useState(0)
 
-  // Tema del sistema del paciente (la app interna usa su propio selector).
+  // Claro por defecto (como Turnito); el paciente puede pasar a oscuro y se
+  // recuerda en ese dispositivo. Independiente del tema de la app interna.
+  const [tema, setTema] = useState<'light' | 'dark'>(() => {
+    try {
+      return localStorage.getItem(TEMA_KEY) === 'dark' ? 'dark' : 'light'
+    } catch {
+      return 'light'
+    }
+  })
   useEffect(() => {
-    const media = window.matchMedia('(prefers-color-scheme: dark)')
-    const aplicar = () => { document.documentElement.dataset.theme = media.matches ? 'dark' : 'light' }
-    aplicar()
-    media.addEventListener('change', aplicar)
-    return () => media.removeEventListener('change', aplicar)
-  }, [])
+    document.documentElement.dataset.theme = tema
+    try {
+      localStorage.setItem(TEMA_KEY, tema)
+    } catch {
+      // Sin localStorage: el tema dura lo que dura la pestaña.
+    }
+  }, [tema])
+  const botonTema = (
+    <button
+      type="button"
+      className="rp-theme"
+      aria-label={tema === 'dark' ? 'Pasar a modo claro' : 'Pasar a modo oscuro'}
+      title={tema === 'dark' ? 'Modo claro' : 'Modo oscuro'}
+      onClick={() => setTema(tema === 'dark' ? 'light' : 'dark')}
+    >
+      {tema === 'dark' ? (
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+      ) : (
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" /></svg>
+      )}
+    </button>
+  )
 
   useEffect(() => {
     api.getReservaPublica(slug)
@@ -251,6 +276,7 @@ export default function ReservaPublica({ slug }: { slug: string }) {
             {c.modalidadAtencion !== 'PRESENCIAL' ? <span className="rp-chip">{c.modalidadAtencion === 'VIRTUAL' ? 'Atención virtual' : 'Presencial o virtual'}</span> : null}
           </p>
         </div>
+        {botonTema}
       </header>
 
       {reserva ? (
@@ -291,6 +317,7 @@ export default function ReservaPublica({ slug }: { slug: string }) {
               {paso === 1 ? (
                 <>
                   <h2>¿Qué turno necesitás?</h2>
+                  {c.soloConsulta ? <p className="rp-note">Online se reservan turnos de consulta. Si ya estás en tratamiento, tus próximas sesiones las coordina tu profesional.</p> : null}
                   {info.especialidades.length === 0 ? <p className="rp-muted">Por ahora no hay turnos disponibles para reservar online.</p> : null}
                   <div className="rp-options">
                     {info.especialidades.map((e) => (

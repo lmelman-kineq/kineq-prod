@@ -133,6 +133,20 @@ describe('reservas públicas', () => {
     expect(archivado.status).toBe(409)
   })
 
+  it('"solo sesiones de consulta": la autoreserva entra como sesión de consulta', async () => {
+    await prisma.consultorio.update({ where: { id: consultorioId }, data: { reservasSoloConsulta: true } })
+    try {
+      const info = await request(app).get(`/public/reservas/${slug}`)
+      expect(info.body.consultorio.soloConsulta).toBe(true)
+      const res = await request(app).post(`/public/reservas/${slug}`).send({ ...datos, documento: '40555666', especialidadId, inicio: new Date(`${lunes}T14:00:00.000Z`).toISOString() })
+      expect(res.status).toBe(201)
+      const turno = await prisma.turno.findFirstOrThrow({ where: { consultorioId, inicio: new Date(`${lunes}T14:00:00.000Z`) } })
+      expect(turno).toMatchObject({ esSesionConsulta: true, numeroSesion: null, origen: 'AUTORESERVA' })
+    } finally {
+      await prisma.consultorio.update({ where: { id: consultorioId }, data: { reservasSoloConsulta: false } })
+    }
+  })
+
   it('horario inventado, fuera de franja o pasado: 409; datos inválidos: 400', async () => {
     const fuera = await request(app).post(`/public/reservas/${slug}`).send({ ...datos, especialidadId, inicio: new Date(`${lunes}T20:00:00.000Z`).toISOString() })
     expect(fuera.status).toBe(409)

@@ -112,6 +112,7 @@ router.get('/:slug', async (req, res) => {
       duracionTurnoMinutos: consultorio.duracionTurnoMinutos,
       ventanaReservaDias: consultorio.ventanaReservaDias,
       modalidadAtencion: consultorio.modalidadAtencion,
+      soloConsulta: consultorio.reservasSoloConsulta,
       hoy: fechaLocal(new Date(), consultorio.zonaHoraria),
     },
     especialidades,
@@ -225,6 +226,8 @@ router.post('/:slug', async (req, res) => {
         inicio,
         duracionMinutos: consultorio.duracionTurnoMinutos,
         origen: 'AUTORESERVA',
+        // "Solo sesiones de consulta": no arma ni consume packs de sesiones.
+        esSesionConsulta: consultorio.reservasSoloConsulta,
         modalidad,
         notas: datos.nota ? `Nota del paciente: ${datos.nota}` : null,
       },

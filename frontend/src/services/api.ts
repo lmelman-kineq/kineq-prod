@@ -773,6 +773,7 @@ export type ReservaPublicaInfo = {
     duracionTurnoMinutos: number
     ventanaReservaDias: number
     modalidadAtencion: ModalidadAtencion
+    soloConsulta: boolean
     hoy: string
   }
   especialidades: { id: number; nombre: string; color: string }[]

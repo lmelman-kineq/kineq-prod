@@ -112,6 +112,7 @@ export const ConsultorioScalarFieldEnum = {
   ventanaReservaDias: 'ventanaReservaDias',
   modalidadAtencion: 'modalidadAtencion',
   reservasOnlineActivas: 'reservasOnlineActivas',
+  reservasSoloConsulta: 'reservasSoloConsulta',
   activo: 'activo',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'

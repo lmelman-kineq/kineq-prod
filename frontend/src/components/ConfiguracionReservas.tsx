@@ -18,6 +18,7 @@ type AgendaForm = {
   anticipacionReservaMinutos: number
   ventanaReservaDias: number
   modalidadAtencion: ModalidadAtencion
+  reservasSoloConsulta: boolean
 }
 
 // Lunes primero, como se lee una agenda.
@@ -56,6 +57,7 @@ function formDesde(c: Consultorio): AgendaForm {
     anticipacionReservaMinutos: c.anticipacionReservaMinutos,
     ventanaReservaDias: c.ventanaReservaDias,
     modalidadAtencion: c.modalidadAtencion,
+    reservasSoloConsulta: c.reservasSoloConsulta,
   }
 }
 
@@ -320,6 +322,14 @@ export default function ConfiguracionReservas() {
             {VENTANA_OPCIONES.map((d) => <option key={d} value={d}>Próximos {d} días</option>)}
           </select>
         </label>
+      </div>
+
+      <div className="kq-option-row">
+        <div>
+          <strong>Solo sesiones de consulta</strong>
+          <p>Lo que reserve un paciente entra como sesión de consulta: no arma ni consume packs de sesiones. Los packs los sigue armando el profesional desde Kineq.</p>
+        </div>
+        <Interruptor activo={form.reservasSoloConsulta} etiqueta="Solo sesiones de consulta" onChange={(v) => update({ reservasSoloConsulta: v })} />
       </div>
 
       <h3 className="kq-subtitle">Modalidad</h3>

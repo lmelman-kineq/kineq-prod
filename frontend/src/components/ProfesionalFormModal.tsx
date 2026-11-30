@@ -62,6 +62,15 @@ export default function ProfesionalFormModal({ profesional, especialidades, usua
 
   const update = (patch: Partial<FormState>) => setForm((current) => ({ ...current, ...patch }))
 
+  // Las que el profesional ya tiene pero el consultorio ocultó/desactivó
+  // también se muestran (antes se enviaban igual sin verse). Guardarlas
+  // tildadas las vuelve a habilitar en el consultorio.
+  const ocultas = (profesional?.especialidades ?? [])
+    .map((pe) => pe.especialidad)
+    .filter((e): e is Especialidad => !!e && !especialidades.some((v) => v.id === e.id))
+  const ocultasIds = new Set(ocultas.map((e) => e.id))
+  const listaEspecialidades = [...especialidades, ...ocultas]
+
   const toggleEspecialidad = (especialidadId: number) => {
     setForm((current) => ({
       ...current,
@@ -144,11 +153,11 @@ export default function ProfesionalFormModal({ profesional, especialidades, usua
 
           <div className="ficha-field ficha-field--wide">
             <span>Especialidades</span>
-            {especialidades.length === 0 ? (
+            {listaEspecialidades.length === 0 ? (
               <p className="patient-detail-note patient-detail-note--inline">Todavía no hay especialidades cargadas.</p>
             ) : (
               <div className="config-checkbox-list">
-                {especialidades.map((especialidad) => (
+                {listaEspecialidades.map((especialidad) => (
                   <label key={especialidad.id} className="config-checkbox-item">
                     <input
                       type="checkbox"
@@ -157,6 +166,7 @@ export default function ProfesionalFormModal({ profesional, especialidades, usua
                     />
                     <span className="turnos-specialty-dot config-checkbox-dot" style={{ backgroundColor: especialidad.color }} />
                     <span className="config-checkbox-label" title={especialidad.nombre}>{especialidad.nombre}</span>
+                    {ocultasIds.has(especialidad.id) ? <span className="config-checkbox-hint">Oculta en el consultorio</span> : null}
                   </label>
                 ))}
               </div>
