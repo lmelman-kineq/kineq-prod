@@ -7313,8 +7313,12 @@ select:disabled {
     width: auto;
   }
 
-  .evolution-row-actions {
+  /* Más específico que `.config-row-actions { flex-wrap: wrap }` (regla
+     general de mobile que viene más abajo y, con la misma especificidad, la
+     pisaba): Editar y Borrar quedan siempre en la misma línea, nunca apilados. */
+  .evolution-table .evolution-row-actions {
     flex-wrap: nowrap;
+    gap: 6px;
   }
 
   /* Colapsada, la card mobile muestra el Resumen recortado a 2 líneas (no

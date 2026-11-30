@@ -278,7 +278,12 @@ export default function EvolutionTable({
                                 disabled={!editingText.trim() || saving}
                                 onClick={onSaveEdit}
                               >
-                                {saving ? 'Guardando...' : 'Guardar cambios'}
+                                {saving ? 'Guardando...' : (
+                                  <>
+                                    <span className="label-full">Guardar cambios</span>
+                                    <span className="label-compact">Guardar</span>
+                                  </>
+                                )}
                               </button>
                             </div>
                           </div>
