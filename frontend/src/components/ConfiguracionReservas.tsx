@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
+import QRCode from 'qrcode'
 import * as api from '../services/api'
-import type { Consultorio, FranjaDisponibilidad, ModalidadAtencion, Profesional } from '../types/domain'
+import type { Consultorio, FechaBloqueada, FranjaDisponibilidad, ModalidadAtencion, Profesional } from '../types/domain'
 import ConfigSectionHeader from './ConfigSectionHeader'
 import KineqLoader from './KineqLoader'
 import { professionalName } from '../utils/professional'
@@ -162,7 +163,145 @@ function HorarioSemanal({ franjas, onChange }: { franjas: Franja[]; onChange: (f
   )
 }
 
+type Seccion = 'general' | 'turnos' | 'disponibilidad' | 'bloqueos' | 'senas'
+
+const SECCIONES: { key: Seccion; texto: string; detalle: string }[] = [
+  { key: 'general', texto: 'General', detalle: 'Link, QR y modalidad' },
+  { key: 'turnos', texto: 'Turnos', detalle: 'Duración y anticipación' },
+  { key: 'disponibilidad', texto: 'Disponibilidad', detalle: 'Días, horarios y profesionales' },
+  { key: 'bloqueos', texto: 'Fechas bloqueadas', detalle: 'Feriados y vacaciones' },
+  { key: 'senas', texto: 'Cobro de señas', detalle: 'Próximamente' },
+]
+
+function fechaCorta(fecha: string) {
+  const [y, m, d] = fecha.split('-').map(Number)
+  return new Intl.DateTimeFormat('es-AR', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(y, m - 1, d)))
+}
+
+// QR del link público: descargar como PNG o imprimir un cartel para el consultorio.
+function QrReserva({ link, nombre, slug }: { link: string; nombre: string; slug: string }) {
+  const [qr, setQr] = useState<string | null>(null)
+  useEffect(() => {
+    QRCode.toDataURL(link, { width: 640, margin: 1, color: { dark: '#2e1065', light: '#ffffff' } })
+      .then(setQr)
+      .catch(() => setQr(null))
+  }, [link])
+
+  const imprimir = () => {
+    if (!qr) return
+    const ventana = window.open('', '_blank', 'width=600,height=800')
+    if (!ventana) return
+    ventana.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Reservá tu turno · ${nombre.replace(/</g, '&lt;')}</title>
+      <style>body{font-family:system-ui,sans-serif;text-align:center;padding:48px;color:#1f1b3a}h1{font-size:40px;margin:0 0 8px}p{font-size:20px;color:#555}img{width:340px;margin:28px 0}</style>
+      </head><body><h1>¡Reservá tu turno!</h1><p>${nombre.replace(/</g, '&lt;')}</p><img src="${qr}" alt="QR"><p>Escaneá el código con la cámara de tu celular</p>
+      <script>window.onload=function(){window.print()}</script></body></html>`)
+    ventana.document.close()
+  }
+
+  if (!qr) return null
+  return (
+    <div className="kq-qr">
+      <img src={qr} alt={`Código QR para reservar en ${nombre}`} />
+      <div>
+        <strong>Código QR</strong>
+        <p>Imprimilo para la recepción o compartilo en redes: al escanearlo se abre tu página de reservas.</p>
+        <div className="kq-qr-actions">
+          <a className="secondary-button" href={qr} download={`reservas-${slug}.png`}>Descargar</a>
+          <button type="button" className="secondary-button" onClick={imprimir}>Imprimir</button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+// Feriados, vacaciones o cierres: esos días la página no ofrece horarios.
+function FechasBloqueadas({ hoy }: { hoy: string }) {
+  const [bloqueos, setBloqueos] = useState<FechaBloqueada[] | null>(null)
+  const [desde, setDesde] = useState('')
+  const [hasta, setHasta] = useState('')
+  const [motivo, setMotivo] = useState('')
+  const [guardando, setGuardando] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => {
+    api.getFechasBloqueadas()
+      .then(setBloqueos)
+      .catch((e) => { setBloqueos([]); setError(getErrorMessage(e, 'No se pudieron cargar las fechas bloqueadas.')) })
+  }, [])
+
+  const agregar = async () => {
+    setGuardando(true)
+    setError(null)
+    try {
+      const nuevo = await api.crearFechaBloqueada({ desde, hasta: hasta || desde, motivo: motivo.trim() || undefined })
+      setBloqueos((lista) => [...(lista ?? []), nuevo].sort((a, b) => a.desde.localeCompare(b.desde)))
+      setDesde('')
+      setHasta('')
+      setMotivo('')
+    } catch (e) {
+      setError(getErrorMessage(e, 'No se pudo bloquear la fecha.'))
+    } finally {
+      setGuardando(false)
+    }
+  }
+
+  const quitar = async (id: number) => {
+    const previo = bloqueos
+    setBloqueos((lista) => (lista ?? []).filter((b) => b.id !== id))
+    try {
+      await api.borrarFechaBloqueada(id)
+    } catch (e) {
+      setBloqueos(previo)
+      setError(getErrorMessage(e, 'No se pudo quitar el bloqueo.'))
+    }
+  }
+
+  const futuros = (bloqueos ?? []).filter((b) => b.hasta >= hoy)
+
+  return (
+    <>
+      <div className="kq-block-form">
+        <label className="ficha-field">
+          <span>Desde</span>
+          <input type="date" min={hoy} value={desde} onChange={(e) => { setDesde(e.target.value); if (hasta && e.target.value > hasta) setHasta('') }} />
+        </label>
+        <label className="ficha-field">
+          <span>Hasta <small>(opcional)</small></span>
+          <input type="date" min={desde || hoy} value={hasta} onChange={(e) => setHasta(e.target.value)} />
+        </label>
+        <label className="ficha-field">
+          <span>Motivo <small>(opcional)</small></span>
+          <input type="text" maxLength={120} placeholder="Ej.: Feriado, vacaciones" value={motivo} onChange={(e) => setMotivo(e.target.value)} />
+        </label>
+        <button type="button" className="primary-button" disabled={!desde || guardando} onClick={() => { void agregar() }}>
+          {guardando ? 'Bloqueando...' : 'Bloquear fecha'}
+        </button>
+      </div>
+      {error ? <p className="evolution-form-error">{error}</p> : null}
+      {bloqueos === null ? null : futuros.length === 0 ? (
+        <div className="kq-empty">
+          <strong>No hay fechas bloqueadas</strong>
+          <span>Agregá los días en los que no querés recibir reservas.</span>
+        </div>
+      ) : (
+        <ul className="kq-block-list">
+          {futuros.map((b) => (
+            <li key={b.id}>
+              <div>
+                <strong>{b.desde === b.hasta ? fechaCorta(b.desde) : `${fechaCorta(b.desde)} → ${fechaCorta(b.hasta)}`}</strong>
+                {b.motivo ? <span>{b.motivo}</span> : null}
+              </div>
+              <button type="button" className="ghost-button" aria-label="Quitar bloqueo" onClick={() => { void quitar(b.id) }}>Quitar</button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
+  )
+}
+
 export default function ConfiguracionReservas() {
+  const [seccion, setSeccion] = useState<Seccion>('general')
   const [consultorio, setConsultorio] = useState<Consultorio | null>(null)
   const [form, setForm] = useState<AgendaForm | null>(null)
   const [franjasGuardadas, setFranjasGuardadas] = useState<FranjaDisponibilidad[]>([])
@@ -263,146 +402,216 @@ export default function ConfiguracionReservas() {
   }
 
   const sinHorario = franjasConsultorio.length === 0
+  const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: consultorio.zonaHoraria }).format(new Date())
+
+  const barraGuardar = (
+    <div className="config-form-actions kq-save-bar">
+      {dirty ? <span className="ficha-saving-hint">Cambios sin guardar</span> : aviso ? <span className="ficha-saving-hint kq-saved">✓ {aviso}</span> : null}
+      <button type="button" className="primary-button" disabled={saving || !dirty || !numerosValidos} onClick={() => { void guardar() }}>
+        {saving ? 'Guardando...' : 'Guardar cambios'}
+      </button>
+    </div>
+  )
 
   return (
     <div className="kq-reservas">
       <ConfigSectionHeader title="Reservas online" description="Un link para que tus pacientes reserven turnos solos, según tu disponibilidad." />
 
-      <section className={`kq-link-card${form.reservasOnlineActivas ? ' kq-link-card--on' : ''}`}>
-        <div className="kq-link-card-head">
-          <div>
-            <strong>Página de reservas</strong>
-            <p>{form.reservasOnlineActivas ? 'Activa: tus pacientes pueden reservar desde el link.' : 'Desactivada: el link no muestra el calendario.'}</p>
-          </div>
-          <Interruptor activo={form.reservasOnlineActivas} etiqueta="Activar reservas online" onChange={(v) => update({ reservasOnlineActivas: v })} />
-        </div>
-        <div className="kq-link-row">
-          <code className="kq-link-url">{link}</code>
-          <button type="button" className={`secondary-button kq-copy${copiado ? ' kq-copy--done' : ''}`} onClick={() => { void copiarLink() }}>
-            {copiado ? '✓ Copiado' : 'Copiar link'}
-          </button>
-        </div>
-        {form.reservasOnlineActivas && sinHorario ? (
-          <p className="kq-warning">Cargá al menos un día de disponibilidad para que aparezcan horarios.</p>
-        ) : null}
-      </section>
+      <div className="kq-layout">
+        <nav className="kq-subnav" aria-label="Secciones de reservas online">
+          {SECCIONES.map((sec) => (
+            <button
+              key={sec.key}
+              type="button"
+              className={`kq-subnav-item${seccion === sec.key ? ' kq-subnav-item--on' : ''}`}
+              aria-current={seccion === sec.key ? 'page' : undefined}
+              onClick={() => setSeccion(sec.key)}
+            >
+              <strong>{sec.texto}</strong>
+              <span>{sec.detalle}</span>
+            </button>
+          ))}
+        </nav>
 
-      <h3 className="kq-subtitle">Consultas</h3>
-      <div className="ficha-form-grid">
-        <label className="ficha-field">
-          <span>Duración de cada turno</span>
-          <span className="kq-suffix-input">
-            <input type="number" min={5} max={480} step={5} value={form.duracionTurnoMinutos} onChange={(e) => update({ duracionTurnoMinutos: e.target.value })} />
-            <span>min</span>
-          </span>
-          <small className="ficha-saving-hint">También es la duración que se propone al crear un turno en Kineq.</small>
-        </label>
-        <label className="ficha-field">
-          <span>Intervalo entre turnos</span>
-          <span className="kq-suffix-input">
-            <input type="number" min={0} max={240} step={5} value={form.intervaloTurnoMinutos} onChange={(e) => update({ intervaloTurnoMinutos: e.target.value })} />
-            <span>min</span>
-          </span>
-          <small className="ficha-saving-hint">Tiempo libre entre un turno y el siguiente. 0 si no hay pausa.</small>
-        </label>
-        {numerosValidos ? (
-          <p className="kq-example ficha-field--wide">
-            Si un turno empieza a las <b>14:00</b>, termina a las <b>{sumarMinutos('14:00', duracion)}</b> y el próximo horario disponible es <b>{sumarMinutos('14:00', duracion + intervalo)}</b>.
-          </p>
-        ) : null}
-        <label className="ficha-field">
-          <span>Anticipación mínima para reservar</span>
-          <select value={form.anticipacionReservaMinutos} onChange={(e) => update({ anticipacionReservaMinutos: Number(e.target.value) })}>
-            {ANTICIPACION_OPCIONES.map((o) => <option key={o.valor} value={o.valor}>{o.texto}</option>)}
-          </select>
-        </label>
-        <label className="ficha-field">
-          <span>Hasta cuándo se puede reservar</span>
-          <select value={form.ventanaReservaDias} onChange={(e) => update({ ventanaReservaDias: Number(e.target.value) })}>
-            {VENTANA_OPCIONES.map((d) => <option key={d} value={d}>Próximos {d} días</option>)}
-          </select>
-        </label>
-      </div>
-
-      <div className="kq-option-row">
-        <div>
-          <strong>Solo sesiones de consulta</strong>
-          <p>Lo que reserve un paciente entra como sesión de consulta: no arma ni consume packs de sesiones. Los packs los sigue armando el profesional desde Kineq.</p>
-        </div>
-        <Interruptor activo={form.reservasSoloConsulta} etiqueta="Solo sesiones de consulta" onChange={(v) => update({ reservasSoloConsulta: v })} />
-      </div>
-
-      <h3 className="kq-subtitle">Modalidad</h3>
-      <div className="kq-segmented" role="radiogroup" aria-label="Modalidad de atención">
-        {MODALIDADES.map((m) => (
-          <button
-            key={m.valor}
-            type="button"
-            role="radio"
-            aria-checked={form.modalidadAtencion === m.valor}
-            className={`kq-segment${form.modalidadAtencion === m.valor ? ' kq-segment--on' : ''}`}
-            onClick={() => update({ modalidadAtencion: m.valor })}
-          >
-            <strong>{m.texto}</strong>
-            <span>{m.detalle}</span>
-          </button>
-        ))}
-      </div>
-
-      <h3 className="kq-subtitle">Días y horarios del consultorio</h3>
-      <p className="ficha-saving-hint">Los días y horarios en los que se pueden reservar turnos. Podés cargar más de una franja por día (ej. 9 a 13 y 15 a 19).</p>
-      <HorarioSemanal franjas={franjasConsultorio} onChange={(f) => { setFranjasConsultorio(f); setAviso(null) }} />
-
-      {error ? <p className="evolution-form-error">{error}</p> : null}
-      <div className="config-form-actions">
-        {dirty ? <span className="ficha-saving-hint">Cambios sin guardar</span> : aviso ? <span className="ficha-saving-hint kq-saved">✓ {aviso}</span> : null}
-        <button type="button" className="primary-button" disabled={saving || !dirty || !numerosValidos} onClick={() => { void guardar() }}>
-          {saving ? 'Guardando...' : 'Guardar cambios'}
-        </button>
-      </div>
-
-      <h3 className="kq-subtitle">Profesionales</h3>
-      <p className="ficha-saving-hint">Quién aparece en la página de reservas. Cada profesional usa el horario del consultorio, salvo que le cargues uno propio.</p>
-      <div className="kq-prof-list">
-        {profesionales.length === 0 ? (
-          <p className="kq-example">Todavía no hay profesionales activos. Cargalos en la pestaña Profesionales.</p>
-        ) : null}
-        {profesionales.map((p) => {
-          const propio = franjasGuardadas.some((f) => f.profesionalId === p.id)
-          const abierto = editandoProfesional === p.id
-          const acepta = p.aceptaReservasOnline !== false
-          return (
-            <div key={p.id} className={`kq-prof${abierto ? ' kq-prof--open' : ''}`}>
-              <div className="kq-prof-head">
-                <Interruptor activo={acepta} etiqueta={`${professionalName(p)} acepta reservas online`} onChange={(v) => { void toggleAcepta(p, v) }} />
-                <div className="kq-prof-name">
-                  <strong>{professionalName(p)}</strong>
-                  <span>{!acepta ? 'No aparece en la página' : propio ? 'Horario propio' : 'Horario del consultorio'}</span>
+        <div key={seccion} className="kq-pane">
+          {seccion === 'general' ? (
+            <>
+              <section className={`kq-link-card${form.reservasOnlineActivas ? ' kq-link-card--on' : ''}`}>
+                <div className="kq-link-card-head">
+                  <div>
+                    <strong>Página de reservas</strong>
+                    <p>{form.reservasOnlineActivas ? 'Activa: tus pacientes pueden reservar desde el link.' : 'Desactivada: el link no muestra el calendario.'}</p>
+                  </div>
+                  <Interruptor activo={form.reservasOnlineActivas} etiqueta="Activar reservas online" onChange={(v) => update({ reservasOnlineActivas: v })} />
                 </div>
-                {acepta ? (
-                  <button type="button" className="ghost-button" onClick={() => abrirHorarioProfesional(p)}>
-                    {abierto ? 'Cerrar' : propio ? 'Editar horario' : 'Horario propio'}
+                <div className="kq-link-row">
+                  <code className="kq-link-url">{link}</code>
+                  <button type="button" className={`secondary-button kq-copy${copiado ? ' kq-copy--done' : ''}`} onClick={() => { void copiarLink() }}>
+                    {copiado ? '✓ Copiado' : 'Copiar link'}
                   </button>
+                </div>
+                {form.reservasOnlineActivas && sinHorario ? (
+                  <p className="kq-warning">Cargá al menos un día en Disponibilidad para que aparezcan horarios.</p>
+                ) : null}
+              </section>
+
+              <QrReserva link={link} nombre={consultorio.nombre} slug={consultorio.slug} />
+
+              <h3 className="kq-subtitle">Modalidad</h3>
+              <div className="kq-segmented" role="radiogroup" aria-label="Modalidad de atención">
+                {MODALIDADES.map((m) => (
+                  <button
+                    key={m.valor}
+                    type="button"
+                    role="radio"
+                    aria-checked={form.modalidadAtencion === m.valor}
+                    className={`kq-segment${form.modalidadAtencion === m.valor ? ' kq-segment--on' : ''}`}
+                    onClick={() => update({ modalidadAtencion: m.valor })}
+                  >
+                    <strong>{m.texto}</strong>
+                    <span>{m.detalle}</span>
+                  </button>
+                ))}
+              </div>
+
+              <div className="kq-option-row">
+                <div>
+                  <strong>Solo sesiones de consulta</strong>
+                  <p>Lo que reserve un paciente entra como sesión de consulta: no arma ni consume packs de sesiones. Los packs los sigue armando el profesional desde Kineq.</p>
+                </div>
+                <Interruptor activo={form.reservasSoloConsulta} etiqueta="Solo sesiones de consulta" onChange={(v) => update({ reservasSoloConsulta: v })} />
+              </div>
+              {barraGuardar}
+            </>
+          ) : null}
+
+          {seccion === 'turnos' ? (
+            <>
+              <h3 className="kq-subtitle">Duración de los turnos</h3>
+              <div className="ficha-form-grid">
+                <label className="ficha-field">
+                  <span>Duración de cada turno</span>
+                  <span className="kq-suffix-input">
+                    <input type="number" min={5} max={480} step={5} value={form.duracionTurnoMinutos} onChange={(e) => update({ duracionTurnoMinutos: e.target.value })} />
+                    <span>min</span>
+                  </span>
+                  <small className="ficha-saving-hint">También es la duración que se propone al crear un turno en Kineq.</small>
+                </label>
+                <label className="ficha-field">
+                  <span>Intervalo entre turnos</span>
+                  <span className="kq-suffix-input">
+                    <input type="number" min={0} max={240} step={5} value={form.intervaloTurnoMinutos} onChange={(e) => update({ intervaloTurnoMinutos: e.target.value })} />
+                    <span>min</span>
+                  </span>
+                  <small className="ficha-saving-hint">Tiempo libre entre un turno y el siguiente. 0 si no hay pausa.</small>
+                </label>
+                {numerosValidos ? (
+                  <p className="kq-example ficha-field--wide">
+                    Si un turno empieza a las <b>14:00</b>, termina a las <b>{sumarMinutos('14:00', duracion)}</b> y el próximo horario disponible es <b>{sumarMinutos('14:00', duracion + intervalo)}</b>.
+                  </p>
                 ) : null}
               </div>
-              {abierto ? (
-                <div className="kq-prof-body">
-                  <HorarioSemanal franjas={franjasProfesional} onChange={setFranjasProfesional} />
-                  <div className="config-form-actions">
-                    {propio ? (
-                      <button type="button" className="ghost-button" onClick={() => { void guardarProfesional(p.id, []) }}>
-                        Usar horario del consultorio
-                      </button>
-                    ) : null}
-                    <button type="button" className="primary-button" onClick={() => { void guardarProfesional(p.id, franjasProfesional) }}>
-                      Guardar horario
-                    </button>
-                  </div>
+
+              <h3 className="kq-subtitle">Anticipación</h3>
+              <div className="ficha-form-grid">
+                <label className="ficha-field">
+                  <span>Anticipación mínima para reservar</span>
+                  <select value={form.anticipacionReservaMinutos} onChange={(e) => update({ anticipacionReservaMinutos: Number(e.target.value) })}>
+                    {ANTICIPACION_OPCIONES.map((o) => <option key={o.valor} value={o.valor}>{o.texto}</option>)}
+                  </select>
+                  <small className="ficha-saving-hint">Evita reservas de último momento.</small>
+                </label>
+                <label className="ficha-field">
+                  <span>Hasta cuándo se puede reservar</span>
+                  <select value={form.ventanaReservaDias} onChange={(e) => update({ ventanaReservaDias: Number(e.target.value) })}>
+                    {VENTANA_OPCIONES.map((d) => <option key={d} value={d}>Próximos {d} días</option>)}
+                  </select>
+                  <small className="ficha-saving-hint">Qué tan lejos en el calendario se muestran horarios.</small>
+                </label>
+              </div>
+              {barraGuardar}
+            </>
+          ) : null}
+
+          {seccion === 'disponibilidad' ? (
+            <>
+              <h3 className="kq-subtitle">Días y horarios del consultorio</h3>
+              <p className="ficha-saving-hint">Los días y horarios en los que se pueden reservar turnos. Podés cargar más de una franja por día (ej. 9 a 13 y 15 a 19).</p>
+              <HorarioSemanal franjas={franjasConsultorio} onChange={(f) => { setFranjasConsultorio(f); setAviso(null) }} />
+              {barraGuardar}
+
+              <h3 className="kq-subtitle">Profesionales</h3>
+              <p className="ficha-saving-hint">Quién aparece en la página de reservas. Cada profesional usa el horario del consultorio, salvo que le cargues uno propio.</p>
+              <div className="kq-prof-list">
+                {profesionales.length === 0 ? (
+                  <p className="kq-example">Todavía no hay profesionales activos. Cargalos en la pestaña Profesionales.</p>
+                ) : null}
+                {profesionales.map((p) => {
+                  const propio = franjasGuardadas.some((f) => f.profesionalId === p.id)
+                  const abierto = editandoProfesional === p.id
+                  const acepta = p.aceptaReservasOnline !== false
+                  return (
+                    <div key={p.id} className={`kq-prof${abierto ? ' kq-prof--open' : ''}`}>
+                      <div className="kq-prof-head">
+                        <Interruptor activo={acepta} etiqueta={`${professionalName(p)} acepta reservas online`} onChange={(v) => { void toggleAcepta(p, v) }} />
+                        <div className="kq-prof-name">
+                          <strong>{professionalName(p)}</strong>
+                          <span>{!acepta ? 'No aparece en la página' : propio ? 'Horario propio' : 'Horario del consultorio'}</span>
+                        </div>
+                        {acepta ? (
+                          <button type="button" className="ghost-button" onClick={() => abrirHorarioProfesional(p)}>
+                            {abierto ? 'Cerrar' : propio ? 'Editar horario' : 'Horario propio'}
+                          </button>
+                        ) : null}
+                      </div>
+                      {abierto ? (
+                        <div className="kq-prof-body">
+                          <HorarioSemanal franjas={franjasProfesional} onChange={setFranjasProfesional} />
+                          <div className="config-form-actions">
+                            {propio ? (
+                              <button type="button" className="ghost-button" onClick={() => { void guardarProfesional(p.id, []) }}>
+                                Usar horario del consultorio
+                              </button>
+                            ) : null}
+                            <button type="button" className="primary-button" onClick={() => { void guardarProfesional(p.id, franjasProfesional) }}>
+                              Guardar horario
+                            </button>
+                          </div>
+                        </div>
+                      ) : null}
+                    </div>
+                  )
+                })}
+              </div>
+            </>
+          ) : null}
+
+          {seccion === 'bloqueos' ? (
+            <>
+              <h3 className="kq-subtitle">Fechas bloqueadas</h3>
+              <p className="ficha-saving-hint">Días en los que no se aceptan reservas online: feriados, vacaciones o cierres. Los turnos ya agendados no se modifican.</p>
+              <FechasBloqueadas hoy={hoy} />
+            </>
+          ) : null}
+
+          {seccion === 'senas' ? (
+            <>
+              <div className="kq-option-row kq-option-row--disabled">
+                <div>
+                  <strong>Cobrar seña al reservar <span className="kq-soon">Próximamente</span></strong>
+                  <p>El paciente paga una seña online para confirmar el turno. Reduce las ausencias y se descuenta del valor de la sesión.</p>
                 </div>
-              ) : null}
-            </div>
-          )
-        })}
+                <Interruptor activo={false} etiqueta="Cobrar seña (próximamente)" disabled onChange={() => undefined} />
+              </div>
+              <div className="kq-empty">
+                <strong>Medios de pago</strong>
+                <span>Vas a poder conectar Mercado Pago para cobrar las señas. Estamos trabajando en esta función.</span>
+              </div>
+            </>
+          ) : null}
+
+          {seccion !== 'bloqueos' && seccion !== 'senas' && error ? <p className="evolution-form-error">{error}</p> : null}
+        </div>
       </div>
     </div>
   )

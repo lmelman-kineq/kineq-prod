@@ -64,6 +64,7 @@ describe('reservas públicas', () => {
     await prisma.turno.deleteMany({ where: { consultorioId: { in: ids } } })
     await prisma.paciente.deleteMany({ where: { consultorioId: { in: ids } } })
     await prisma.disponibilidadHoraria.deleteMany({ where: { consultorioId: { in: ids } } })
+    await prisma.fechaBloqueada.deleteMany({ where: { consultorioId: { in: ids } } })
     await prisma.profesionalEspecialidad.deleteMany({ where: { consultorioId: { in: ids } } })
     await prisma.profesional.deleteMany({ where: { consultorioId: { in: ids } } })
     await prisma.especialidad.deleteMany({ where: { consultorioId: { in: ids } } })
@@ -96,6 +97,22 @@ describe('reservas públicas', () => {
 
     const soloBeto = await disponibilidad(`especialidadId=${especialidadId}&profesionalId=${profBId}&desde=${lunes}&hasta=${lunes}`)
     expect(soloBeto.body.dias[lunes].map((s: { hora: string }) => s.hora)).toEqual(['09:00'])
+  })
+
+  it('fecha bloqueada: ese día no ofrece horarios ni acepta reservas', async () => {
+    const martes = sumarDias(lunes, 1)
+    await prisma.disponibilidadHoraria.create({ data: { consultorioId, profesionalId: null, diaSemana: 2, desde: '09:00', hasta: '10:00' } })
+    const bloqueo = await prisma.fechaBloqueada.create({ data: { consultorioId, desde: martes, hasta: martes, motivo: 'Feriado' } })
+    try {
+      const res = await disponibilidad(`especialidadId=${especialidadId}&desde=${lunes}&hasta=${martes}`)
+      expect(res.body.dias[martes]).toEqual([])
+      expect(res.body.dias[lunes].length).toBeGreaterThan(0)
+      const reserva = await request(app).post(`/public/reservas/${slug}`).send({ ...datos, documento: '40999000', especialidadId, inicio: new Date(`${martes}T12:00:00.000Z`).toISOString() })
+      expect(reserva.status).toBe(409)
+    } finally {
+      await prisma.fechaBloqueada.delete({ where: { id: bloqueo.id } })
+      await prisma.disponibilidadHoraria.deleteMany({ where: { consultorioId, diaSemana: 2 } })
+    }
   })
 
   it('reserva: crea paciente y turno AUTORESERVA; el horario queda ocupado para ese profesional', async () => {

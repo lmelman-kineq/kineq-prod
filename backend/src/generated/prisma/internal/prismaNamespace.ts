@@ -422,7 +422,8 @@ export const ModelName = {
   EstudioArchivo: 'EstudioArchivo',
   FichaSeccionEstado: 'FichaSeccionEstado',
   NotificacionWhatsapp: 'NotificacionWhatsapp',
-  DisponibilidadHoraria: 'DisponibilidadHoraria'
+  DisponibilidadHoraria: 'DisponibilidadHoraria',
+  FechaBloqueada: 'FechaBloqueada'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -438,7 +439,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "consultorio" | "usuario" | "paciente" | "profesional" | "especialidad" | "consultorioEspecialidadOculta" | "profesionalEspecialidad" | "obraSocial" | "consultorioObraSocialOculta" | "turno" | "serieTurno" | "evolucion" | "evolucionImagen" | "grupoEvolucion" | "plantillaEvolucion" | "fichaInicial" | "fichaAlertaCampo" | "catalogoClinicoItem" | "fichaAntecedente" | "fichaAlergia" | "fichaMedicacion" | "fichaEstudioComplementario" | "estudioArchivo" | "fichaSeccionEstado" | "notificacionWhatsapp" | "disponibilidadHoraria"
+    modelProps: "consultorio" | "usuario" | "paciente" | "profesional" | "especialidad" | "consultorioEspecialidadOculta" | "profesionalEspecialidad" | "obraSocial" | "consultorioObraSocialOculta" | "turno" | "serieTurno" | "evolucion" | "evolucionImagen" | "grupoEvolucion" | "plantillaEvolucion" | "fichaInicial" | "fichaAlertaCampo" | "catalogoClinicoItem" | "fichaAntecedente" | "fichaAlergia" | "fichaMedicacion" | "fichaEstudioComplementario" | "estudioArchivo" | "fichaSeccionEstado" | "notificacionWhatsapp" | "disponibilidadHoraria" | "fechaBloqueada"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2158,6 +2159,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    FechaBloqueada: {
+      payload: Prisma.$FechaBloqueadaPayload<ExtArgs>
+      fields: Prisma.FechaBloqueadaFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.FechaBloqueadaFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FechaBloqueadaPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.FechaBloqueadaFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FechaBloqueadaPayload>
+        }
+        findFirst: {
+          args: Prisma.FechaBloqueadaFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FechaBloqueadaPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.FechaBloqueadaFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FechaBloqueadaPayload>
+        }
+        findMany: {
+          args: Prisma.FechaBloqueadaFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FechaBloqueadaPayload>[]
+        }
+        create: {
+          args: Prisma.FechaBloqueadaCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FechaBloqueadaPayload>
+        }
+        createMany: {
+          args: Prisma.FechaBloqueadaCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.FechaBloqueadaDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FechaBloqueadaPayload>
+        }
+        update: {
+          args: Prisma.FechaBloqueadaUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FechaBloqueadaPayload>
+        }
+        deleteMany: {
+          args: Prisma.FechaBloqueadaDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.FechaBloqueadaUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.FechaBloqueadaUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FechaBloqueadaPayload>
+        }
+        aggregate: {
+          args: Prisma.FechaBloqueadaAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateFechaBloqueada>
+        }
+        groupBy: {
+          args: Prisma.FechaBloqueadaGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FechaBloqueadaGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.FechaBloqueadaCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FechaBloqueadaCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2657,6 +2724,18 @@ export const DisponibilidadHorariaScalarFieldEnum = {
 export type DisponibilidadHorariaScalarFieldEnum = (typeof DisponibilidadHorariaScalarFieldEnum)[keyof typeof DisponibilidadHorariaScalarFieldEnum]
 
 
+export const FechaBloqueadaScalarFieldEnum = {
+  id: 'id',
+  consultorioId: 'consultorioId',
+  desde: 'desde',
+  hasta: 'hasta',
+  motivo: 'motivo',
+  createdAt: 'createdAt'
+} as const
+
+export type FechaBloqueadaScalarFieldEnum = (typeof FechaBloqueadaScalarFieldEnum)[keyof typeof FechaBloqueadaScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -2896,6 +2975,15 @@ export const DisponibilidadHorariaOrderByRelevanceFieldEnum = {
 } as const
 
 export type DisponibilidadHorariaOrderByRelevanceFieldEnum = (typeof DisponibilidadHorariaOrderByRelevanceFieldEnum)[keyof typeof DisponibilidadHorariaOrderByRelevanceFieldEnum]
+
+
+export const FechaBloqueadaOrderByRelevanceFieldEnum = {
+  desde: 'desde',
+  hasta: 'hasta',
+  motivo: 'motivo'
+} as const
+
+export type FechaBloqueadaOrderByRelevanceFieldEnum = (typeof FechaBloqueadaOrderByRelevanceFieldEnum)[keyof typeof FechaBloqueadaOrderByRelevanceFieldEnum]
 
 
 
@@ -3213,6 +3301,7 @@ export type GlobalOmitConfig = {
   fichaSeccionEstado?: Prisma.FichaSeccionEstadoOmit
   notificacionWhatsapp?: Prisma.NotificacionWhatsappOmit
   disponibilidadHoraria?: Prisma.DisponibilidadHorariaOmit
+  fechaBloqueada?: Prisma.FechaBloqueadaOmit
 }
 
 /* Types for Logging */

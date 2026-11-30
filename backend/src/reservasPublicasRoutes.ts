@@ -38,6 +38,7 @@ type SlotPublico = { hora: string; inicio: string; profesionalIds: number[] }
 // Horarios por día para los profesionales candidatos, unidos por hora.
 async function calcularDisponibilidad(consultorio: ConsultorioPublico, profesionalIds: number[], desde: string, hasta: string, ahora: Date) {
   const franjas = await prisma.disponibilidadHoraria.findMany({ where: { consultorioId: consultorio.id } })
+  const bloqueos = await prisma.fechaBloqueada.findMany({ where: { consultorioId: consultorio.id, desde: { lte: hasta }, hasta: { gte: desde } } })
   const ocupados = await prisma.turno.findMany({
     where: {
       consultorioId: consultorio.id,
@@ -51,6 +52,10 @@ async function calcularDisponibilidad(consultorio: ConsultorioPublico, profesion
 
   const dias: Record<string, SlotPublico[]> = {}
   for (let fecha = desde; fecha <= hasta; fecha = sumarDias(fecha, 1)) {
+    if (bloqueos.some((b) => b.desde <= fecha && fecha <= b.hasta)) {
+      dias[fecha] = []
+      continue
+    }
     const dia = diaSemana(fecha)
     const porHora = new Map<string, SlotPublico>()
     for (const profesionalId of profesionalIds) {

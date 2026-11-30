@@ -54,6 +54,7 @@ describe('configuración de reservas online', () => {
   afterAll(async () => {
     const ids = [consultorioId, otroConsultorioId]
     await prisma.disponibilidadHoraria.deleteMany({ where: { consultorioId: { in: ids } } })
+    await prisma.fechaBloqueada.deleteMany({ where: { consultorioId: { in: ids } } })
     await prisma.usuario.deleteMany({ where: { consultorioId: { in: ids } } })
     await prisma.profesional.deleteMany({ where: { consultorioId: { in: ids } } })
     await prisma.consultorio.deleteMany({ where: { id: { in: ids } } })
@@ -97,6 +98,27 @@ describe('configuración de reservas online', () => {
     expect(res.status).toBe(404)
     const ajenas = await request(app).get('/api/disponibilidad').set('Cookie', cookies.adminOtro)
     expect(ajenas.body).toEqual([])
+  })
+
+  it('fechas bloqueadas: alta de día y rango, validación, aislamiento y baja', async () => {
+    const post = (cookie: string, body: object) => request(app).post('/api/disponibilidad/bloqueos').set('Cookie', cookie).send(body)
+    const dia = await post(cookies.admin, { desde: '2026-12-25', motivo: 'Navidad' })
+    expect(dia.status).toBe(201)
+    expect(dia.body).toMatchObject({ desde: '2026-12-25', hasta: '2026-12-25', motivo: 'Navidad' })
+    const rango = await post(cookies.admin, { desde: '2027-01-10', hasta: '2027-01-20', motivo: 'Vacaciones' })
+    expect(rango.status).toBe(201)
+
+    expect((await post(cookies.admin, { desde: '2027-01-20', hasta: '2027-01-10' })).status).toBe(400)
+    expect((await post(cookies.admin, { desde: 'mañana' })).status).toBe(400)
+    expect((await post(cookies.recepcion, { desde: '2027-02-01' })).status).toBe(403)
+
+    const lista = await request(app).get('/api/disponibilidad/bloqueos').set('Cookie', cookies.recepcion)
+    expect(lista.body.map((b: { desde: string }) => b.desde)).toEqual(['2026-12-25', '2027-01-10'])
+    expect((await request(app).get('/api/disponibilidad/bloqueos').set('Cookie', cookies.adminOtro)).body).toEqual([])
+    expect((await request(app).delete(`/api/disponibilidad/bloqueos/${dia.body.id}`).set('Cookie', cookies.adminOtro)).status).toBe(404)
+
+    expect((await request(app).delete(`/api/disponibilidad/bloqueos/${dia.body.id}`).set('Cookie', cookies.admin)).status).toBe(204)
+    await prisma.fechaBloqueada.deleteMany({ where: { consultorioId } })
   })
 
   it('profesional: acepta reservas online por defecto y se puede excluir', async () => {

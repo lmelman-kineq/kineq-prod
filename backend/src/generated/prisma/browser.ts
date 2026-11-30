@@ -147,3 +147,8 @@ export type NotificacionWhatsapp = Prisma.NotificacionWhatsappModel
  * 
  */
 export type DisponibilidadHoraria = Prisma.DisponibilidadHorariaModel
+/**
+ * Model FechaBloqueada
+ * 
+ */
+export type FechaBloqueada = Prisma.FechaBloqueadaModel

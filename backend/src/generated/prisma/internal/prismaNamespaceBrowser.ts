@@ -76,7 +76,8 @@ export const ModelName = {
   EstudioArchivo: 'EstudioArchivo',
   FichaSeccionEstado: 'FichaSeccionEstado',
   NotificacionWhatsapp: 'NotificacionWhatsapp',
-  DisponibilidadHoraria: 'DisponibilidadHoraria'
+  DisponibilidadHoraria: 'DisponibilidadHoraria',
+  FechaBloqueada: 'FechaBloqueada'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -555,6 +556,18 @@ export const DisponibilidadHorariaScalarFieldEnum = {
 export type DisponibilidadHorariaScalarFieldEnum = (typeof DisponibilidadHorariaScalarFieldEnum)[keyof typeof DisponibilidadHorariaScalarFieldEnum]
 
 
+export const FechaBloqueadaScalarFieldEnum = {
+  id: 'id',
+  consultorioId: 'consultorioId',
+  desde: 'desde',
+  hasta: 'hasta',
+  motivo: 'motivo',
+  createdAt: 'createdAt'
+} as const
+
+export type FechaBloqueadaScalarFieldEnum = (typeof FechaBloqueadaScalarFieldEnum)[keyof typeof FechaBloqueadaScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -794,4 +807,13 @@ export const DisponibilidadHorariaOrderByRelevanceFieldEnum = {
 } as const
 
 export type DisponibilidadHorariaOrderByRelevanceFieldEnum = (typeof DisponibilidadHorariaOrderByRelevanceFieldEnum)[keyof typeof DisponibilidadHorariaOrderByRelevanceFieldEnum]
+
+
+export const FechaBloqueadaOrderByRelevanceFieldEnum = {
+  desde: 'desde',
+  hasta: 'hasta',
+  motivo: 'motivo'
+} as const
+
+export type FechaBloqueadaOrderByRelevanceFieldEnum = (typeof FechaBloqueadaOrderByRelevanceFieldEnum)[keyof typeof FechaBloqueadaOrderByRelevanceFieldEnum]
 

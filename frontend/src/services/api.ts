@@ -3,6 +3,7 @@ import type {
   CategoriaCatalogoClinico,
   Consultorio,
   ConsultorioInput,
+  FechaBloqueada,
   ModalidadAtencion,
   FranjaDisponibilidad,
   CreateSerieTurnoInput,
@@ -268,6 +269,18 @@ export function getDisponibilidad(): Promise<FranjaDisponibilidad[]> {
 /** Reemplaza todas las franjas del consultorio (profesionalId null) o de un profesional. */
 export function putDisponibilidad(profesionalId: number | null, franjas: Omit<FranjaDisponibilidad, 'profesionalId'>[]): Promise<{ ok: true }> {
   return request('/api/disponibilidad', { method: 'PUT', body: JSON.stringify({ profesionalId, franjas }) })
+}
+
+export function getFechasBloqueadas(): Promise<FechaBloqueada[]> {
+  return request('/api/disponibilidad/bloqueos')
+}
+
+export function crearFechaBloqueada(data: { desde: string; hasta?: string; motivo?: string }): Promise<FechaBloqueada> {
+  return request('/api/disponibilidad/bloqueos', { method: 'POST', body: JSON.stringify(data) })
+}
+
+export function borrarFechaBloqueada(id: number): Promise<void> {
+  return request(`/api/disponibilidad/bloqueos/${id}`, { method: 'DELETE' })
 }
 
 export function patchConsultorio(data: ConsultorioInput): Promise<Consultorio> {

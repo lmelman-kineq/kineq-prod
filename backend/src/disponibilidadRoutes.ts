@@ -71,4 +71,38 @@ router.put('/', requireRole(RolUsuario.ADMINISTRADOR), async (req, res) => {
   }
 })
 
+// Fechas bloqueadas (feriados, vacaciones, cierres): ese día no se ofrecen
+// turnos online. Rango de fechas de calendario, ambos extremos incluidos.
+const FECHA = /^\d{4}-\d{2}-\d{2}$/
+
+router.get('/bloqueos', async (req, res) => {
+  const bloqueos = await prisma.fechaBloqueada.findMany({
+    where: { consultorioId: req.usuario!.consultorioId },
+    select: { id: true, desde: true, hasta: true, motivo: true },
+    orderBy: { desde: 'asc' },
+  })
+  res.json(bloqueos)
+})
+
+router.post('/bloqueos', requireRole(RolUsuario.ADMINISTRADOR), async (req, res) => {
+  const desde = String(req.body.desde ?? '')
+  const hasta = String(req.body.hasta || desde)
+  const motivo = String(req.body.motivo ?? '').trim().slice(0, 120) || null
+  if (!FECHA.test(desde) || !FECHA.test(hasta) || Number.isNaN(Date.parse(desde)) || Number.isNaN(Date.parse(hasta))) {
+    return res.status(400).json({ error: 'Elegí una fecha válida.' })
+  }
+  if (hasta < desde) return res.status(400).json({ error: 'La fecha "hasta" no puede ser anterior a "desde".' })
+  const bloqueo = await prisma.fechaBloqueada.create({
+    data: { consultorioId: req.usuario!.consultorioId, desde, hasta, motivo },
+    select: { id: true, desde: true, hasta: true, motivo: true },
+  })
+  res.status(201).json(bloqueo)
+})
+
+router.delete('/bloqueos/:id', requireRole(RolUsuario.ADMINISTRADOR), async (req, res) => {
+  const { count } = await prisma.fechaBloqueada.deleteMany({ where: { id: Number(req.params.id), consultorioId: req.usuario!.consultorioId } })
+  if (count === 0) return res.status(404).json({ error: 'bloqueo not found' })
+  res.status(204).end()
+})
+
 export default router

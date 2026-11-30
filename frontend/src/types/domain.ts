@@ -58,6 +58,14 @@ export interface FranjaDisponibilidad {
   hasta: string
 }
 
+/** Fecha o rango sin reservas online (feriados, vacaciones). Fechas 'YYYY-MM-DD', ambos extremos incluidos. */
+export interface FechaBloqueada {
+  id: number
+  desde: string
+  hasta: string
+  motivo: string | null
+}
+
 export interface ObraSocial {
   id: number
   consultorioId: number | null

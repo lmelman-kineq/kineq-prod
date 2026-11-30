@@ -151,6 +151,7 @@ model Consultorio {
   seriesTurno               SerieTurno[]
   notificacionesWhatsapp    NotificacionWhatsapp[]
   disponibilidades          DisponibilidadHoraria[]
+  fechasBloqueadas          FechaBloqueada[]
 
   @@index([activo])
 }
@@ -939,4 +940,20 @@ model DisponibilidadHoraria {
   profesional Profesional? @relation(fields: [profesionalId], references: [id], onDelete: Cascade)
 
   @@index([consultorioId, profesionalId])
+}
+
+// Días en los que no se ofrecen turnos online (feriados, vacaciones, cierres).
+// Rango de fechas de calendario del consultorio, ambos extremos incluidos
+// ('YYYY-MM-DD'; desde = hasta para un solo día).
+model FechaBloqueada {
+  id            Int      @id @default(autoincrement())
+  consultorioId Int
+  desde         String
+  hasta         String
+  motivo        String?
+  createdAt     DateTime @default(now())
+
+  consultorio Consultorio @relation(fields: [consultorioId], references: [id], onDelete: Cascade)
+
+  @@index([consultorioId, desde])
 }
