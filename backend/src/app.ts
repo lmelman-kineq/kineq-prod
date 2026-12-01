@@ -18,6 +18,7 @@ import { renumerarSesionesPaciente, renumerarSesionesConsultorio } from './sesio
 import { cronWhatsappHandler } from './whatsappNotificaciones'
 import disponibilidadRoutes from './disponibilidadRoutes'
 import reservasPublicasRoutes from './reservasPublicasRoutes'
+import { cronReservasHandler, mercadoPagoCallback, mercadoPagoRouter, mercadoPagoWebhook } from './mercadoPagoRoutes'
 import {
   ADMIN_DATA_ROLES,
   CLINICAL_ROLES,
@@ -116,6 +117,12 @@ app.get('/cron/whatsapp', cronWhatsappHandler)
 // Página pública de reservas: sin sesión, por slug de consultorio.
 app.use('/public/reservas', reservasPublicasRoutes)
 
+// Mercado Pago (señas): vuelta del OAuth, avisos de pago y vencimiento de
+// señas no pagadas. Sin sesión de usuario; ver mercadoPagoRoutes.ts.
+app.get('/mercadopago/callback', mercadoPagoCallback)
+app.post('/public/mercadopago/webhook', mercadoPagoWebhook)
+app.get('/cron/reservas', cronReservasHandler)
+
 // A partir de acá, todas las rutas requieren sesión válida.
 // El consultorio activo se toma siempre de `req.usuario`, nunca de un
 // parámetro enviado por el cliente.
@@ -128,6 +135,7 @@ app.use('/api/estadisticas', estadisticasRoutes)
 
 // Horarios de reserva online (Configuración → Reservas online).
 app.use('/api/disponibilidad', disponibilidadRoutes)
+app.use('/api/mercadopago', mercadoPagoRouter)
 
 // CONSULTORIO
 app.get('/api/consultorio', async (req, res) => {
@@ -153,7 +161,7 @@ app.patch('/api/consultorio', requireRole(RolUsuario.ADMINISTRADOR), async (req,
   const allowed: any = {}
   const fields = [
     'nombre', 'email', 'telefono', 'direccion', 'ciudad', 'provincia', 'zonaHoraria', 'diasCortePack',
-    'duracionTurnoMinutos', 'intervaloTurnoMinutos', 'anticipacionReservaMinutos', 'ventanaReservaDias', 'modalidadAtencion', 'reservasOnlineActivas', 'reservasSoloConsulta',
+    'duracionTurnoMinutos', 'intervaloTurnoMinutos', 'anticipacionReservaMinutos', 'ventanaReservaDias', 'modalidadAtencion', 'reservasOnlineActivas', 'reservasSoloConsulta', 'senaActiva', 'senaMonto',
   ]
   for (const f of fields) if (f in req.body) allowed[f] = req.body[f]
 
@@ -172,7 +180,10 @@ app.patch('/api/consultorio', requireRole(RolUsuario.ADMINISTRADOR), async (req,
   if ('modalidadAtencion' in allowed && !['PRESENCIAL', 'VIRTUAL', 'COMBINADA'].includes(allowed.modalidadAtencion)) {
     return res.status(400).json({ error: 'modalidadAtencion inválida' })
   }
-  for (const campo of ['reservasOnlineActivas', 'reservasSoloConsulta']) {
+  if ('senaMonto' in allowed && allowed.senaMonto !== null && (!Number.isInteger(allowed.senaMonto) || allowed.senaMonto < 1 || allowed.senaMonto > 10_000_000)) {
+    return res.status(400).json({ error: 'El monto de la seña tiene que ser un número entero de pesos mayor a 0.' })
+  }
+  for (const campo of ['reservasOnlineActivas', 'reservasSoloConsulta', 'senaActiva']) {
     if (campo in allowed && typeof allowed[campo] !== 'boolean') return res.status(400).json({ error: `${campo} inválido` })
   }
 
@@ -185,7 +196,14 @@ app.patch('/api/consultorio', requireRole(RolUsuario.ADMINISTRADOR), async (req,
   }
 
   try {
-    const previo = await prisma.consultorio.findUnique({ where: { id: consultorioId }, select: { diasCortePack: true } })
+    const previo = await prisma.consultorio.findUnique({ where: { id: consultorioId }, select: { diasCortePack: true, senaMonto: true } })
+    // Cobrar seña exige una cuenta de Mercado Pago conectada y un monto.
+    if (allowed.senaActiva === true) {
+      const cuenta = await prisma.mercadoPagoCuenta.findUnique({ where: { consultorioId }, select: { id: true } })
+      if (!cuenta) return res.status(400).json({ error: 'Conectá tu cuenta de Mercado Pago antes de activar el cobro de señas.' })
+      const monto = 'senaMonto' in allowed ? allowed.senaMonto : previo?.senaMonto
+      if (!monto) return res.status(400).json({ error: 'Definí el monto de la seña.' })
+    }
     const updated = await prisma.consultorio.update({ where: { id: consultorioId }, data: allowed })
     if (previo && updated.diasCortePack !== previo.diasCortePack) await renumerarSesionesConsultorio(consultorioId)
     res.json(updated)

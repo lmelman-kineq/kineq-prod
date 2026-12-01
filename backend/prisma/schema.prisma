@@ -124,6 +124,10 @@ model Consultorio {
   // consulta (esSesionConsulta): no arma ni consume packs, que siguen a cargo
   // del profesional desde Kineq.
   reservasSoloConsulta       Boolean           @default(false)
+  // Seña online (Mercado Pago del consultorio): monto fijo en pesos. Solo se
+  // cobra si está activa y hay una cuenta conectada (MercadoPagoCuenta).
+  senaActiva                 Boolean           @default(false)
+  senaMonto                  Int?
   activo      Boolean  @default(true)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
@@ -152,6 +156,7 @@ model Consultorio {
   notificacionesWhatsapp    NotificacionWhatsapp[]
   disponibilidades          DisponibilidadHoraria[]
   fechasBloqueadas          FechaBloqueada[]
+  mercadoPagoCuenta         MercadoPagoCuenta?
 
   @@index([activo])
 }
@@ -408,6 +413,15 @@ model Turno {
   origen               OrigenTurno        @default(KINEQ)
   // Solo con consultorio en modalidad COMBINADA: la que eligió el paciente.
   modalidad            ModalidadAtencion?
+  // Seña de una autoreserva. PENDIENTE retiene el horario hasta senaVenceAt;
+  // si no se paga, el turno se cancela (VENCIDA). Ver mercadoPago.ts.
+  senaEstado           SenaEstado?
+  senaMonto            Int?
+  senaVenceAt          DateTime?
+  senaPagadaAt         DateTime?
+  mpPaymentId          String?
+  // Código no adivinable para que el paciente consulte su reserva (pago).
+  reservaCodigo        String?            @unique
   // Baja lógica — nunca DELETE físico. La FK Evolucion.turnoId ya es
   // onDelete: SetNull, así que un delete físico no destruiría evoluciones,
   // pero SÍ desaparecería silenciosamente de estadísticas históricas
@@ -956,4 +970,27 @@ model FechaBloqueada {
   consultorio Consultorio @relation(fields: [consultorioId], references: [id], onDelete: Cascade)
 
   @@index([consultorioId, desde])
+}
+
+enum SenaEstado {
+  PENDIENTE
+  PAGADA
+  VENCIDA
+}
+
+// Cuenta de Mercado Pago conectada por OAuth (botón "Conectar con Mercado
+// Pago"). Los tokens se guardan cifrados (AES-256-GCM, ver cifrado.ts):
+// nunca en claro, nunca al frontend.
+model MercadoPagoCuenta {
+  id              Int      @id @default(autoincrement())
+  consultorioId   Int      @unique
+  mpUserId        String
+  accessTokenEnc  String   @db.Text
+  refreshTokenEnc String?  @db.Text
+  liveMode        Boolean  @default(true)
+  expiraAt        DateTime
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  consultorio Consultorio @relation(fields: [consultorioId], references: [id], onDelete: Cascade)
 }

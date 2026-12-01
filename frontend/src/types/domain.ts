@@ -43,6 +43,8 @@ export interface Consultorio {
   modalidadAtencion: ModalidadAtencion
   reservasOnlineActivas: boolean
   reservasSoloConsulta: boolean
+  senaActiva: boolean
+  senaMonto: number | null
   activo: boolean
   createdAt: string
   updatedAt: string
@@ -154,6 +156,9 @@ export interface Turno {
   estado: EstadoTurno
   /** Justificación al pasar a REPROGRAMADO (null en cualquier otro estado). */
   motivoReprogramacion?: string | null
+  /** Seña de reserva online por Mercado Pago (null si no se cobró seña). */
+  senaEstado?: 'PENDIENTE' | 'PAGADA' | 'VENCIDA' | null
+  senaMonto?: number | null
   inicioAtencion?: string | null
   finAtencion?: string | null
   canceladoAt?: string | null
@@ -606,6 +611,7 @@ export type UsuarioUpdateInput = Partial<Pick<UsuarioInput, 'nombre' | 'apellido
 export type ConsultorioInput = Partial<Pick<Consultorio,
   | 'nombre' | 'email' | 'telefono' | 'direccion' | 'ciudad' | 'provincia' | 'zonaHoraria' | 'diasCortePack'
   | 'duracionTurnoMinutos' | 'intervaloTurnoMinutos' | 'anticipacionReservaMinutos' | 'ventanaReservaDias' | 'modalidadAtencion' | 'reservasOnlineActivas' | 'reservasSoloConsulta'
+  | 'senaActiva' | 'senaMonto'
 >>
 
 export type ProfesionalInput = Partial<Pick<Profesional, 'nombre' | 'apellido' | 'titulo' | 'matricula' | 'email' | 'telefono' | 'activo' | 'aceptaReservasOnline'>> & {

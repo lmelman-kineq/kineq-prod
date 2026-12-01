@@ -1056,9 +1056,22 @@ describe('auth, roles y aislamiento por consultorio', () => {
   })
 
   describe('Diagnóstico con sesiones planificadas y "Sesión X de Y" en Turnos', () => {
+    // Paciente propio: la numeración es una sola cuenta por paciente (sin
+    // separar por diagnóstico), así que los turnos de otros tests sobre
+    // pacienteAId se mezclarían con los de este bloque.
+    let pacienteNumeracionId: number
+    beforeAll(async () => {
+      pacienteNumeracionId = (await prisma.paciente.create({ data: { consultorioId: consultorioAId, nombre: `Numeración ${RUN_ID}`, apellido: '' } })).id
+    })
+    afterAll(async () => {
+      await prisma.turno.deleteMany({ where: { pacienteId: pacienteNumeracionId } })
+      await prisma.grupoEvolucion.deleteMany({ where: { pacienteId: pacienteNumeracionId } })
+      await prisma.paciente.delete({ where: { id: pacienteNumeracionId } })
+    })
+
     it('crea un grupo con cantidadSesionesPlanificadas', async () => {
       const res = await request(app)
-        .post(`/api/pacientes/${pacienteAId}/grupos-evolucion`)
+        .post(`/api/pacientes/${pacienteNumeracionId}/grupos-evolucion`)
         .set('Cookie', cookies.profesionalA)
         .send({ nombre: `Cervicalgia ${RUN_ID}`, color: 'var(--appointment-purple)', cantidadSesionesPlanificadas: 10 })
       expect(res.status).toBe(201)
@@ -1069,7 +1082,7 @@ describe('auth, roles y aislamiento por consultorio', () => {
 
     it('un grupo sin cantidadSesionesPlanificadas sigue funcionando (null)', async () => {
       const res = await request(app)
-        .post(`/api/pacientes/${pacienteAId}/grupos-evolucion`)
+        .post(`/api/pacientes/${pacienteNumeracionId}/grupos-evolucion`)
         .set('Cookie', cookies.profesionalA)
         .send({ nombre: `Sin plan ${RUN_ID}`, color: 'var(--appointment-teal)' })
       expect(res.status).toBe(201)
@@ -1080,7 +1093,7 @@ describe('auth, roles y aislamiento por consultorio', () => {
 
     it('rechaza cantidadSesionesPlanificadas no positiva', async () => {
       const res = await request(app)
-        .post(`/api/pacientes/${pacienteAId}/grupos-evolucion`)
+        .post(`/api/pacientes/${pacienteNumeracionId}/grupos-evolucion`)
         .set('Cookie', cookies.profesionalA)
         .send({ nombre: `Inválido ${RUN_ID}`, color: 'var(--appointment-teal)', cantidadSesionesPlanificadas: 0 })
       expect(res.status).toBe(400)
@@ -1088,14 +1101,14 @@ describe('auth, roles y aislamiento por consultorio', () => {
 
     it('primer turno de un diagnóstico calcula automáticamente "sesión 1"', async () => {
       const grupo = await prisma.grupoEvolucion.create({
-        data: { consultorioId: consultorioAId, pacienteId: pacienteAId, nombre: `Lumbalgia ${RUN_ID}`, color: 'var(--appointment-purple)', cantidadSesionesPlanificadas: 5 },
+        data: { consultorioId: consultorioAId, pacienteId: pacienteNumeracionId, nombre: `Lumbalgia ${RUN_ID}`, color: 'var(--appointment-purple)', cantidadSesionesPlanificadas: 5 },
       })
 
       const res = await request(app)
         .post('/api/turnos')
         .set('Cookie', cookies.adminA)
         .send({
-          pacienteId: pacienteAId,
+          pacienteId: pacienteNumeracionId,
           profesionalId: otroProfesionalAId,
           especialidadId: especialidadAId,
           inicio: '2026-09-01T14:00:00.000Z',
@@ -1113,9 +1126,9 @@ describe('auth, roles y aislamiento por consultorio', () => {
 
     it('numera por fecha dentro del pack: cancelado no consume número, ausente sí', async () => {
       const grupo = await prisma.grupoEvolucion.create({
-        data: { consultorioId: consultorioAId, pacienteId: pacienteAId, nombre: `Rodilla ${RUN_ID}`, color: 'var(--appointment-sky)', cantidadSesionesPlanificadas: 8 },
+        data: { consultorioId: consultorioAId, pacienteId: pacienteNumeracionId, nombre: `Rodilla ${RUN_ID}`, color: 'var(--appointment-sky)', cantidadSesionesPlanificadas: 8 },
       })
-      const base = { consultorioId: consultorioAId, pacienteId: pacienteAId, profesionalId: otroProfesionalAId, especialidadId: especialidadAId, grupoId: grupo.id, duracionMinutos: 30 }
+      const base = { consultorioId: consultorioAId, pacienteId: pacienteNumeracionId, profesionalId: otroProfesionalAId, especialidadId: especialidadAId, grupoId: grupo.id, duracionMinutos: 30 }
       const finalizado = await prisma.turno.create({ data: { ...base, inicio: new Date('2026-09-02T14:00:00.000Z'), estado: 'FINALIZADO' } })
       const cancelado = await prisma.turno.create({ data: { ...base, inicio: new Date('2026-09-03T14:00:00.000Z'), estado: 'CANCELADO', numeroSesion: 2 } })
       const ausente = await prisma.turno.create({ data: { ...base, inicio: new Date('2026-09-04T14:00:00.000Z'), estado: 'AUSENTE' } })
@@ -1123,7 +1136,7 @@ describe('auth, roles y aislamiento por consultorio', () => {
       const nuevo = await request(app)
         .post('/api/turnos')
         .set('Cookie', cookies.adminA)
-        .send({ pacienteId: pacienteAId, profesionalId: otroProfesionalAId, especialidadId: especialidadAId, inicio: '2026-09-05T14:00:00.000Z', duracionMinutos: 30, grupoId: grupo.id })
+        .send({ pacienteId: pacienteNumeracionId, profesionalId: otroProfesionalAId, especialidadId: especialidadAId, inicio: '2026-09-05T14:00:00.000Z', duracionMinutos: 30, grupoId: grupo.id })
       expect(nuevo.status).toBe(201)
       expect(nuevo.body.numeroSesion).toBe(3)
 
@@ -1136,13 +1149,13 @@ describe('auth, roles y aislamiento por consultorio', () => {
 
     it('numeroSesion enviado por el cliente se ignora: siempre se deriva del pack', async () => {
       const grupo = await prisma.grupoEvolucion.create({
-        data: { consultorioId: consultorioAId, pacienteId: pacienteAId, nombre: `Hombro ${RUN_ID}`, color: 'var(--appointment-pink)', cantidadSesionesPlanificadas: 6 },
+        data: { consultorioId: consultorioAId, pacienteId: pacienteNumeracionId, nombre: `Hombro ${RUN_ID}`, color: 'var(--appointment-pink)', cantidadSesionesPlanificadas: 6 },
       })
 
       const res = await request(app)
         .post('/api/turnos')
         .set('Cookie', cookies.adminA)
-        .send({ pacienteId: pacienteAId, profesionalId: otroProfesionalAId, especialidadId: especialidadAId, inicio: '2026-09-06T14:00:00.000Z', duracionMinutos: 30, grupoId: grupo.id, numeroSesion: 4 })
+        .send({ pacienteId: pacienteNumeracionId, profesionalId: otroProfesionalAId, especialidadId: especialidadAId, inicio: '2026-09-06T14:00:00.000Z', duracionMinutos: 30, grupoId: grupo.id, numeroSesion: 4 })
       expect(res.status).toBe(201)
       expect(res.body.numeroSesion).toBe(1)
 
@@ -1156,14 +1169,14 @@ describe('auth, roles y aislamiento por consultorio', () => {
 
     it('reprogramar un turno (cambiar su fecha) renumera los del mismo pack', async () => {
       const grupo = await prisma.grupoEvolucion.create({
-        data: { consultorioId: consultorioAId, pacienteId: pacienteAId, nombre: `Reprogramar ${RUN_ID}`, color: 'var(--appointment-teal)' },
+        data: { consultorioId: consultorioAId, pacienteId: pacienteNumeracionId, nombre: `Reprogramar ${RUN_ID}`, color: 'var(--appointment-teal)' },
       })
       const ids: number[] = []
       for (const dia of ['2026-09-20', '2026-09-21', '2026-09-22']) {
         const res = await request(app)
           .post('/api/turnos')
           .set('Cookie', cookies.adminA)
-          .send({ pacienteId: pacienteAId, profesionalId: otroProfesionalAId, especialidadId: especialidadAId, inicio: `${dia}T14:00:00.000Z`, duracionMinutos: 30, grupoId: grupo.id })
+          .send({ pacienteId: pacienteNumeracionId, profesionalId: otroProfesionalAId, especialidadId: especialidadAId, inicio: `${dia}T14:00:00.000Z`, duracionMinutos: 30, grupoId: grupo.id })
         ids.push(res.body.id)
       }
 
@@ -1180,14 +1193,14 @@ describe('auth, roles y aislamiento por consultorio', () => {
 
     it('marcar un turno ya cargado como "Comienzo de módulo" renumera ese y los siguientes', async () => {
       const grupo = await prisma.grupoEvolucion.create({
-        data: { consultorioId: consultorioAId, pacienteId: pacienteAId, nombre: `Modulo ${RUN_ID}`, color: 'var(--appointment-sky)' },
+        data: { consultorioId: consultorioAId, pacienteId: pacienteNumeracionId, nombre: `Modulo ${RUN_ID}`, color: 'var(--appointment-sky)' },
       })
       const ids: number[] = []
       for (const dia of ['2026-10-01', '2026-10-02', '2026-10-03', '2026-10-04']) {
         const res = await request(app)
           .post('/api/turnos')
           .set('Cookie', cookies.adminA)
-          .send({ pacienteId: pacienteAId, profesionalId: otroProfesionalAId, especialidadId: especialidadAId, inicio: `${dia}T14:00:00.000Z`, duracionMinutos: 30, grupoId: grupo.id })
+          .send({ pacienteId: pacienteNumeracionId, profesionalId: otroProfesionalAId, especialidadId: especialidadAId, inicio: `${dia}T14:00:00.000Z`, duracionMinutos: 30, grupoId: grupo.id })
         ids.push(res.body.id)
       }
 
@@ -1207,16 +1220,16 @@ describe('auth, roles y aislamiento por consultorio', () => {
 
     it('volver al mismo diagnóstico después de más de diasCortePack días arranca un pack nuevo', async () => {
       const grupo = await prisma.grupoEvolucion.create({
-        data: { consultorioId: consultorioAId, pacienteId: pacienteAId, nombre: `Pack nuevo ${RUN_ID}`, color: 'var(--appointment-purple)' },
+        data: { consultorioId: consultorioAId, pacienteId: pacienteNumeracionId, nombre: `Pack nuevo ${RUN_ID}`, color: 'var(--appointment-purple)' },
       })
       const previo = await prisma.turno.create({
-        data: { consultorioId: consultorioAId, pacienteId: pacienteAId, profesionalId: otroProfesionalAId, especialidadId: especialidadAId, grupoId: grupo.id, inicio: new Date('2026-01-10T14:00:00.000Z'), duracionMinutos: 30, estado: 'FINALIZADO' },
+        data: { consultorioId: consultorioAId, pacienteId: pacienteNumeracionId, profesionalId: otroProfesionalAId, especialidadId: especialidadAId, grupoId: grupo.id, inicio: new Date('2026-01-10T14:00:00.000Z'), duracionMinutos: 30, estado: 'FINALIZADO' },
       })
 
       const res = await request(app)
         .post('/api/turnos')
         .set('Cookie', cookies.adminA)
-        .send({ pacienteId: pacienteAId, profesionalId: otroProfesionalAId, especialidadId: especialidadAId, inicio: '2026-07-10T14:00:00.000Z', duracionMinutos: 30, grupoId: grupo.id })
+        .send({ pacienteId: pacienteNumeracionId, profesionalId: otroProfesionalAId, especialidadId: especialidadAId, inicio: '2026-07-10T14:00:00.000Z', duracionMinutos: 30, grupoId: grupo.id })
       expect(res.status).toBe(201)
       expect(res.body.numeroSesion).toBe(1)
 
@@ -1247,7 +1260,7 @@ describe('auth, roles y aislamiento por consultorio', () => {
         .post('/api/turnos')
         .set('Cookie', cookies.adminA)
         .send({
-          pacienteId: pacienteAId, profesionalId: otroProfesionalAId, especialidadId: especialidadAId,
+          pacienteId: pacienteNumeracionId, profesionalId: otroProfesionalAId, especialidadId: especialidadAId,
           inicio: '2026-09-08T14:00:00.000Z', duracionMinutos: 30, grupoId: grupoDeB.id,
         })
       expect(res.status).toBe(404)
@@ -1257,14 +1270,14 @@ describe('auth, roles y aislamiento por consultorio', () => {
 
     it('un turno marcado esSesionConsulta nunca recibe numeroSesion, ni automático ni explícito', async () => {
       const grupo = await prisma.grupoEvolucion.create({
-        data: { consultorioId: consultorioAId, pacienteId: pacienteAId, nombre: `Consulta ${RUN_ID}`, color: 'var(--appointment-purple)' },
+        data: { consultorioId: consultorioAId, pacienteId: pacienteNumeracionId, nombre: `Consulta ${RUN_ID}`, color: 'var(--appointment-purple)' },
       })
 
       const res = await request(app)
         .post('/api/turnos')
         .set('Cookie', cookies.adminA)
         .send({
-          pacienteId: pacienteAId, profesionalId: otroProfesionalAId, especialidadId: especialidadAId,
+          pacienteId: pacienteNumeracionId, profesionalId: otroProfesionalAId, especialidadId: especialidadAId,
           inicio: '2026-09-09T14:00:00.000Z', duracionMinutos: 30, grupoId: grupo.id, numeroSesion: 5, esSesionConsulta: true,
         })
       expect(res.status).toBe(201)
@@ -1277,11 +1290,11 @@ describe('auth, roles y aislamiento por consultorio', () => {
 
     it('una sesión de consulta FINALIZADA no cuenta para el número de las demás sesiones del mismo diagnóstico', async () => {
       const grupo = await prisma.grupoEvolucion.create({
-        data: { consultorioId: consultorioAId, pacienteId: pacienteAId, nombre: `Consulta cuenta ${RUN_ID}`, color: 'var(--appointment-sky)' },
+        data: { consultorioId: consultorioAId, pacienteId: pacienteNumeracionId, nombre: `Consulta cuenta ${RUN_ID}`, color: 'var(--appointment-sky)' },
       })
       const consulta = await prisma.turno.create({
         data: {
-          consultorioId: consultorioAId, pacienteId: pacienteAId, profesionalId: otroProfesionalAId, especialidadId: especialidadAId,
+          consultorioId: consultorioAId, pacienteId: pacienteNumeracionId, profesionalId: otroProfesionalAId, especialidadId: especialidadAId,
           grupoId: grupo.id, inicio: new Date('2026-09-10T14:00:00.000Z'), duracionMinutos: 30, estado: 'FINALIZADO', esSesionConsulta: true,
         },
       })
@@ -1290,7 +1303,7 @@ describe('auth, roles y aislamiento por consultorio', () => {
         .post('/api/turnos')
         .set('Cookie', cookies.adminA)
         .send({
-          pacienteId: pacienteAId, profesionalId: otroProfesionalAId, especialidadId: especialidadAId,
+          pacienteId: pacienteNumeracionId, profesionalId: otroProfesionalAId, especialidadId: especialidadAId,
           inicio: '2026-09-11T14:00:00.000Z', duracionMinutos: 30, grupoId: grupo.id,
         })
       expect(res.status).toBe(201)
@@ -1302,11 +1315,11 @@ describe('auth, roles y aislamiento por consultorio', () => {
 
     it('marcar esSesionConsulta al editar un turno limpia el numeroSesion que ya tenía', async () => {
       const grupo = await prisma.grupoEvolucion.create({
-        data: { consultorioId: consultorioAId, pacienteId: pacienteAId, nombre: `Editar a consulta ${RUN_ID}`, color: 'var(--appointment-teal)' },
+        data: { consultorioId: consultorioAId, pacienteId: pacienteNumeracionId, nombre: `Editar a consulta ${RUN_ID}`, color: 'var(--appointment-teal)' },
       })
       const turno = await prisma.turno.create({
         data: {
-          consultorioId: consultorioAId, pacienteId: pacienteAId, profesionalId: otroProfesionalAId, especialidadId: especialidadAId,
+          consultorioId: consultorioAId, pacienteId: pacienteNumeracionId, profesionalId: otroProfesionalAId, especialidadId: especialidadAId,
           grupoId: grupo.id, inicio: new Date('2026-09-12T14:00:00.000Z'), duracionMinutos: 30, numeroSesion: 3,
         },
       })
@@ -1325,7 +1338,7 @@ describe('auth, roles y aislamiento por consultorio', () => {
 
     it('el auto-cálculo de numeroSesion no depende de cantidadSesionesPlanificadas (funciona aunque el diagnóstico no la tenga configurada)', async () => {
       const grupo = await prisma.grupoEvolucion.create({
-        data: { consultorioId: consultorioAId, pacienteId: pacienteAId, nombre: `Sin plan ${RUN_ID}`, color: 'var(--appointment-pink)' },
+        data: { consultorioId: consultorioAId, pacienteId: pacienteNumeracionId, nombre: `Sin plan ${RUN_ID}`, color: 'var(--appointment-pink)' },
       })
       expect(grupo.cantidadSesionesPlanificadas).toBeNull()
 
@@ -1333,7 +1346,7 @@ describe('auth, roles y aislamiento por consultorio', () => {
         .post('/api/turnos')
         .set('Cookie', cookies.adminA)
         .send({
-          pacienteId: pacienteAId, profesionalId: otroProfesionalAId, especialidadId: especialidadAId,
+          pacienteId: pacienteNumeracionId, profesionalId: otroProfesionalAId, especialidadId: especialidadAId,
           inicio: '2026-09-13T14:00:00.000Z', duracionMinutos: 30, grupoId: grupo.id,
         })
       expect(res.status).toBe(201)

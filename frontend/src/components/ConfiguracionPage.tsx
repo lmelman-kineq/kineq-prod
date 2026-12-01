@@ -23,7 +23,7 @@ const TABS: ClinicalTab[] = [
 ]
 
 export default function ConfiguracionPage({ onRequestConfirm, onProfesionalesChanged }: ConfiguracionPageProps) {
-  const [activeTab, setActiveTab] = useState('general')
+  const [activeTab, setActiveTab] = useState(() => (new URLSearchParams(window.location.search).has('mp') ? 'reservas' : 'general'))
 
   const panels: Record<string, ReactNode> = {
     general: <ConfiguracionGeneral />,

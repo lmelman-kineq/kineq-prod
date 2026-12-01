@@ -3,6 +3,8 @@ import prisma from './prisma'
 import type { EstadoTurno, ModalidadAtencion } from './generated/prisma/enums'
 import { diaSemana, fechaLocal, slotsDelDia, sumarDias, type Franja } from './disponibilidad'
 import { renumerarSesionesPaciente } from './sesionesPack'
+import { randomBytes } from 'node:crypto'
+import { SENA_MINUTOS, crearPreferencia, procesarPago, tokenConsultorio } from './mercadoPago'
 
 // Página pública de reservas: /public/reservas/:slug. Sin sesión. Solo
 // responde si el consultorio está activo y activó las reservas online; todo
@@ -16,7 +18,15 @@ const MAX_DIAS_CONSULTA = 42
 const MIN_MS = 60 * 1000
 
 async function consultorioPublico(slug: string) {
-  return prisma.consultorio.findFirst({ where: { slug, activo: true, reservasOnlineActivas: true } })
+  return prisma.consultorio.findFirst({
+    where: { slug, activo: true, reservasOnlineActivas: true },
+    include: { mercadoPagoCuenta: { select: { id: true } } },
+  })
+}
+
+// Monto de seña a cobrar, o null si el consultorio no cobra seña.
+function senaDe(consultorio: { senaActiva: boolean; senaMonto: number | null; mercadoPagoCuenta: { id: number } | null }): number | null {
+  return consultorio.senaActiva && consultorio.senaMonto && consultorio.mercadoPagoCuenta ? consultorio.senaMonto : null
 }
 type ConsultorioPublico = NonNullable<Awaited<ReturnType<typeof consultorioPublico>>>
 
@@ -46,6 +56,8 @@ async function calcularDisponibilidad(consultorio: ConsultorioPublico, profesion
       eliminadoAt: null,
       estado: { in: ESTADOS_OCUPAN },
       inicio: { gte: new Date(Date.parse(`${desde}T00:00:00Z`) - 2 * 24 * 60 * MIN_MS), lte: new Date(Date.parse(`${hasta}T00:00:00Z`) + 2 * 24 * 60 * MIN_MS) },
+      // Una reserva con seña sin pagar y vencida ya no retiene el horario.
+      OR: [{ senaEstado: null }, { senaEstado: { not: 'PENDIENTE' } }, { senaVenceAt: { gte: ahora } }],
     },
     select: { profesionalId: true, inicio: true, duracionMinutos: true },
   })
@@ -118,6 +130,8 @@ router.get('/:slug', async (req, res) => {
       ventanaReservaDias: consultorio.ventanaReservaDias,
       modalidadAtencion: consultorio.modalidadAtencion,
       soloConsulta: consultorio.reservasSoloConsulta,
+      senaMonto: senaDe(consultorio),
+      senaMinutos: SENA_MINUTOS,
       hoy: fechaLocal(new Date(), consultorio.zonaHoraria),
     },
     especialidades,
@@ -222,6 +236,9 @@ router.post('/:slug', async (req, res) => {
     // ponytail: chequeo y alta no son atómicos; dos reservas al mismo horario
     // en el mismo instante podrían entrar las dos (la agenda interna ya admite
     // superposición). Si pasa en la práctica: lock por profesional en MySQL.
+    const senaMonto = senaDe(consultorio)
+    const codigo = randomBytes(16).toString('base64url')
+    const senaVenceAt = new Date(ahora.getTime() + SENA_MINUTOS * MIN_MS)
     const turno = await prisma.turno.create({
       data: {
         consultorioId: consultorio.id,
@@ -235,9 +252,37 @@ router.post('/:slug', async (req, res) => {
         esSesionConsulta: consultorio.reservasSoloConsulta,
         modalidad,
         notas: datos.nota ? `Nota del paciente: ${datos.nota}` : null,
+        reservaCodigo: codigo,
+        ...(senaMonto ? { senaEstado: 'PENDIENTE' as const, senaMonto, senaVenceAt } : {}),
       },
       include: { profesional: true, especialidad: true },
     })
+
+    // Con seña: el cobro se crea en la cuenta de Mercado Pago del consultorio.
+    // Si Mercado Pago falla, la reserva se descarta (no quedó confirmada).
+    let pago: { url: string; monto: number; venceAt: string } | null = null
+    if (senaMonto) {
+      try {
+        const token = await tokenConsultorio(consultorio.id)
+        if (!token) throw new Error('cuenta de Mercado Pago sin token vigente')
+        const preferencia = await crearPreferencia({
+          token,
+          turnoId: turno.id,
+          consultorioId: consultorio.id,
+          consultorioNombre: consultorio.nombre,
+          slug: consultorio.slug,
+          codigo,
+          monto: senaMonto,
+          venceAt: senaVenceAt,
+          email: datos.email,
+        })
+        pago = { url: preferencia.url, monto: senaMonto, venceAt: senaVenceAt.toISOString() }
+      } catch (err) {
+        await prisma.turno.delete({ where: { id: turno.id } })
+        console.error('[reservas] no se pudo crear el cobro de la seña', { consultorioId: consultorio.id, message: err instanceof Error ? err.message : String(err) })
+        return res.status(502).json({ error: 'No pudimos iniciar el pago de la seña. Probá de nuevo en unos minutos.' })
+      }
+    }
     await renumerarSesionesPaciente(consultorio.id, paciente.id)
 
     res.status(201).json({
@@ -248,11 +293,49 @@ router.post('/:slug', async (req, res) => {
       profesional: nombreProfesional(turno.profesional),
       especialidad: turno.especialidad.nombre,
       modalidad: modalidad ?? consultorio.modalidadAtencion,
+      codigo,
+      pago,
     })
   } catch (err) {
     console.error('[reservas] failed to create reserva', { consultorioId: consultorio.id, errorCode: err instanceof Error ? err.name : 'unknown', message: err instanceof Error ? err.message : String(err) })
     res.status(500).json({ error: 'No pudimos registrar la reserva. Probá de nuevo en unos minutos.' })
   }
+})
+
+// Estado de una reserva por su código (al volver de Mercado Pago). Si trae
+// payment_id y la seña sigue pendiente, se verifica el pago con Mercado Pago
+// (por si el aviso del webhook todavía no llegó).
+router.get('/:slug/reserva/:codigo', async (req, res) => {
+  const consultorio = await consultorioPublico(req.params.slug)
+  if (!consultorio) return res.status(404).json({ error: 'Esta página de reservas no está disponible.' })
+  const buscar = () => prisma.turno.findFirst({
+    where: { consultorioId: consultorio.id, reservaCodigo: req.params.codigo, eliminadoAt: null },
+    include: { profesional: true, especialidad: true },
+  })
+  let turno = await buscar()
+  if (!turno) return res.status(404).json({ error: 'No encontramos esa reserva.' })
+
+  const paymentId = String(req.query.payment_id ?? '')
+  if (turno.senaEstado === 'PENDIENTE' && /^\d+$/.test(paymentId)) {
+    try {
+      await procesarPago(consultorio.id, paymentId)
+      turno = (await buscar()) ?? turno
+    } catch (err) {
+      console.error('[reservas] no se pudo verificar el pago', { consultorioId: consultorio.id, message: err instanceof Error ? err.message : String(err) })
+    }
+  }
+  const vencida = turno.senaEstado === 'VENCIDA' || (turno.senaEstado === 'PENDIENTE' && !!turno.senaVenceAt && turno.senaVenceAt < new Date())
+  res.json({
+    estado: turno.estado === 'CANCELADO' && turno.senaEstado !== 'VENCIDA' ? 'CANCELADA' : vencida ? 'VENCIDA' : turno.senaEstado === 'PENDIENTE' ? 'PENDIENTE_PAGO' : 'CONFIRMADA',
+    fecha: fechaLocal(turno.inicio, consultorio.zonaHoraria),
+    hora: new Intl.DateTimeFormat('es-AR', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: consultorio.zonaHoraria }).format(turno.inicio),
+    duracionMinutos: turno.duracionMinutos,
+    profesional: nombreProfesional(turno.profesional),
+    especialidad: turno.especialidad.nombre,
+    modalidad: turno.modalidad ?? consultorio.modalidadAtencion,
+    senaMonto: turno.senaMonto,
+    senaEstado: turno.senaEstado,
+  })
 })
 
 export default router

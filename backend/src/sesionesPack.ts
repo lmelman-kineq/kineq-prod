@@ -3,16 +3,11 @@ import prisma from './prisma'
 
 // Numeración automática de sesiones por "pack" de tratamiento.
 //
-// Un pack son los turnos de un mismo paciente + diagnóstico (GrupoEvolucion;
-// "sin diagnóstico" cuenta como uno más) sin un hueco mayor a
-// `Consultorio.diasCortePack` días entre turnos consecutivos que cuentan. Un
-// cambio de diagnóstico ya es otro pack por construcción (otra clave), y
-// volver al mismo diagnóstico después de un hueco largo arranca un pack
-// nuevo (numeroSesion vuelve a 1). Además, un turno marcado a mano como
-// "Comienzo de módulo" (`Turno.inicioModulo`) siempre abre un pack nuevo —
-// escape manual para lo que la regla automática no puede ver (dos módulos
-// seguidos del mismo diagnóstico, sin hueco); los siguientes siguen
-// numerando desde ahí.
+// Una sola numeración consecutiva por paciente (el diagnóstico no
+// interviene desde 2026-12-02). Vuelve a 1 solo en dos casos: un comienzo de
+// pack automático (más de `Consultorio.diasCortePack` días sin turnos que
+// cuenten) o un turno marcado a mano como "Comienzo de módulo"
+// (`Turno.inicioModulo`); los siguientes siguen numerando desde ahí.
 //
 // `numeroSesion` es siempre derivado: se recalcula para todo el paciente
 // cada vez que algo que lo afecta cambia (crear/editar/reprogramar/
@@ -32,9 +27,14 @@ export type TurnoParaNumerar = {
   inicioModulo?: boolean
 }
 
+// Actualización (2026-12-02): el diagnóstico ya NO separa la numeración. Es
+// una sola cuenta consecutiva por paciente, que vuelve a 1 solo en un
+// "Comienzo de módulo" (marca manual) o un comienzo de pack (más de
+// `diasCortePack` días sin sesiones). `grupoId` se conserva en el tipo por
+// compatibilidad con quien lo pasa, pero no interviene.
 export function calcularNumerosSesion(turnos: TurnoParaNumerar[], diasCortePack: number): Map<number, number | null> {
   const ordenados = [...turnos].sort((a, b) => a.inicio.getTime() - b.inicio.getTime() || a.id - b.id)
-  const porGrupo = new Map<number | null, { numero: number; ultimoInicio: number }>()
+  let previo: { numero: number; ultimoInicio: number } | null = null
   const resultado = new Map<number, number | null>()
 
   for (const turno of ordenados) {
@@ -43,10 +43,9 @@ export function calcularNumerosSesion(turnos: TurnoParaNumerar[], diasCortePack:
       continue
     }
     const inicio = turno.inicio.getTime()
-    const previo = porGrupo.get(turno.grupoId)
-    const nuevoPack = !previo || turno.inicioModulo === true || inicio - previo.ultimoInicio > diasCortePack * MS_POR_DIA
-    const numero = nuevoPack ? 1 : previo.numero + 1
-    porGrupo.set(turno.grupoId, { numero, ultimoInicio: inicio })
+    const nuevoPack: boolean = !previo || turno.inicioModulo === true || inicio - previo.ultimoInicio > diasCortePack * MS_POR_DIA
+    const numero: number = nuevoPack || !previo ? 1 : previo.numero + 1
+    previo = { numero, ultimoInicio: inicio }
     resultado.set(turno.id, numero)
   }
 

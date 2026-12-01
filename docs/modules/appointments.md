@@ -358,6 +358,8 @@ Esto se diferencia de una cancelación o reprogramación.
 
 ### Diagnóstico + numeración automática de sesiones
 
+**Actualización (implementado, 2026-12-02) — el diagnóstico ya no separa la numeración; reemplaza lo de abajo**: `numeroSesion` es una sola cuenta consecutiva por paciente (`backend/src/sesionesPack.ts`, `frontend/src/utils/packsEvoluciones.ts`). Vuelve a 1 solo con "Comienzo de módulo" (marca manual del turno) o con un comienzo de pack automático (más de `Consultorio.diasCortePack` días sin sesiones). Cambiar de diagnóstico no reinicia. Siguen sin consumir número: cancelado, reprogramado y sesión de consulta. Los turnos ya cargados se renumeran con la regla nueva cuando cambia algún turno del paciente, o todos juntos con `npm run renumerar-sesiones`.
+
 **Actualización (implementado, 2026-10-20) — "Comienzo de módulo" manual**: checkbox en Crear/Editar Turno (`Turno.inicioModulo`, migración `20261020120000_turno_inicio_modulo`). Un turno marcado siempre abre un módulo/pack nuevo (numeroSesion = 1) aunque la regla automática no lo detecte — caso real: dos módulos del mismo diagnóstico seguidos, sin hueco. Marcar o desmarcar un turno ya cargado renumera ese y los siguientes. La regla automática sigue igual (es el default); la marca es el escape manual. En una serie, la marca va solo en la 1ra ocurrencia; en "editar este turno y los siguientes", solo en el turno ancla. En Evoluciones, la etiqueta pasó a "Comienzo de módulo" y, si la evolución tiene turno, sale de la numeración del turno (sesión 1); la regla por fecha queda solo para evoluciones sin turno.
 
 **Actualización (implementado, 2026-10-19) — Packs de sesiones; reemplaza lo de abajo**: `numeroSesion` ya no se carga a mano ni se sugiere: es siempre derivado (`backend/src/sesionesPack.ts`) y en el formulario es de solo lectura ("Auto" en un turno nuevo). Un *pack* son los turnos de un paciente con el mismo diagnóstico ("sin diagnóstico" cuenta como uno más), mientras no pasen más de `Consultorio.diasCortePack` días entre turnos (default 60; se configura en Configuración > General). Se numeran por fecha: un turno intercalado, una reprogramación, una cancelación o un turno eliminado corren a los siguientes. No consumen número: CANCELADO, REPROGRAMADO, sesión de consulta. AUSENTE sí. Se recalcula todo el paciente después de cada cambio de turnos, al borrar un diagnóstico, al archivar un paciente y al cambiar el corte. Al desplegar por primera vez: `npm run renumerar-sesiones` (backfill único, idempotente). Se eliminó `GET /api/grupos-evolucion/:id/proxima-sesion`. En Evoluciones, cada fila lleva el color de su diagnóstico y la que abre un pack se marca "Inicio de tratamiento" (`frontend/src/utils/packsEvoluciones.ts`, mismo criterio aplicado a la fecha de la evolución).
@@ -640,3 +642,11 @@ Reglas importantes:
 - Priorizar una experiencia de usuario simple, moderna y clara.
 
 El objetivo del módulo no es solo administrar una agenda, sino facilitar el flujo completo de atención diaria del kinesiólogo.
+## Señas con Mercado Pago (reservas online)
+
+- Cada consultorio conecta su propia cuenta (OAuth, Configuración → Reservas online → Cobro de señas) y define un monto fijo. El token se guarda cifrado (AES-256-GCM, `KINEQ_SECRET_KEY`).
+- Con seña activa, la reserva pública crea el turno con `senaEstado=PENDIENTE` y retiene el horario 15 min; el paciente paga en Checkout Pro y vuelve a `/reservar/:slug?reserva=<codigo>`.
+- El pago se confirma por webhook (`/public/mercadopago/webhook`) o al volver (`payment_id`), siempre consultando el pago a Mercado Pago (referencia, monto, moneda, estado).
+- El cron `/cron/reservas` (cada 5 min) cancela las reservas no pagadas (`VENCIDA`). Un pago tardío marca la seña como pagada y deja una nota en el turno.
+- Recordatorios de WhatsApp solo salen para turnos sin seña o con seña pagada. Las devoluciones las hace el consultorio a mano desde Mercado Pago.
+- Variables: `MP_CLIENT_ID`, `MP_CLIENT_SECRET`, `MP_REDIRECT_URI`, `MP_WEBHOOK_SECRET` (opcional), `API_PUBLIC_URL`, `KINEQ_SECRET_KEY`.

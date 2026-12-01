@@ -99,6 +99,10 @@ async function detectarCandidatos(config: WhatsappConfig, now: Date): Promise<{ 
     inicio: { gt: now },
     consultorio: { activo: true },
     paciente: { activo: true, ...(config.requireOptIn ? { whatsappOptInAt: { not: null } } : {}) },
+    // Reserva online con seña sin pagar: todavía no está confirmada, no se avisa
+    // nada (el aviso de reserva sale cuando se paga). Una seña VENCIDA
+    // (reserva no confirmada) tampoco genera aviso de cancelación.
+    OR: [{ senaEstado: null }, { senaEstado: 'PAGADA' as const }],
   }
   const desdeEvento = config.eventosDesde!
   const toleranciaMs = config.toleranciaMinutos * 60 * 1000
@@ -258,7 +262,7 @@ export async function procesarNotificacionesWhatsapp(
   return resumen
 }
 
-function bearerValido(header: string | undefined, secret: string): boolean {
+export function bearerValido(header: string | undefined, secret: string): boolean {
   const sha = (s: string) => createHash('sha256').update(s).digest()
   return timingSafeEqual(sha(header ?? ''), sha(`Bearer ${secret}`))
 }

@@ -209,7 +209,7 @@ function minutesBetweenTimesOfDay(start: string, end: string): number {
 // La numeración ya detecta sola el comienzo de un módulo (cambio de
 // diagnóstico o muchos días sin sesiones); esta marca es el escape manual
 // para lo que no detecta, ej. dos módulos seguidos del mismo diagnóstico.
-const INICIO_MODULO_HINT = 'La numeración de sesiones vuelve a 1 desde este turno. Normalmente se detecta sola; marcalo solo si empieza un módulo nuevo del mismo diagnóstico.'
+const INICIO_MODULO_HINT = 'La numeración de sesiones vuelve a 1 desde este turno. Marcalo cuando empieza un módulo o tratamiento nuevo: cambiar de diagnóstico ya no reinicia la numeración. Solo se reinicia sola tras muchos días sin sesiones.'
 
 const minuteOptions = ['00', '05', '10', '15', '20', '25', '30', '35', '40', '45', '50', '55']
 const statusOptions: TurnoStatus[] = [

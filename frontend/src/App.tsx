@@ -696,7 +696,8 @@ function Dashboard() {
   // autoridad; esto evita mostrar acciones que después fallarían con 403).
   const puedeModificarTurno = (turno: { professionalId?: number | null }) =>
     !esRolProfesional || (turno.professionalId != null && turno.professionalId === user?.profesionalId)
-  const [activePage, setActivePage] = useState<AppPage>('home')
+  // Al volver de conectar Mercado Pago (?mp=...), abrir directo Configuración.
+  const [activePage, setActivePage] = useState<AppPage>(() => (new URLSearchParams(window.location.search).has('mp') ? 'configuracion' : 'home'))
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   // Sidebar comprimida a solo íconos (desktop): en vez de tooltips CSS
   // puros (`::after` con `content: attr(...)`), que quedarían recortados
@@ -952,6 +953,8 @@ function Dashboard() {
       notes: t.notas ?? undefined,
       status: mapEstadoToStatus(t.estado),
       motivoReprogramacion: t.motivoReprogramacion ?? null,
+      senaEstado: t.senaEstado ?? null,
+      senaMonto: t.senaMonto ?? null,
       startAttention: t.inicioAtencion ?? null,
       color: t.especialidad.color || 'var(--color-primary)',
       updatedAt: t.updatedAt,
@@ -3683,6 +3686,15 @@ function Dashboard() {
                   <div className="details-full-row">
                     <p className="details-label">Justificación</p>
                     <p>{selectedTurno.motivoReprogramacion}</p>
+                  </div>
+                ) : null}
+                {selectedTurno.senaEstado ? (
+                  <div>
+                    <p className="details-label">Seña (Mercado Pago)</p>
+                    <p>
+                      {selectedTurno.senaMonto ? `$${selectedTurno.senaMonto.toLocaleString('es-AR')} · ` : ''}
+                      {selectedTurno.senaEstado === 'PAGADA' ? 'Pagada' : selectedTurno.senaEstado === 'PENDIENTE' ? 'Esperando pago' : 'Vencida sin pagar'}
+                    </p>
                   </div>
                 ) : null}
                 <div>

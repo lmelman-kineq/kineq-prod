@@ -39,6 +39,7 @@ export type TurnoAvgAggregateOutputType = {
   duracionMinutos: number | null
   numeroSesion: number | null
   monto: number | null
+  senaMonto: number | null
 }
 
 export type TurnoSumAggregateOutputType = {
@@ -54,6 +55,7 @@ export type TurnoSumAggregateOutputType = {
   duracionMinutos: number | null
   numeroSesion: number | null
   monto: number | null
+  senaMonto: number | null
 }
 
 export type TurnoMinAggregateOutputType = {
@@ -80,6 +82,12 @@ export type TurnoMinAggregateOutputType = {
   motivoReprogramacion: string | null
   origen: $Enums.OrigenTurno | null
   modalidad: $Enums.ModalidadAtencion | null
+  senaEstado: $Enums.SenaEstado | null
+  senaMonto: number | null
+  senaVenceAt: Date | null
+  senaPagadaAt: Date | null
+  mpPaymentId: string | null
+  reservaCodigo: string | null
   eliminadoAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -109,6 +117,12 @@ export type TurnoMaxAggregateOutputType = {
   motivoReprogramacion: string | null
   origen: $Enums.OrigenTurno | null
   modalidad: $Enums.ModalidadAtencion | null
+  senaEstado: $Enums.SenaEstado | null
+  senaMonto: number | null
+  senaVenceAt: Date | null
+  senaPagadaAt: Date | null
+  mpPaymentId: string | null
+  reservaCodigo: string | null
   eliminadoAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -138,6 +152,12 @@ export type TurnoCountAggregateOutputType = {
   motivoReprogramacion: number
   origen: number
   modalidad: number
+  senaEstado: number
+  senaMonto: number
+  senaVenceAt: number
+  senaPagadaAt: number
+  mpPaymentId: number
+  reservaCodigo: number
   eliminadoAt: number
   createdAt: number
   updatedAt: number
@@ -158,6 +178,7 @@ export type TurnoAvgAggregateInputType = {
   duracionMinutos?: true
   numeroSesion?: true
   monto?: true
+  senaMonto?: true
 }
 
 export type TurnoSumAggregateInputType = {
@@ -173,6 +194,7 @@ export type TurnoSumAggregateInputType = {
   duracionMinutos?: true
   numeroSesion?: true
   monto?: true
+  senaMonto?: true
 }
 
 export type TurnoMinAggregateInputType = {
@@ -199,6 +221,12 @@ export type TurnoMinAggregateInputType = {
   motivoReprogramacion?: true
   origen?: true
   modalidad?: true
+  senaEstado?: true
+  senaMonto?: true
+  senaVenceAt?: true
+  senaPagadaAt?: true
+  mpPaymentId?: true
+  reservaCodigo?: true
   eliminadoAt?: true
   createdAt?: true
   updatedAt?: true
@@ -228,6 +256,12 @@ export type TurnoMaxAggregateInputType = {
   motivoReprogramacion?: true
   origen?: true
   modalidad?: true
+  senaEstado?: true
+  senaMonto?: true
+  senaVenceAt?: true
+  senaPagadaAt?: true
+  mpPaymentId?: true
+  reservaCodigo?: true
   eliminadoAt?: true
   createdAt?: true
   updatedAt?: true
@@ -257,6 +291,12 @@ export type TurnoCountAggregateInputType = {
   motivoReprogramacion?: true
   origen?: true
   modalidad?: true
+  senaEstado?: true
+  senaMonto?: true
+  senaVenceAt?: true
+  senaPagadaAt?: true
+  mpPaymentId?: true
+  reservaCodigo?: true
   eliminadoAt?: true
   createdAt?: true
   updatedAt?: true
@@ -373,6 +413,12 @@ export type TurnoGroupByOutputType = {
   motivoReprogramacion: string | null
   origen: $Enums.OrigenTurno
   modalidad: $Enums.ModalidadAtencion | null
+  senaEstado: $Enums.SenaEstado | null
+  senaMonto: number | null
+  senaVenceAt: Date | null
+  senaPagadaAt: Date | null
+  mpPaymentId: string | null
+  reservaCodigo: string | null
   eliminadoAt: Date | null
   createdAt: Date
   updatedAt: Date
@@ -425,6 +471,12 @@ export type TurnoWhereInput = {
   motivoReprogramacion?: Prisma.StringNullableFilter<"Turno"> | string | null
   origen?: Prisma.EnumOrigenTurnoFilter<"Turno"> | $Enums.OrigenTurno
   modalidad?: Prisma.EnumModalidadAtencionNullableFilter<"Turno"> | $Enums.ModalidadAtencion | null
+  senaEstado?: Prisma.EnumSenaEstadoNullableFilter<"Turno"> | $Enums.SenaEstado | null
+  senaMonto?: Prisma.IntNullableFilter<"Turno"> | number | null
+  senaVenceAt?: Prisma.DateTimeNullableFilter<"Turno"> | Date | string | null
+  senaPagadaAt?: Prisma.DateTimeNullableFilter<"Turno"> | Date | string | null
+  mpPaymentId?: Prisma.StringNullableFilter<"Turno"> | string | null
+  reservaCodigo?: Prisma.StringNullableFilter<"Turno"> | string | null
   eliminadoAt?: Prisma.DateTimeNullableFilter<"Turno"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Turno"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Turno"> | Date | string
@@ -463,6 +515,12 @@ export type TurnoOrderByWithRelationInput = {
   motivoReprogramacion?: Prisma.SortOrderInput | Prisma.SortOrder
   origen?: Prisma.SortOrder
   modalidad?: Prisma.SortOrderInput | Prisma.SortOrder
+  senaEstado?: Prisma.SortOrderInput | Prisma.SortOrder
+  senaMonto?: Prisma.SortOrderInput | Prisma.SortOrder
+  senaVenceAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  senaPagadaAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  mpPaymentId?: Prisma.SortOrderInput | Prisma.SortOrder
+  reservaCodigo?: Prisma.SortOrderInput | Prisma.SortOrder
   eliminadoAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -480,6 +538,7 @@ export type TurnoOrderByWithRelationInput = {
 
 export type TurnoWhereUniqueInput = Prisma.AtLeast<{
   id?: number
+  reservaCodigo?: string
   AND?: Prisma.TurnoWhereInput | Prisma.TurnoWhereInput[]
   OR?: Prisma.TurnoWhereInput[]
   NOT?: Prisma.TurnoWhereInput | Prisma.TurnoWhereInput[]
@@ -505,6 +564,11 @@ export type TurnoWhereUniqueInput = Prisma.AtLeast<{
   motivoReprogramacion?: Prisma.StringNullableFilter<"Turno"> | string | null
   origen?: Prisma.EnumOrigenTurnoFilter<"Turno"> | $Enums.OrigenTurno
   modalidad?: Prisma.EnumModalidadAtencionNullableFilter<"Turno"> | $Enums.ModalidadAtencion | null
+  senaEstado?: Prisma.EnumSenaEstadoNullableFilter<"Turno"> | $Enums.SenaEstado | null
+  senaMonto?: Prisma.IntNullableFilter<"Turno"> | number | null
+  senaVenceAt?: Prisma.DateTimeNullableFilter<"Turno"> | Date | string | null
+  senaPagadaAt?: Prisma.DateTimeNullableFilter<"Turno"> | Date | string | null
+  mpPaymentId?: Prisma.StringNullableFilter<"Turno"> | string | null
   eliminadoAt?: Prisma.DateTimeNullableFilter<"Turno"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Turno"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Turno"> | Date | string
@@ -517,7 +581,7 @@ export type TurnoWhereUniqueInput = Prisma.AtLeast<{
   serie?: Prisma.XOR<Prisma.SerieTurnoNullableScalarRelationFilter, Prisma.SerieTurnoWhereInput> | null
   evoluciones?: Prisma.EvolucionListRelationFilter
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappListRelationFilter
-}, "id">
+}, "id" | "reservaCodigo">
 
 export type TurnoOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -543,6 +607,12 @@ export type TurnoOrderByWithAggregationInput = {
   motivoReprogramacion?: Prisma.SortOrderInput | Prisma.SortOrder
   origen?: Prisma.SortOrder
   modalidad?: Prisma.SortOrderInput | Prisma.SortOrder
+  senaEstado?: Prisma.SortOrderInput | Prisma.SortOrder
+  senaMonto?: Prisma.SortOrderInput | Prisma.SortOrder
+  senaVenceAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  senaPagadaAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  mpPaymentId?: Prisma.SortOrderInput | Prisma.SortOrder
+  reservaCodigo?: Prisma.SortOrderInput | Prisma.SortOrder
   eliminadoAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -580,6 +650,12 @@ export type TurnoScalarWhereWithAggregatesInput = {
   motivoReprogramacion?: Prisma.StringNullableWithAggregatesFilter<"Turno"> | string | null
   origen?: Prisma.EnumOrigenTurnoWithAggregatesFilter<"Turno"> | $Enums.OrigenTurno
   modalidad?: Prisma.EnumModalidadAtencionNullableWithAggregatesFilter<"Turno"> | $Enums.ModalidadAtencion | null
+  senaEstado?: Prisma.EnumSenaEstadoNullableWithAggregatesFilter<"Turno"> | $Enums.SenaEstado | null
+  senaMonto?: Prisma.IntNullableWithAggregatesFilter<"Turno"> | number | null
+  senaVenceAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Turno"> | Date | string | null
+  senaPagadaAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Turno"> | Date | string | null
+  mpPaymentId?: Prisma.StringNullableWithAggregatesFilter<"Turno"> | string | null
+  reservaCodigo?: Prisma.StringNullableWithAggregatesFilter<"Turno"> | string | null
   eliminadoAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Turno"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Turno"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Turno"> | Date | string
@@ -601,6 +677,12 @@ export type TurnoCreateInput = {
   motivoReprogramacion?: string | null
   origen?: $Enums.OrigenTurno
   modalidad?: $Enums.ModalidadAtencion | null
+  senaEstado?: $Enums.SenaEstado | null
+  senaMonto?: number | null
+  senaVenceAt?: Date | string | null
+  senaPagadaAt?: Date | string | null
+  mpPaymentId?: string | null
+  reservaCodigo?: string | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -639,6 +721,12 @@ export type TurnoUncheckedCreateInput = {
   motivoReprogramacion?: string | null
   origen?: $Enums.OrigenTurno
   modalidad?: $Enums.ModalidadAtencion | null
+  senaEstado?: $Enums.SenaEstado | null
+  senaMonto?: number | null
+  senaVenceAt?: Date | string | null
+  senaPagadaAt?: Date | string | null
+  mpPaymentId?: string | null
+  reservaCodigo?: string | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -662,6 +750,12 @@ export type TurnoUpdateInput = {
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
   modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
+  senaEstado?: Prisma.NullableEnumSenaEstadoFieldUpdateOperationsInput | $Enums.SenaEstado | null
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  senaVenceAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  senaPagadaAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPaymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reservaCodigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -700,6 +794,12 @@ export type TurnoUncheckedUpdateInput = {
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
   modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
+  senaEstado?: Prisma.NullableEnumSenaEstadoFieldUpdateOperationsInput | $Enums.SenaEstado | null
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  senaVenceAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  senaPagadaAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPaymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reservaCodigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -731,6 +831,12 @@ export type TurnoCreateManyInput = {
   motivoReprogramacion?: string | null
   origen?: $Enums.OrigenTurno
   modalidad?: $Enums.ModalidadAtencion | null
+  senaEstado?: $Enums.SenaEstado | null
+  senaMonto?: number | null
+  senaVenceAt?: Date | string | null
+  senaPagadaAt?: Date | string | null
+  mpPaymentId?: string | null
+  reservaCodigo?: string | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -752,6 +858,12 @@ export type TurnoUpdateManyMutationInput = {
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
   modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
+  senaEstado?: Prisma.NullableEnumSenaEstadoFieldUpdateOperationsInput | $Enums.SenaEstado | null
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  senaVenceAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  senaPagadaAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPaymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reservaCodigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -781,6 +893,12 @@ export type TurnoUncheckedUpdateManyInput = {
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
   modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
+  senaEstado?: Prisma.NullableEnumSenaEstadoFieldUpdateOperationsInput | $Enums.SenaEstado | null
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  senaVenceAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  senaPagadaAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPaymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reservaCodigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -826,6 +944,12 @@ export type TurnoCountOrderByAggregateInput = {
   motivoReprogramacion?: Prisma.SortOrder
   origen?: Prisma.SortOrder
   modalidad?: Prisma.SortOrder
+  senaEstado?: Prisma.SortOrder
+  senaMonto?: Prisma.SortOrder
+  senaVenceAt?: Prisma.SortOrder
+  senaPagadaAt?: Prisma.SortOrder
+  mpPaymentId?: Prisma.SortOrder
+  reservaCodigo?: Prisma.SortOrder
   eliminadoAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -844,6 +968,7 @@ export type TurnoAvgOrderByAggregateInput = {
   duracionMinutos?: Prisma.SortOrder
   numeroSesion?: Prisma.SortOrder
   monto?: Prisma.SortOrder
+  senaMonto?: Prisma.SortOrder
 }
 
 export type TurnoMaxOrderByAggregateInput = {
@@ -870,6 +995,12 @@ export type TurnoMaxOrderByAggregateInput = {
   motivoReprogramacion?: Prisma.SortOrder
   origen?: Prisma.SortOrder
   modalidad?: Prisma.SortOrder
+  senaEstado?: Prisma.SortOrder
+  senaMonto?: Prisma.SortOrder
+  senaVenceAt?: Prisma.SortOrder
+  senaPagadaAt?: Prisma.SortOrder
+  mpPaymentId?: Prisma.SortOrder
+  reservaCodigo?: Prisma.SortOrder
   eliminadoAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -899,6 +1030,12 @@ export type TurnoMinOrderByAggregateInput = {
   motivoReprogramacion?: Prisma.SortOrder
   origen?: Prisma.SortOrder
   modalidad?: Prisma.SortOrder
+  senaEstado?: Prisma.SortOrder
+  senaMonto?: Prisma.SortOrder
+  senaVenceAt?: Prisma.SortOrder
+  senaPagadaAt?: Prisma.SortOrder
+  mpPaymentId?: Prisma.SortOrder
+  reservaCodigo?: Prisma.SortOrder
   eliminadoAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -917,6 +1054,7 @@ export type TurnoSumOrderByAggregateInput = {
   duracionMinutos?: Prisma.SortOrder
   numeroSesion?: Prisma.SortOrder
   monto?: Prisma.SortOrder
+  senaMonto?: Prisma.SortOrder
 }
 
 export type TurnoNullableScalarRelationFilter = {
@@ -1159,6 +1297,10 @@ export type NullableEnumModalidadAtencionFieldUpdateOperationsInput = {
   set?: $Enums.ModalidadAtencion | null
 }
 
+export type NullableEnumSenaEstadoFieldUpdateOperationsInput = {
+  set?: $Enums.SenaEstado | null
+}
+
 export type TurnoCreateNestedManyWithoutSerieInput = {
   create?: Prisma.XOR<Prisma.TurnoCreateWithoutSerieInput, Prisma.TurnoUncheckedCreateWithoutSerieInput> | Prisma.TurnoCreateWithoutSerieInput[] | Prisma.TurnoUncheckedCreateWithoutSerieInput[]
   connectOrCreate?: Prisma.TurnoCreateOrConnectWithoutSerieInput | Prisma.TurnoCreateOrConnectWithoutSerieInput[]
@@ -1289,6 +1431,12 @@ export type TurnoCreateWithoutConsultorioInput = {
   motivoReprogramacion?: string | null
   origen?: $Enums.OrigenTurno
   modalidad?: $Enums.ModalidadAtencion | null
+  senaEstado?: $Enums.SenaEstado | null
+  senaMonto?: number | null
+  senaVenceAt?: Date | string | null
+  senaPagadaAt?: Date | string | null
+  mpPaymentId?: string | null
+  reservaCodigo?: string | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1325,6 +1473,12 @@ export type TurnoUncheckedCreateWithoutConsultorioInput = {
   motivoReprogramacion?: string | null
   origen?: $Enums.OrigenTurno
   modalidad?: $Enums.ModalidadAtencion | null
+  senaEstado?: $Enums.SenaEstado | null
+  senaMonto?: number | null
+  senaVenceAt?: Date | string | null
+  senaPagadaAt?: Date | string | null
+  mpPaymentId?: string | null
+  reservaCodigo?: string | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1385,6 +1539,12 @@ export type TurnoScalarWhereInput = {
   motivoReprogramacion?: Prisma.StringNullableFilter<"Turno"> | string | null
   origen?: Prisma.EnumOrigenTurnoFilter<"Turno"> | $Enums.OrigenTurno
   modalidad?: Prisma.EnumModalidadAtencionNullableFilter<"Turno"> | $Enums.ModalidadAtencion | null
+  senaEstado?: Prisma.EnumSenaEstadoNullableFilter<"Turno"> | $Enums.SenaEstado | null
+  senaMonto?: Prisma.IntNullableFilter<"Turno"> | number | null
+  senaVenceAt?: Prisma.DateTimeNullableFilter<"Turno"> | Date | string | null
+  senaPagadaAt?: Prisma.DateTimeNullableFilter<"Turno"> | Date | string | null
+  mpPaymentId?: Prisma.StringNullableFilter<"Turno"> | string | null
+  reservaCodigo?: Prisma.StringNullableFilter<"Turno"> | string | null
   eliminadoAt?: Prisma.DateTimeNullableFilter<"Turno"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Turno"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Turno"> | Date | string
@@ -1406,6 +1566,12 @@ export type TurnoCreateWithoutPacienteInput = {
   motivoReprogramacion?: string | null
   origen?: $Enums.OrigenTurno
   modalidad?: $Enums.ModalidadAtencion | null
+  senaEstado?: $Enums.SenaEstado | null
+  senaMonto?: number | null
+  senaVenceAt?: Date | string | null
+  senaPagadaAt?: Date | string | null
+  mpPaymentId?: string | null
+  reservaCodigo?: string | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1442,6 +1608,12 @@ export type TurnoUncheckedCreateWithoutPacienteInput = {
   motivoReprogramacion?: string | null
   origen?: $Enums.OrigenTurno
   modalidad?: $Enums.ModalidadAtencion | null
+  senaEstado?: $Enums.SenaEstado | null
+  senaMonto?: number | null
+  senaVenceAt?: Date | string | null
+  senaPagadaAt?: Date | string | null
+  mpPaymentId?: string | null
+  reservaCodigo?: string | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1491,6 +1663,12 @@ export type TurnoCreateWithoutProfesionalInput = {
   motivoReprogramacion?: string | null
   origen?: $Enums.OrigenTurno
   modalidad?: $Enums.ModalidadAtencion | null
+  senaEstado?: $Enums.SenaEstado | null
+  senaMonto?: number | null
+  senaVenceAt?: Date | string | null
+  senaPagadaAt?: Date | string | null
+  mpPaymentId?: string | null
+  reservaCodigo?: string | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1527,6 +1705,12 @@ export type TurnoUncheckedCreateWithoutProfesionalInput = {
   motivoReprogramacion?: string | null
   origen?: $Enums.OrigenTurno
   modalidad?: $Enums.ModalidadAtencion | null
+  senaEstado?: $Enums.SenaEstado | null
+  senaMonto?: number | null
+  senaVenceAt?: Date | string | null
+  senaPagadaAt?: Date | string | null
+  mpPaymentId?: string | null
+  reservaCodigo?: string | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1576,6 +1760,12 @@ export type TurnoCreateWithoutEspecialidadInput = {
   motivoReprogramacion?: string | null
   origen?: $Enums.OrigenTurno
   modalidad?: $Enums.ModalidadAtencion | null
+  senaEstado?: $Enums.SenaEstado | null
+  senaMonto?: number | null
+  senaVenceAt?: Date | string | null
+  senaPagadaAt?: Date | string | null
+  mpPaymentId?: string | null
+  reservaCodigo?: string | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1612,6 +1802,12 @@ export type TurnoUncheckedCreateWithoutEspecialidadInput = {
   motivoReprogramacion?: string | null
   origen?: $Enums.OrigenTurno
   modalidad?: $Enums.ModalidadAtencion | null
+  senaEstado?: $Enums.SenaEstado | null
+  senaMonto?: number | null
+  senaVenceAt?: Date | string | null
+  senaPagadaAt?: Date | string | null
+  mpPaymentId?: string | null
+  reservaCodigo?: string | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1661,6 +1857,12 @@ export type TurnoCreateWithoutObraSocialInput = {
   motivoReprogramacion?: string | null
   origen?: $Enums.OrigenTurno
   modalidad?: $Enums.ModalidadAtencion | null
+  senaEstado?: $Enums.SenaEstado | null
+  senaMonto?: number | null
+  senaVenceAt?: Date | string | null
+  senaPagadaAt?: Date | string | null
+  mpPaymentId?: string | null
+  reservaCodigo?: string | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1697,6 +1899,12 @@ export type TurnoUncheckedCreateWithoutObraSocialInput = {
   motivoReprogramacion?: string | null
   origen?: $Enums.OrigenTurno
   modalidad?: $Enums.ModalidadAtencion | null
+  senaEstado?: $Enums.SenaEstado | null
+  senaMonto?: number | null
+  senaVenceAt?: Date | string | null
+  senaPagadaAt?: Date | string | null
+  mpPaymentId?: string | null
+  reservaCodigo?: string | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1746,6 +1954,12 @@ export type TurnoCreateWithoutSerieInput = {
   motivoReprogramacion?: string | null
   origen?: $Enums.OrigenTurno
   modalidad?: $Enums.ModalidadAtencion | null
+  senaEstado?: $Enums.SenaEstado | null
+  senaMonto?: number | null
+  senaVenceAt?: Date | string | null
+  senaPagadaAt?: Date | string | null
+  mpPaymentId?: string | null
+  reservaCodigo?: string | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1782,6 +1996,12 @@ export type TurnoUncheckedCreateWithoutSerieInput = {
   motivoReprogramacion?: string | null
   origen?: $Enums.OrigenTurno
   modalidad?: $Enums.ModalidadAtencion | null
+  senaEstado?: $Enums.SenaEstado | null
+  senaMonto?: number | null
+  senaVenceAt?: Date | string | null
+  senaPagadaAt?: Date | string | null
+  mpPaymentId?: string | null
+  reservaCodigo?: string | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1831,6 +2051,12 @@ export type TurnoCreateWithoutEvolucionesInput = {
   motivoReprogramacion?: string | null
   origen?: $Enums.OrigenTurno
   modalidad?: $Enums.ModalidadAtencion | null
+  senaEstado?: $Enums.SenaEstado | null
+  senaMonto?: number | null
+  senaVenceAt?: Date | string | null
+  senaPagadaAt?: Date | string | null
+  mpPaymentId?: string | null
+  reservaCodigo?: string | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1868,6 +2094,12 @@ export type TurnoUncheckedCreateWithoutEvolucionesInput = {
   motivoReprogramacion?: string | null
   origen?: $Enums.OrigenTurno
   modalidad?: $Enums.ModalidadAtencion | null
+  senaEstado?: $Enums.SenaEstado | null
+  senaMonto?: number | null
+  senaVenceAt?: Date | string | null
+  senaPagadaAt?: Date | string | null
+  mpPaymentId?: string | null
+  reservaCodigo?: string | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1906,6 +2138,12 @@ export type TurnoUpdateWithoutEvolucionesInput = {
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
   modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
+  senaEstado?: Prisma.NullableEnumSenaEstadoFieldUpdateOperationsInput | $Enums.SenaEstado | null
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  senaVenceAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  senaPagadaAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPaymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reservaCodigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1943,6 +2181,12 @@ export type TurnoUncheckedUpdateWithoutEvolucionesInput = {
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
   modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
+  senaEstado?: Prisma.NullableEnumSenaEstadoFieldUpdateOperationsInput | $Enums.SenaEstado | null
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  senaVenceAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  senaPagadaAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPaymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reservaCodigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1965,6 +2209,12 @@ export type TurnoCreateWithoutGrupoInput = {
   motivoReprogramacion?: string | null
   origen?: $Enums.OrigenTurno
   modalidad?: $Enums.ModalidadAtencion | null
+  senaEstado?: $Enums.SenaEstado | null
+  senaMonto?: number | null
+  senaVenceAt?: Date | string | null
+  senaPagadaAt?: Date | string | null
+  mpPaymentId?: string | null
+  reservaCodigo?: string | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2001,6 +2251,12 @@ export type TurnoUncheckedCreateWithoutGrupoInput = {
   motivoReprogramacion?: string | null
   origen?: $Enums.OrigenTurno
   modalidad?: $Enums.ModalidadAtencion | null
+  senaEstado?: $Enums.SenaEstado | null
+  senaMonto?: number | null
+  senaVenceAt?: Date | string | null
+  senaPagadaAt?: Date | string | null
+  mpPaymentId?: string | null
+  reservaCodigo?: string | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2050,6 +2306,12 @@ export type TurnoCreateWithoutNotificacionesWhatsappInput = {
   motivoReprogramacion?: string | null
   origen?: $Enums.OrigenTurno
   modalidad?: $Enums.ModalidadAtencion | null
+  senaEstado?: $Enums.SenaEstado | null
+  senaMonto?: number | null
+  senaVenceAt?: Date | string | null
+  senaPagadaAt?: Date | string | null
+  mpPaymentId?: string | null
+  reservaCodigo?: string | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2087,6 +2349,12 @@ export type TurnoUncheckedCreateWithoutNotificacionesWhatsappInput = {
   motivoReprogramacion?: string | null
   origen?: $Enums.OrigenTurno
   modalidad?: $Enums.ModalidadAtencion | null
+  senaEstado?: $Enums.SenaEstado | null
+  senaMonto?: number | null
+  senaVenceAt?: Date | string | null
+  senaPagadaAt?: Date | string | null
+  mpPaymentId?: string | null
+  reservaCodigo?: string | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2125,6 +2393,12 @@ export type TurnoUpdateWithoutNotificacionesWhatsappInput = {
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
   modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
+  senaEstado?: Prisma.NullableEnumSenaEstadoFieldUpdateOperationsInput | $Enums.SenaEstado | null
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  senaVenceAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  senaPagadaAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPaymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reservaCodigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2162,6 +2436,12 @@ export type TurnoUncheckedUpdateWithoutNotificacionesWhatsappInput = {
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
   modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
+  senaEstado?: Prisma.NullableEnumSenaEstadoFieldUpdateOperationsInput | $Enums.SenaEstado | null
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  senaVenceAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  senaPagadaAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPaymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reservaCodigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2191,6 +2471,12 @@ export type TurnoCreateManyConsultorioInput = {
   motivoReprogramacion?: string | null
   origen?: $Enums.OrigenTurno
   modalidad?: $Enums.ModalidadAtencion | null
+  senaEstado?: $Enums.SenaEstado | null
+  senaMonto?: number | null
+  senaVenceAt?: Date | string | null
+  senaPagadaAt?: Date | string | null
+  mpPaymentId?: string | null
+  reservaCodigo?: string | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2212,6 +2498,12 @@ export type TurnoUpdateWithoutConsultorioInput = {
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
   modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
+  senaEstado?: Prisma.NullableEnumSenaEstadoFieldUpdateOperationsInput | $Enums.SenaEstado | null
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  senaVenceAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  senaPagadaAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPaymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reservaCodigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2248,6 +2540,12 @@ export type TurnoUncheckedUpdateWithoutConsultorioInput = {
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
   modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
+  senaEstado?: Prisma.NullableEnumSenaEstadoFieldUpdateOperationsInput | $Enums.SenaEstado | null
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  senaVenceAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  senaPagadaAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPaymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reservaCodigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2278,6 +2576,12 @@ export type TurnoUncheckedUpdateManyWithoutConsultorioInput = {
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
   modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
+  senaEstado?: Prisma.NullableEnumSenaEstadoFieldUpdateOperationsInput | $Enums.SenaEstado | null
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  senaVenceAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  senaPagadaAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPaymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reservaCodigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2306,6 +2610,12 @@ export type TurnoCreateManyPacienteInput = {
   motivoReprogramacion?: string | null
   origen?: $Enums.OrigenTurno
   modalidad?: $Enums.ModalidadAtencion | null
+  senaEstado?: $Enums.SenaEstado | null
+  senaMonto?: number | null
+  senaVenceAt?: Date | string | null
+  senaPagadaAt?: Date | string | null
+  mpPaymentId?: string | null
+  reservaCodigo?: string | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2327,6 +2637,12 @@ export type TurnoUpdateWithoutPacienteInput = {
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
   modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
+  senaEstado?: Prisma.NullableEnumSenaEstadoFieldUpdateOperationsInput | $Enums.SenaEstado | null
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  senaVenceAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  senaPagadaAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPaymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reservaCodigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2363,6 +2679,12 @@ export type TurnoUncheckedUpdateWithoutPacienteInput = {
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
   modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
+  senaEstado?: Prisma.NullableEnumSenaEstadoFieldUpdateOperationsInput | $Enums.SenaEstado | null
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  senaVenceAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  senaPagadaAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPaymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reservaCodigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2393,6 +2715,12 @@ export type TurnoUncheckedUpdateManyWithoutPacienteInput = {
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
   modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
+  senaEstado?: Prisma.NullableEnumSenaEstadoFieldUpdateOperationsInput | $Enums.SenaEstado | null
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  senaVenceAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  senaPagadaAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPaymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reservaCodigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2421,6 +2749,12 @@ export type TurnoCreateManyProfesionalInput = {
   motivoReprogramacion?: string | null
   origen?: $Enums.OrigenTurno
   modalidad?: $Enums.ModalidadAtencion | null
+  senaEstado?: $Enums.SenaEstado | null
+  senaMonto?: number | null
+  senaVenceAt?: Date | string | null
+  senaPagadaAt?: Date | string | null
+  mpPaymentId?: string | null
+  reservaCodigo?: string | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2442,6 +2776,12 @@ export type TurnoUpdateWithoutProfesionalInput = {
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
   modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
+  senaEstado?: Prisma.NullableEnumSenaEstadoFieldUpdateOperationsInput | $Enums.SenaEstado | null
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  senaVenceAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  senaPagadaAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPaymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reservaCodigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2478,6 +2818,12 @@ export type TurnoUncheckedUpdateWithoutProfesionalInput = {
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
   modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
+  senaEstado?: Prisma.NullableEnumSenaEstadoFieldUpdateOperationsInput | $Enums.SenaEstado | null
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  senaVenceAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  senaPagadaAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPaymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reservaCodigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2508,6 +2854,12 @@ export type TurnoUncheckedUpdateManyWithoutProfesionalInput = {
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
   modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
+  senaEstado?: Prisma.NullableEnumSenaEstadoFieldUpdateOperationsInput | $Enums.SenaEstado | null
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  senaVenceAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  senaPagadaAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPaymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reservaCodigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2536,6 +2888,12 @@ export type TurnoCreateManyEspecialidadInput = {
   motivoReprogramacion?: string | null
   origen?: $Enums.OrigenTurno
   modalidad?: $Enums.ModalidadAtencion | null
+  senaEstado?: $Enums.SenaEstado | null
+  senaMonto?: number | null
+  senaVenceAt?: Date | string | null
+  senaPagadaAt?: Date | string | null
+  mpPaymentId?: string | null
+  reservaCodigo?: string | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2557,6 +2915,12 @@ export type TurnoUpdateWithoutEspecialidadInput = {
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
   modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
+  senaEstado?: Prisma.NullableEnumSenaEstadoFieldUpdateOperationsInput | $Enums.SenaEstado | null
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  senaVenceAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  senaPagadaAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPaymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reservaCodigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2593,6 +2957,12 @@ export type TurnoUncheckedUpdateWithoutEspecialidadInput = {
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
   modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
+  senaEstado?: Prisma.NullableEnumSenaEstadoFieldUpdateOperationsInput | $Enums.SenaEstado | null
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  senaVenceAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  senaPagadaAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPaymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reservaCodigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2623,6 +2993,12 @@ export type TurnoUncheckedUpdateManyWithoutEspecialidadInput = {
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
   modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
+  senaEstado?: Prisma.NullableEnumSenaEstadoFieldUpdateOperationsInput | $Enums.SenaEstado | null
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  senaVenceAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  senaPagadaAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPaymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reservaCodigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2651,6 +3027,12 @@ export type TurnoCreateManyObraSocialInput = {
   motivoReprogramacion?: string | null
   origen?: $Enums.OrigenTurno
   modalidad?: $Enums.ModalidadAtencion | null
+  senaEstado?: $Enums.SenaEstado | null
+  senaMonto?: number | null
+  senaVenceAt?: Date | string | null
+  senaPagadaAt?: Date | string | null
+  mpPaymentId?: string | null
+  reservaCodigo?: string | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2672,6 +3054,12 @@ export type TurnoUpdateWithoutObraSocialInput = {
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
   modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
+  senaEstado?: Prisma.NullableEnumSenaEstadoFieldUpdateOperationsInput | $Enums.SenaEstado | null
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  senaVenceAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  senaPagadaAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPaymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reservaCodigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2708,6 +3096,12 @@ export type TurnoUncheckedUpdateWithoutObraSocialInput = {
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
   modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
+  senaEstado?: Prisma.NullableEnumSenaEstadoFieldUpdateOperationsInput | $Enums.SenaEstado | null
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  senaVenceAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  senaPagadaAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPaymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reservaCodigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2738,6 +3132,12 @@ export type TurnoUncheckedUpdateManyWithoutObraSocialInput = {
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
   modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
+  senaEstado?: Prisma.NullableEnumSenaEstadoFieldUpdateOperationsInput | $Enums.SenaEstado | null
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  senaVenceAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  senaPagadaAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPaymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reservaCodigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2766,6 +3166,12 @@ export type TurnoCreateManySerieInput = {
   motivoReprogramacion?: string | null
   origen?: $Enums.OrigenTurno
   modalidad?: $Enums.ModalidadAtencion | null
+  senaEstado?: $Enums.SenaEstado | null
+  senaMonto?: number | null
+  senaVenceAt?: Date | string | null
+  senaPagadaAt?: Date | string | null
+  mpPaymentId?: string | null
+  reservaCodigo?: string | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2787,6 +3193,12 @@ export type TurnoUpdateWithoutSerieInput = {
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
   modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
+  senaEstado?: Prisma.NullableEnumSenaEstadoFieldUpdateOperationsInput | $Enums.SenaEstado | null
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  senaVenceAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  senaPagadaAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPaymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reservaCodigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2823,6 +3235,12 @@ export type TurnoUncheckedUpdateWithoutSerieInput = {
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
   modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
+  senaEstado?: Prisma.NullableEnumSenaEstadoFieldUpdateOperationsInput | $Enums.SenaEstado | null
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  senaVenceAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  senaPagadaAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPaymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reservaCodigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2853,6 +3271,12 @@ export type TurnoUncheckedUpdateManyWithoutSerieInput = {
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
   modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
+  senaEstado?: Prisma.NullableEnumSenaEstadoFieldUpdateOperationsInput | $Enums.SenaEstado | null
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  senaVenceAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  senaPagadaAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPaymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reservaCodigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2881,6 +3305,12 @@ export type TurnoCreateManyGrupoInput = {
   motivoReprogramacion?: string | null
   origen?: $Enums.OrigenTurno
   modalidad?: $Enums.ModalidadAtencion | null
+  senaEstado?: $Enums.SenaEstado | null
+  senaMonto?: number | null
+  senaVenceAt?: Date | string | null
+  senaPagadaAt?: Date | string | null
+  mpPaymentId?: string | null
+  reservaCodigo?: string | null
   eliminadoAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2902,6 +3332,12 @@ export type TurnoUpdateWithoutGrupoInput = {
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
   modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
+  senaEstado?: Prisma.NullableEnumSenaEstadoFieldUpdateOperationsInput | $Enums.SenaEstado | null
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  senaVenceAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  senaPagadaAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPaymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reservaCodigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2938,6 +3374,12 @@ export type TurnoUncheckedUpdateWithoutGrupoInput = {
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
   modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
+  senaEstado?: Prisma.NullableEnumSenaEstadoFieldUpdateOperationsInput | $Enums.SenaEstado | null
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  senaVenceAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  senaPagadaAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPaymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reservaCodigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2968,6 +3410,12 @@ export type TurnoUncheckedUpdateManyWithoutGrupoInput = {
   motivoReprogramacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origen?: Prisma.EnumOrigenTurnoFieldUpdateOperationsInput | $Enums.OrigenTurno
   modalidad?: Prisma.NullableEnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion | null
+  senaEstado?: Prisma.NullableEnumSenaEstadoFieldUpdateOperationsInput | $Enums.SenaEstado | null
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  senaVenceAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  senaPagadaAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPaymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reservaCodigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eliminadoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3037,6 +3485,12 @@ export type TurnoSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   motivoReprogramacion?: boolean
   origen?: boolean
   modalidad?: boolean
+  senaEstado?: boolean
+  senaMonto?: boolean
+  senaVenceAt?: boolean
+  senaPagadaAt?: boolean
+  mpPaymentId?: boolean
+  reservaCodigo?: boolean
   eliminadoAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -3078,12 +3532,18 @@ export type TurnoSelectScalar = {
   motivoReprogramacion?: boolean
   origen?: boolean
   modalidad?: boolean
+  senaEstado?: boolean
+  senaMonto?: boolean
+  senaVenceAt?: boolean
+  senaPagadaAt?: boolean
+  mpPaymentId?: boolean
+  reservaCodigo?: boolean
   eliminadoAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type TurnoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "consultorioId" | "pacienteId" | "profesionalId" | "especialidadId" | "obraSocialId" | "grupoId" | "serieId" | "ordenEnSerie" | "inicio" | "duracionMinutos" | "numeroSesion" | "esSesionConsulta" | "inicioModulo" | "monto" | "notas" | "estado" | "inicioAtencion" | "finAtencion" | "canceladoAt" | "motivoReprogramacion" | "origen" | "modalidad" | "eliminadoAt" | "createdAt" | "updatedAt", ExtArgs["result"]["turno"]>
+export type TurnoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "consultorioId" | "pacienteId" | "profesionalId" | "especialidadId" | "obraSocialId" | "grupoId" | "serieId" | "ordenEnSerie" | "inicio" | "duracionMinutos" | "numeroSesion" | "esSesionConsulta" | "inicioModulo" | "monto" | "notas" | "estado" | "inicioAtencion" | "finAtencion" | "canceladoAt" | "motivoReprogramacion" | "origen" | "modalidad" | "senaEstado" | "senaMonto" | "senaVenceAt" | "senaPagadaAt" | "mpPaymentId" | "reservaCodigo" | "eliminadoAt" | "createdAt" | "updatedAt", ExtArgs["result"]["turno"]>
 export type TurnoInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   consultorio?: boolean | Prisma.ConsultorioDefaultArgs<ExtArgs>
   paciente?: boolean | Prisma.PacienteDefaultArgs<ExtArgs>
@@ -3134,6 +3594,12 @@ export type $TurnoPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     motivoReprogramacion: string | null
     origen: $Enums.OrigenTurno
     modalidad: $Enums.ModalidadAtencion | null
+    senaEstado: $Enums.SenaEstado | null
+    senaMonto: number | null
+    senaVenceAt: Date | null
+    senaPagadaAt: Date | null
+    mpPaymentId: string | null
+    reservaCodigo: string | null
     eliminadoAt: Date | null
     createdAt: Date
     updatedAt: Date
@@ -3538,6 +4004,12 @@ export interface TurnoFieldRefs {
   readonly motivoReprogramacion: Prisma.FieldRef<"Turno", 'String'>
   readonly origen: Prisma.FieldRef<"Turno", 'OrigenTurno'>
   readonly modalidad: Prisma.FieldRef<"Turno", 'ModalidadAtencion'>
+  readonly senaEstado: Prisma.FieldRef<"Turno", 'SenaEstado'>
+  readonly senaMonto: Prisma.FieldRef<"Turno", 'Int'>
+  readonly senaVenceAt: Prisma.FieldRef<"Turno", 'DateTime'>
+  readonly senaPagadaAt: Prisma.FieldRef<"Turno", 'DateTime'>
+  readonly mpPaymentId: Prisma.FieldRef<"Turno", 'String'>
+  readonly reservaCodigo: Prisma.FieldRef<"Turno", 'String'>
   readonly eliminadoAt: Prisma.FieldRef<"Turno", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Turno", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Turno", 'DateTime'>

@@ -145,3 +145,12 @@ export const OrigenTurno = {
 } as const
 
 export type OrigenTurno = (typeof OrigenTurno)[keyof typeof OrigenTurno]
+
+
+export const SenaEstado = {
+  PENDIENTE: 'PENDIENTE',
+  PAGADA: 'PAGADA',
+  VENCIDA: 'VENCIDA'
+} as const
+
+export type SenaEstado = (typeof SenaEstado)[keyof typeof SenaEstado]

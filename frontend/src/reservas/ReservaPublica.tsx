@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import * as api from '../services/api'
-import type { ReservaCreada, ReservaPublicaInfo, SlotReserva } from '../services/api'
+import type { EstadoReserva, ReservaCreada, ReservaPublicaInfo, SlotReserva } from '../services/api'
 import '../App.css'
 import './ReservaPublica.css'
 
@@ -65,6 +65,15 @@ function iniciales(nombre: string) {
   return nombre.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0]).join('').toUpperCase()
 }
 
+function pesos(monto: number) {
+  return new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 }).format(monto)
+}
+
+// Vuelta de Mercado Pago: /reservar/:slug?reserva=<codigo>&payment_id=...
+const PARAMS = new URLSearchParams(window.location.search)
+const CODIGO_RETORNO = PARAMS.get('reserva')
+const PAGO_RETORNO = PARAMS.get('payment_id') ?? PARAMS.get('collection_id')
+
 function errorDe(e: unknown, fallback: string) {
   return e instanceof Error && e.message.trim() ? e.message : fallback
 }
@@ -87,6 +96,7 @@ export default function ReservaPublica({ slug }: { slug: string }) {
   const [error, setError] = useState<string | null>(null)
   const [reserva, setReserva] = useState<ReservaCreada | null>(null)
   const [recarga, setRecarga] = useState(0)
+  const [retorno, setRetorno] = useState<EstadoReserva | null>(null)
 
   // Claro por defecto (como Turnito); el paciente puede pasar a oscuro y se
   // recuerda en ese dispositivo. Independiente del tema de la app interna.
@@ -132,6 +142,26 @@ export default function ReservaPublica({ slug }: { slug: string }) {
       })
       .catch((e) => setNoDisponible(errorDe(e, 'Esta página de reservas no está disponible.')))
       .finally(() => setCargando(false))
+  }, [slug])
+
+  // Al volver de pagar: consultar el estado; si el pago todavía no se acreditó,
+  // reintentar unos segundos (el aviso de Mercado Pago puede demorar).
+  useEffect(() => {
+    if (!CODIGO_RETORNO) return
+    let cancelado = false
+    let intentos = 0
+    const consultar = () => {
+      api.getEstadoReserva(slug, CODIGO_RETORNO, PAGO_RETORNO)
+        .then((r) => {
+          if (cancelado) return
+          setRetorno(r)
+          if (r.estado === 'PENDIENTE_PAGO' && PAGO_RETORNO && ++intentos < 10) setTimeout(consultar, 3000)
+        })
+        .catch(() => undefined)
+    }
+    consultar()
+    window.history.replaceState(null, '', window.location.pathname)
+    return () => { cancelado = true }
   }, [slug])
 
   const profesionalesDeEspecialidad = useMemo(
@@ -228,6 +258,11 @@ export default function ReservaPublica({ slug }: { slug: string }) {
       } catch {
         // Sin localStorage (modo privado): no recordar, nada más.
       }
+      // Con seña: ir a pagar a Mercado Pago (vuelve a esta página con ?reserva=).
+      if (creada.pago) {
+        window.location.href = creada.pago.url
+        return
+      }
       setReserva(creada)
     } catch (e) {
       const mensaje = errorDe(e, 'No pudimos registrar la reserva.')
@@ -259,7 +294,7 @@ export default function ReservaPublica({ slug }: { slug: string }) {
         <div><dt>Duración</dt><dd>{c.duracionTurnoMinutos} min</dd></div>
       </dl>
       <button type="button" className="primary-button rp-next" disabled={!puedeContinuar || enviando} onClick={avanzar}>
-        {paso === 4 ? (enviando ? 'Confirmando…' : 'Confirmar reserva') : 'Continuar'}
+        {paso === 4 ? (enviando ? 'Confirmando…' : c.senaMonto ? `Pagar seña de ${pesos(c.senaMonto)}` : 'Confirmar reserva') : 'Continuar'}
       </button>
       {paso === 4 && !enviando ? <p className="rp-pending">Todavía no confirmaste la reserva</p> : null}
     </aside>
@@ -279,7 +314,44 @@ export default function ReservaPublica({ slug }: { slug: string }) {
         {botonTema}
       </header>
 
-      {reserva ? (
+      {retorno ? (
+        <section className="rp-card rp-success">
+          {retorno.estado === 'CONFIRMADA' ? (
+            <>
+              <div className="rp-check" aria-hidden="true">
+                <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" /><path d="M15 27l7 7 15-16" /></svg>
+              </div>
+              <h2>¡Listo, tu turno está reservado!</h2>
+              <p className="rp-muted">
+                {retorno.senaMonto ? `Recibimos tu seña de ${pesos(retorno.senaMonto)}. ` : ''}Si necesitás cambiarlo, comunicate con el consultorio{c.telefono ? ` al ${c.telefono}` : ''}.
+              </p>
+            </>
+          ) : retorno.estado === 'PENDIENTE_PAGO' ? (
+            <>
+              <h2>Estamos esperando la confirmación del pago</h2>
+              <p className="rp-muted">
+                Si ya pagaste, en unos instantes se confirma solo. Si no completaste el pago, el horario se libera a los {c.senaMinutos} minutos.
+              </p>
+            </>
+          ) : (
+            <>
+              <h2>{retorno.estado === 'VENCIDA' ? 'La reserva venció' : 'La reserva fue cancelada'}</h2>
+              <p className="rp-muted">
+                {retorno.estado === 'VENCIDA' ? 'No recibimos el pago de la seña a tiempo y el horario se liberó. ' : ''}Podés reservar un nuevo turno.
+              </p>
+            </>
+          )}
+          <div className="rp-success-box">
+            <strong>{fechaLarga(retorno.fecha, true)} · {retorno.hora} hs</strong>
+            <span>{retorno.especialidad} con {retorno.profesional}</span>
+          </div>
+          {retorno.estado !== 'CONFIRMADA' && retorno.estado !== 'PENDIENTE_PAGO' ? (
+            <button type="button" className="secondary-button" onClick={() => { setRetorno(null); setPaso(1); setSlot(null); setRecarga((n) => n + 1) }}>
+              Reservar otro turno
+            </button>
+          ) : null}
+        </section>
+      ) : reserva ? (
         <section className="rp-card rp-success">
           <div className="rp-check" aria-hidden="true">
             <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" /><path d="M15 27l7 7 15-16" /></svg>
@@ -461,6 +533,11 @@ export default function ReservaPublica({ slug }: { slug: string }) {
                     <div><dt>Email</dt><dd>{datos.email}</dd></div>
                     {datos.nota ? <div><dt>Nota</dt><dd>{datos.nota}</dd></div> : null}
                   </dl>
+                  {c.senaMonto ? (
+                    <p className="rp-note">
+                      Para confirmar el turno se cobra una seña de <b>{pesos(c.senaMonto)}</b> con Mercado Pago. El horario queda reservado {c.senaMinutos} minutos mientras pagás.
+                    </p>
+                  ) : null}
                 </>
               ) : null}
 

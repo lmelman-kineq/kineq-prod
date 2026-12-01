@@ -423,7 +423,8 @@ export const ModelName = {
   FichaSeccionEstado: 'FichaSeccionEstado',
   NotificacionWhatsapp: 'NotificacionWhatsapp',
   DisponibilidadHoraria: 'DisponibilidadHoraria',
-  FechaBloqueada: 'FechaBloqueada'
+  FechaBloqueada: 'FechaBloqueada',
+  MercadoPagoCuenta: 'MercadoPagoCuenta'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -439,7 +440,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "consultorio" | "usuario" | "paciente" | "profesional" | "especialidad" | "consultorioEspecialidadOculta" | "profesionalEspecialidad" | "obraSocial" | "consultorioObraSocialOculta" | "turno" | "serieTurno" | "evolucion" | "evolucionImagen" | "grupoEvolucion" | "plantillaEvolucion" | "fichaInicial" | "fichaAlertaCampo" | "catalogoClinicoItem" | "fichaAntecedente" | "fichaAlergia" | "fichaMedicacion" | "fichaEstudioComplementario" | "estudioArchivo" | "fichaSeccionEstado" | "notificacionWhatsapp" | "disponibilidadHoraria" | "fechaBloqueada"
+    modelProps: "consultorio" | "usuario" | "paciente" | "profesional" | "especialidad" | "consultorioEspecialidadOculta" | "profesionalEspecialidad" | "obraSocial" | "consultorioObraSocialOculta" | "turno" | "serieTurno" | "evolucion" | "evolucionImagen" | "grupoEvolucion" | "plantillaEvolucion" | "fichaInicial" | "fichaAlertaCampo" | "catalogoClinicoItem" | "fichaAntecedente" | "fichaAlergia" | "fichaMedicacion" | "fichaEstudioComplementario" | "estudioArchivo" | "fichaSeccionEstado" | "notificacionWhatsapp" | "disponibilidadHoraria" | "fechaBloqueada" | "mercadoPagoCuenta"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2225,6 +2226,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    MercadoPagoCuenta: {
+      payload: Prisma.$MercadoPagoCuentaPayload<ExtArgs>
+      fields: Prisma.MercadoPagoCuentaFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MercadoPagoCuentaFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MercadoPagoCuentaPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MercadoPagoCuentaFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MercadoPagoCuentaPayload>
+        }
+        findFirst: {
+          args: Prisma.MercadoPagoCuentaFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MercadoPagoCuentaPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MercadoPagoCuentaFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MercadoPagoCuentaPayload>
+        }
+        findMany: {
+          args: Prisma.MercadoPagoCuentaFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MercadoPagoCuentaPayload>[]
+        }
+        create: {
+          args: Prisma.MercadoPagoCuentaCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MercadoPagoCuentaPayload>
+        }
+        createMany: {
+          args: Prisma.MercadoPagoCuentaCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.MercadoPagoCuentaDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MercadoPagoCuentaPayload>
+        }
+        update: {
+          args: Prisma.MercadoPagoCuentaUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MercadoPagoCuentaPayload>
+        }
+        deleteMany: {
+          args: Prisma.MercadoPagoCuentaDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MercadoPagoCuentaUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.MercadoPagoCuentaUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MercadoPagoCuentaPayload>
+        }
+        aggregate: {
+          args: Prisma.MercadoPagoCuentaAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMercadoPagoCuenta>
+        }
+        groupBy: {
+          args: Prisma.MercadoPagoCuentaGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MercadoPagoCuentaGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MercadoPagoCuentaCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MercadoPagoCuentaCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2282,6 +2349,8 @@ export const ConsultorioScalarFieldEnum = {
   modalidadAtencion: 'modalidadAtencion',
   reservasOnlineActivas: 'reservasOnlineActivas',
   reservasSoloConsulta: 'reservasSoloConsulta',
+  senaActiva: 'senaActiva',
+  senaMonto: 'senaMonto',
   activo: 'activo',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -2431,6 +2500,12 @@ export const TurnoScalarFieldEnum = {
   motivoReprogramacion: 'motivoReprogramacion',
   origen: 'origen',
   modalidad: 'modalidad',
+  senaEstado: 'senaEstado',
+  senaMonto: 'senaMonto',
+  senaVenceAt: 'senaVenceAt',
+  senaPagadaAt: 'senaPagadaAt',
+  mpPaymentId: 'mpPaymentId',
+  reservaCodigo: 'reservaCodigo',
   eliminadoAt: 'eliminadoAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -2736,6 +2811,21 @@ export const FechaBloqueadaScalarFieldEnum = {
 export type FechaBloqueadaScalarFieldEnum = (typeof FechaBloqueadaScalarFieldEnum)[keyof typeof FechaBloqueadaScalarFieldEnum]
 
 
+export const MercadoPagoCuentaScalarFieldEnum = {
+  id: 'id',
+  consultorioId: 'consultorioId',
+  mpUserId: 'mpUserId',
+  accessTokenEnc: 'accessTokenEnc',
+  refreshTokenEnc: 'refreshTokenEnc',
+  liveMode: 'liveMode',
+  expiraAt: 'expiraAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MercadoPagoCuentaScalarFieldEnum = (typeof MercadoPagoCuentaScalarFieldEnum)[keyof typeof MercadoPagoCuentaScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -2823,7 +2913,9 @@ export type ObraSocialOrderByRelevanceFieldEnum = (typeof ObraSocialOrderByRelev
 
 export const TurnoOrderByRelevanceFieldEnum = {
   notas: 'notas',
-  motivoReprogramacion: 'motivoReprogramacion'
+  motivoReprogramacion: 'motivoReprogramacion',
+  mpPaymentId: 'mpPaymentId',
+  reservaCodigo: 'reservaCodigo'
 } as const
 
 export type TurnoOrderByRelevanceFieldEnum = (typeof TurnoOrderByRelevanceFieldEnum)[keyof typeof TurnoOrderByRelevanceFieldEnum]
@@ -2986,6 +3078,15 @@ export const FechaBloqueadaOrderByRelevanceFieldEnum = {
 export type FechaBloqueadaOrderByRelevanceFieldEnum = (typeof FechaBloqueadaOrderByRelevanceFieldEnum)[keyof typeof FechaBloqueadaOrderByRelevanceFieldEnum]
 
 
+export const MercadoPagoCuentaOrderByRelevanceFieldEnum = {
+  mpUserId: 'mpUserId',
+  accessTokenEnc: 'accessTokenEnc',
+  refreshTokenEnc: 'refreshTokenEnc'
+} as const
+
+export type MercadoPagoCuentaOrderByRelevanceFieldEnum = (typeof MercadoPagoCuentaOrderByRelevanceFieldEnum)[keyof typeof MercadoPagoCuentaOrderByRelevanceFieldEnum]
+
+
 
 /**
  * Field references
@@ -3052,6 +3153,13 @@ export type EnumEstadoTurnoFieldRefInput<$PrismaModel> = FieldRefInputType<$Pris
  * Reference to a field of type 'OrigenTurno'
  */
 export type EnumOrigenTurnoFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrigenTurno'>
+    
+
+
+/**
+ * Reference to a field of type 'SenaEstado'
+ */
+export type EnumSenaEstadoFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SenaEstado'>
     
 
 
@@ -3302,6 +3410,7 @@ export type GlobalOmitConfig = {
   notificacionWhatsapp?: Prisma.NotificacionWhatsappOmit
   disponibilidadHoraria?: Prisma.DisponibilidadHorariaOmit
   fechaBloqueada?: Prisma.FechaBloqueadaOmit
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaOmit
 }
 
 /* Types for Logging */

@@ -271,6 +271,25 @@ export function putDisponibilidad(profesionalId: number | null, franjas: Omit<Fr
   return request('/api/disponibilidad', { method: 'PUT', body: JSON.stringify({ profesionalId, franjas }) })
 }
 
+export type MercadoPagoEstado = {
+  /** false: la integración todavía no está configurada en Kineq (variables de entorno). */
+  disponible: boolean
+  conectada: boolean
+  cuenta: { mpUserId: string; liveMode: boolean; createdAt: string } | null
+}
+
+export function getMercadoPago(): Promise<MercadoPagoEstado> {
+  return request('/api/mercadopago')
+}
+
+export function conectarMercadoPago(): Promise<{ url: string }> {
+  return request('/api/mercadopago/conectar', { method: 'POST' })
+}
+
+export function desconectarMercadoPago(): Promise<void> {
+  return request('/api/mercadopago', { method: 'DELETE' })
+}
+
 export function getFechasBloqueadas(): Promise<FechaBloqueada[]> {
   return request('/api/disponibilidad/bloqueos')
 }
@@ -787,6 +806,9 @@ export type ReservaPublicaInfo = {
     ventanaReservaDias: number
     modalidadAtencion: ModalidadAtencion
     soloConsulta: boolean
+    /** Monto de la seña a pagar por Mercado Pago, o null si no se cobra. */
+    senaMonto: number | null
+    senaMinutos: number
     hoy: string
   }
   especialidades: { id: number; nombre: string; color: string }[]
@@ -803,6 +825,26 @@ export type ReservaCreada = {
   profesional: string
   especialidad: string
   modalidad: ModalidadAtencion
+  codigo: string
+  /** Con seña: link de pago de Mercado Pago (el turno queda retenido hasta venceAt). */
+  pago: { url: string; monto: number; venceAt: string } | null
+}
+
+export type EstadoReserva = {
+  estado: 'CONFIRMADA' | 'PENDIENTE_PAGO' | 'VENCIDA' | 'CANCELADA'
+  fecha: string
+  hora: string
+  duracionMinutos: number
+  profesional: string
+  especialidad: string
+  modalidad: ModalidadAtencion
+  senaMonto: number | null
+  senaEstado: 'PENDIENTE' | 'PAGADA' | 'VENCIDA' | null
+}
+
+export function getEstadoReserva(slug: string, codigo: string, paymentId?: string | null): Promise<EstadoReserva> {
+  const query = paymentId ? `?payment_id=${encodeURIComponent(paymentId)}` : ''
+  return request(`/public/reservas/${encodeURIComponent(slug)}/reserva/${encodeURIComponent(codigo)}${query}`)
 }
 
 export type ReservaInput = {

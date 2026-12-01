@@ -33,6 +33,7 @@ export type ConsultorioAvgAggregateOutputType = {
   intervaloTurnoMinutos: number | null
   anticipacionReservaMinutos: number | null
   ventanaReservaDias: number | null
+  senaMonto: number | null
 }
 
 export type ConsultorioSumAggregateOutputType = {
@@ -42,6 +43,7 @@ export type ConsultorioSumAggregateOutputType = {
   intervaloTurnoMinutos: number | null
   anticipacionReservaMinutos: number | null
   ventanaReservaDias: number | null
+  senaMonto: number | null
 }
 
 export type ConsultorioMinAggregateOutputType = {
@@ -62,6 +64,8 @@ export type ConsultorioMinAggregateOutputType = {
   modalidadAtencion: $Enums.ModalidadAtencion | null
   reservasOnlineActivas: boolean | null
   reservasSoloConsulta: boolean | null
+  senaActiva: boolean | null
+  senaMonto: number | null
   activo: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -85,6 +89,8 @@ export type ConsultorioMaxAggregateOutputType = {
   modalidadAtencion: $Enums.ModalidadAtencion | null
   reservasOnlineActivas: boolean | null
   reservasSoloConsulta: boolean | null
+  senaActiva: boolean | null
+  senaMonto: number | null
   activo: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -108,6 +114,8 @@ export type ConsultorioCountAggregateOutputType = {
   modalidadAtencion: number
   reservasOnlineActivas: number
   reservasSoloConsulta: number
+  senaActiva: number
+  senaMonto: number
   activo: number
   createdAt: number
   updatedAt: number
@@ -122,6 +130,7 @@ export type ConsultorioAvgAggregateInputType = {
   intervaloTurnoMinutos?: true
   anticipacionReservaMinutos?: true
   ventanaReservaDias?: true
+  senaMonto?: true
 }
 
 export type ConsultorioSumAggregateInputType = {
@@ -131,6 +140,7 @@ export type ConsultorioSumAggregateInputType = {
   intervaloTurnoMinutos?: true
   anticipacionReservaMinutos?: true
   ventanaReservaDias?: true
+  senaMonto?: true
 }
 
 export type ConsultorioMinAggregateInputType = {
@@ -151,6 +161,8 @@ export type ConsultorioMinAggregateInputType = {
   modalidadAtencion?: true
   reservasOnlineActivas?: true
   reservasSoloConsulta?: true
+  senaActiva?: true
+  senaMonto?: true
   activo?: true
   createdAt?: true
   updatedAt?: true
@@ -174,6 +186,8 @@ export type ConsultorioMaxAggregateInputType = {
   modalidadAtencion?: true
   reservasOnlineActivas?: true
   reservasSoloConsulta?: true
+  senaActiva?: true
+  senaMonto?: true
   activo?: true
   createdAt?: true
   updatedAt?: true
@@ -197,6 +211,8 @@ export type ConsultorioCountAggregateInputType = {
   modalidadAtencion?: true
   reservasOnlineActivas?: true
   reservasSoloConsulta?: true
+  senaActiva?: true
+  senaMonto?: true
   activo?: true
   createdAt?: true
   updatedAt?: true
@@ -307,6 +323,8 @@ export type ConsultorioGroupByOutputType = {
   modalidadAtencion: $Enums.ModalidadAtencion
   reservasOnlineActivas: boolean
   reservasSoloConsulta: boolean
+  senaActiva: boolean
+  senaMonto: number | null
   activo: boolean
   createdAt: Date
   updatedAt: Date
@@ -353,6 +371,8 @@ export type ConsultorioWhereInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFilter<"Consultorio"> | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFilter<"Consultorio"> | boolean
   reservasSoloConsulta?: Prisma.BoolFilter<"Consultorio"> | boolean
+  senaActiva?: Prisma.BoolFilter<"Consultorio"> | boolean
+  senaMonto?: Prisma.IntNullableFilter<"Consultorio"> | number | null
   activo?: Prisma.BoolFilter<"Consultorio"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Consultorio"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Consultorio"> | Date | string
@@ -380,6 +400,7 @@ export type ConsultorioWhereInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappListRelationFilter
   disponibilidades?: Prisma.DisponibilidadHorariaListRelationFilter
   fechasBloqueadas?: Prisma.FechaBloqueadaListRelationFilter
+  mercadoPagoCuenta?: Prisma.XOR<Prisma.MercadoPagoCuentaNullableScalarRelationFilter, Prisma.MercadoPagoCuentaWhereInput> | null
 }
 
 export type ConsultorioOrderByWithRelationInput = {
@@ -400,6 +421,8 @@ export type ConsultorioOrderByWithRelationInput = {
   modalidadAtencion?: Prisma.SortOrder
   reservasOnlineActivas?: Prisma.SortOrder
   reservasSoloConsulta?: Prisma.SortOrder
+  senaActiva?: Prisma.SortOrder
+  senaMonto?: Prisma.SortOrderInput | Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -427,6 +450,7 @@ export type ConsultorioOrderByWithRelationInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappOrderByRelationAggregateInput
   disponibilidades?: Prisma.DisponibilidadHorariaOrderByRelationAggregateInput
   fechasBloqueadas?: Prisma.FechaBloqueadaOrderByRelationAggregateInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaOrderByWithRelationInput
   _relevance?: Prisma.ConsultorioOrderByRelevanceInput
 }
 
@@ -451,6 +475,8 @@ export type ConsultorioWhereUniqueInput = Prisma.AtLeast<{
   modalidadAtencion?: Prisma.EnumModalidadAtencionFilter<"Consultorio"> | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFilter<"Consultorio"> | boolean
   reservasSoloConsulta?: Prisma.BoolFilter<"Consultorio"> | boolean
+  senaActiva?: Prisma.BoolFilter<"Consultorio"> | boolean
+  senaMonto?: Prisma.IntNullableFilter<"Consultorio"> | number | null
   activo?: Prisma.BoolFilter<"Consultorio"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Consultorio"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Consultorio"> | Date | string
@@ -478,6 +504,7 @@ export type ConsultorioWhereUniqueInput = Prisma.AtLeast<{
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappListRelationFilter
   disponibilidades?: Prisma.DisponibilidadHorariaListRelationFilter
   fechasBloqueadas?: Prisma.FechaBloqueadaListRelationFilter
+  mercadoPagoCuenta?: Prisma.XOR<Prisma.MercadoPagoCuentaNullableScalarRelationFilter, Prisma.MercadoPagoCuentaWhereInput> | null
 }, "id" | "slug">
 
 export type ConsultorioOrderByWithAggregationInput = {
@@ -498,6 +525,8 @@ export type ConsultorioOrderByWithAggregationInput = {
   modalidadAtencion?: Prisma.SortOrder
   reservasOnlineActivas?: Prisma.SortOrder
   reservasSoloConsulta?: Prisma.SortOrder
+  senaActiva?: Prisma.SortOrder
+  senaMonto?: Prisma.SortOrderInput | Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -529,6 +558,8 @@ export type ConsultorioScalarWhereWithAggregatesInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionWithAggregatesFilter<"Consultorio"> | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolWithAggregatesFilter<"Consultorio"> | boolean
   reservasSoloConsulta?: Prisma.BoolWithAggregatesFilter<"Consultorio"> | boolean
+  senaActiva?: Prisma.BoolWithAggregatesFilter<"Consultorio"> | boolean
+  senaMonto?: Prisma.IntNullableWithAggregatesFilter<"Consultorio"> | number | null
   activo?: Prisma.BoolWithAggregatesFilter<"Consultorio"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Consultorio"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Consultorio"> | Date | string
@@ -551,6 +582,8 @@ export type ConsultorioCreateInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -578,6 +611,7 @@ export type ConsultorioCreateInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutConsultorioInput
   disponibilidades?: Prisma.DisponibilidadHorariaCreateNestedManyWithoutConsultorioInput
   fechasBloqueadas?: Prisma.FechaBloqueadaCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioUncheckedCreateInput = {
@@ -598,6 +632,8 @@ export type ConsultorioUncheckedCreateInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -625,6 +661,7 @@ export type ConsultorioUncheckedCreateInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutConsultorioInput
   disponibilidades?: Prisma.DisponibilidadHorariaUncheckedCreateNestedManyWithoutConsultorioInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioUpdateInput = {
@@ -644,6 +681,8 @@ export type ConsultorioUpdateInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -671,6 +710,7 @@ export type ConsultorioUpdateInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutConsultorioNestedInput
   disponibilidades?: Prisma.DisponibilidadHorariaUpdateManyWithoutConsultorioNestedInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUpdateOneWithoutConsultorioNestedInput
 }
 
 export type ConsultorioUncheckedUpdateInput = {
@@ -691,6 +731,8 @@ export type ConsultorioUncheckedUpdateInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -718,6 +760,7 @@ export type ConsultorioUncheckedUpdateInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutConsultorioNestedInput
   disponibilidades?: Prisma.DisponibilidadHorariaUncheckedUpdateManyWithoutConsultorioNestedInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedUpdateOneWithoutConsultorioNestedInput
 }
 
 export type ConsultorioCreateManyInput = {
@@ -738,6 +781,8 @@ export type ConsultorioCreateManyInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -760,6 +805,8 @@ export type ConsultorioUpdateManyMutationInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -783,6 +830,8 @@ export type ConsultorioUncheckedUpdateManyInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -812,6 +861,8 @@ export type ConsultorioCountOrderByAggregateInput = {
   modalidadAtencion?: Prisma.SortOrder
   reservasOnlineActivas?: Prisma.SortOrder
   reservasSoloConsulta?: Prisma.SortOrder
+  senaActiva?: Prisma.SortOrder
+  senaMonto?: Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -824,6 +875,7 @@ export type ConsultorioAvgOrderByAggregateInput = {
   intervaloTurnoMinutos?: Prisma.SortOrder
   anticipacionReservaMinutos?: Prisma.SortOrder
   ventanaReservaDias?: Prisma.SortOrder
+  senaMonto?: Prisma.SortOrder
 }
 
 export type ConsultorioMaxOrderByAggregateInput = {
@@ -844,6 +896,8 @@ export type ConsultorioMaxOrderByAggregateInput = {
   modalidadAtencion?: Prisma.SortOrder
   reservasOnlineActivas?: Prisma.SortOrder
   reservasSoloConsulta?: Prisma.SortOrder
+  senaActiva?: Prisma.SortOrder
+  senaMonto?: Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -867,6 +921,8 @@ export type ConsultorioMinOrderByAggregateInput = {
   modalidadAtencion?: Prisma.SortOrder
   reservasOnlineActivas?: Prisma.SortOrder
   reservasSoloConsulta?: Prisma.SortOrder
+  senaActiva?: Prisma.SortOrder
+  senaMonto?: Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -879,6 +935,7 @@ export type ConsultorioSumOrderByAggregateInput = {
   intervaloTurnoMinutos?: Prisma.SortOrder
   anticipacionReservaMinutos?: Prisma.SortOrder
   ventanaReservaDias?: Prisma.SortOrder
+  senaMonto?: Prisma.SortOrder
 }
 
 export type ConsultorioScalarRelationFilter = {
@@ -913,6 +970,14 @@ export type EnumModalidadAtencionFieldUpdateOperationsInput = {
 
 export type BoolFieldUpdateOperationsInput = {
   set?: boolean
+}
+
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
 }
 
 export type DateTimeFieldUpdateOperationsInput = {
@@ -1261,6 +1326,20 @@ export type ConsultorioUpdateOneRequiredWithoutFechasBloqueadasNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ConsultorioUpdateToOneWithWhereWithoutFechasBloqueadasInput, Prisma.ConsultorioUpdateWithoutFechasBloqueadasInput>, Prisma.ConsultorioUncheckedUpdateWithoutFechasBloqueadasInput>
 }
 
+export type ConsultorioCreateNestedOneWithoutMercadoPagoCuentaInput = {
+  create?: Prisma.XOR<Prisma.ConsultorioCreateWithoutMercadoPagoCuentaInput, Prisma.ConsultorioUncheckedCreateWithoutMercadoPagoCuentaInput>
+  connectOrCreate?: Prisma.ConsultorioCreateOrConnectWithoutMercadoPagoCuentaInput
+  connect?: Prisma.ConsultorioWhereUniqueInput
+}
+
+export type ConsultorioUpdateOneRequiredWithoutMercadoPagoCuentaNestedInput = {
+  create?: Prisma.XOR<Prisma.ConsultorioCreateWithoutMercadoPagoCuentaInput, Prisma.ConsultorioUncheckedCreateWithoutMercadoPagoCuentaInput>
+  connectOrCreate?: Prisma.ConsultorioCreateOrConnectWithoutMercadoPagoCuentaInput
+  upsert?: Prisma.ConsultorioUpsertWithoutMercadoPagoCuentaInput
+  connect?: Prisma.ConsultorioWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ConsultorioUpdateToOneWithWhereWithoutMercadoPagoCuentaInput, Prisma.ConsultorioUpdateWithoutMercadoPagoCuentaInput>, Prisma.ConsultorioUncheckedUpdateWithoutMercadoPagoCuentaInput>
+}
+
 export type ConsultorioCreateWithoutUsuariosInput = {
   nombre: string
   slug: string
@@ -1278,6 +1357,8 @@ export type ConsultorioCreateWithoutUsuariosInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1304,6 +1385,7 @@ export type ConsultorioCreateWithoutUsuariosInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutConsultorioInput
   disponibilidades?: Prisma.DisponibilidadHorariaCreateNestedManyWithoutConsultorioInput
   fechasBloqueadas?: Prisma.FechaBloqueadaCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioUncheckedCreateWithoutUsuariosInput = {
@@ -1324,6 +1406,8 @@ export type ConsultorioUncheckedCreateWithoutUsuariosInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1350,6 +1434,7 @@ export type ConsultorioUncheckedCreateWithoutUsuariosInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutConsultorioInput
   disponibilidades?: Prisma.DisponibilidadHorariaUncheckedCreateNestedManyWithoutConsultorioInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioCreateOrConnectWithoutUsuariosInput = {
@@ -1385,6 +1470,8 @@ export type ConsultorioUpdateWithoutUsuariosInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1411,6 +1498,7 @@ export type ConsultorioUpdateWithoutUsuariosInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutConsultorioNestedInput
   disponibilidades?: Prisma.DisponibilidadHorariaUpdateManyWithoutConsultorioNestedInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUpdateOneWithoutConsultorioNestedInput
 }
 
 export type ConsultorioUncheckedUpdateWithoutUsuariosInput = {
@@ -1431,6 +1519,8 @@ export type ConsultorioUncheckedUpdateWithoutUsuariosInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1457,6 +1547,7 @@ export type ConsultorioUncheckedUpdateWithoutUsuariosInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutConsultorioNestedInput
   disponibilidades?: Prisma.DisponibilidadHorariaUncheckedUpdateManyWithoutConsultorioNestedInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedUpdateOneWithoutConsultorioNestedInput
 }
 
 export type ConsultorioCreateWithoutPacientesInput = {
@@ -1476,6 +1567,8 @@ export type ConsultorioCreateWithoutPacientesInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1502,6 +1595,7 @@ export type ConsultorioCreateWithoutPacientesInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutConsultorioInput
   disponibilidades?: Prisma.DisponibilidadHorariaCreateNestedManyWithoutConsultorioInput
   fechasBloqueadas?: Prisma.FechaBloqueadaCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioUncheckedCreateWithoutPacientesInput = {
@@ -1522,6 +1616,8 @@ export type ConsultorioUncheckedCreateWithoutPacientesInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1548,6 +1644,7 @@ export type ConsultorioUncheckedCreateWithoutPacientesInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutConsultorioInput
   disponibilidades?: Prisma.DisponibilidadHorariaUncheckedCreateNestedManyWithoutConsultorioInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioCreateOrConnectWithoutPacientesInput = {
@@ -1583,6 +1680,8 @@ export type ConsultorioUpdateWithoutPacientesInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1609,6 +1708,7 @@ export type ConsultorioUpdateWithoutPacientesInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutConsultorioNestedInput
   disponibilidades?: Prisma.DisponibilidadHorariaUpdateManyWithoutConsultorioNestedInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUpdateOneWithoutConsultorioNestedInput
 }
 
 export type ConsultorioUncheckedUpdateWithoutPacientesInput = {
@@ -1629,6 +1729,8 @@ export type ConsultorioUncheckedUpdateWithoutPacientesInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1655,6 +1757,7 @@ export type ConsultorioUncheckedUpdateWithoutPacientesInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutConsultorioNestedInput
   disponibilidades?: Prisma.DisponibilidadHorariaUncheckedUpdateManyWithoutConsultorioNestedInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedUpdateOneWithoutConsultorioNestedInput
 }
 
 export type ConsultorioCreateWithoutProfesionalesInput = {
@@ -1674,6 +1777,8 @@ export type ConsultorioCreateWithoutProfesionalesInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1700,6 +1805,7 @@ export type ConsultorioCreateWithoutProfesionalesInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutConsultorioInput
   disponibilidades?: Prisma.DisponibilidadHorariaCreateNestedManyWithoutConsultorioInput
   fechasBloqueadas?: Prisma.FechaBloqueadaCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioUncheckedCreateWithoutProfesionalesInput = {
@@ -1720,6 +1826,8 @@ export type ConsultorioUncheckedCreateWithoutProfesionalesInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1746,6 +1854,7 @@ export type ConsultorioUncheckedCreateWithoutProfesionalesInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutConsultorioInput
   disponibilidades?: Prisma.DisponibilidadHorariaUncheckedCreateNestedManyWithoutConsultorioInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioCreateOrConnectWithoutProfesionalesInput = {
@@ -1781,6 +1890,8 @@ export type ConsultorioUpdateWithoutProfesionalesInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1807,6 +1918,7 @@ export type ConsultorioUpdateWithoutProfesionalesInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutConsultorioNestedInput
   disponibilidades?: Prisma.DisponibilidadHorariaUpdateManyWithoutConsultorioNestedInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUpdateOneWithoutConsultorioNestedInput
 }
 
 export type ConsultorioUncheckedUpdateWithoutProfesionalesInput = {
@@ -1827,6 +1939,8 @@ export type ConsultorioUncheckedUpdateWithoutProfesionalesInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1853,6 +1967,7 @@ export type ConsultorioUncheckedUpdateWithoutProfesionalesInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutConsultorioNestedInput
   disponibilidades?: Prisma.DisponibilidadHorariaUncheckedUpdateManyWithoutConsultorioNestedInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedUpdateOneWithoutConsultorioNestedInput
 }
 
 export type ConsultorioCreateWithoutEspecialidadesInput = {
@@ -1872,6 +1987,8 @@ export type ConsultorioCreateWithoutEspecialidadesInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1898,6 +2015,7 @@ export type ConsultorioCreateWithoutEspecialidadesInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutConsultorioInput
   disponibilidades?: Prisma.DisponibilidadHorariaCreateNestedManyWithoutConsultorioInput
   fechasBloqueadas?: Prisma.FechaBloqueadaCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioUncheckedCreateWithoutEspecialidadesInput = {
@@ -1918,6 +2036,8 @@ export type ConsultorioUncheckedCreateWithoutEspecialidadesInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1944,6 +2064,7 @@ export type ConsultorioUncheckedCreateWithoutEspecialidadesInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutConsultorioInput
   disponibilidades?: Prisma.DisponibilidadHorariaUncheckedCreateNestedManyWithoutConsultorioInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioCreateOrConnectWithoutEspecialidadesInput = {
@@ -1979,6 +2100,8 @@ export type ConsultorioUpdateWithoutEspecialidadesInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2005,6 +2128,7 @@ export type ConsultorioUpdateWithoutEspecialidadesInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutConsultorioNestedInput
   disponibilidades?: Prisma.DisponibilidadHorariaUpdateManyWithoutConsultorioNestedInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUpdateOneWithoutConsultorioNestedInput
 }
 
 export type ConsultorioUncheckedUpdateWithoutEspecialidadesInput = {
@@ -2025,6 +2149,8 @@ export type ConsultorioUncheckedUpdateWithoutEspecialidadesInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2051,6 +2177,7 @@ export type ConsultorioUncheckedUpdateWithoutEspecialidadesInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutConsultorioNestedInput
   disponibilidades?: Prisma.DisponibilidadHorariaUncheckedUpdateManyWithoutConsultorioNestedInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedUpdateOneWithoutConsultorioNestedInput
 }
 
 export type ConsultorioCreateWithoutEspecialidadesOcultasInput = {
@@ -2070,6 +2197,8 @@ export type ConsultorioCreateWithoutEspecialidadesOcultasInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2096,6 +2225,7 @@ export type ConsultorioCreateWithoutEspecialidadesOcultasInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutConsultorioInput
   disponibilidades?: Prisma.DisponibilidadHorariaCreateNestedManyWithoutConsultorioInput
   fechasBloqueadas?: Prisma.FechaBloqueadaCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioUncheckedCreateWithoutEspecialidadesOcultasInput = {
@@ -2116,6 +2246,8 @@ export type ConsultorioUncheckedCreateWithoutEspecialidadesOcultasInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2142,6 +2274,7 @@ export type ConsultorioUncheckedCreateWithoutEspecialidadesOcultasInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutConsultorioInput
   disponibilidades?: Prisma.DisponibilidadHorariaUncheckedCreateNestedManyWithoutConsultorioInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioCreateOrConnectWithoutEspecialidadesOcultasInput = {
@@ -2177,6 +2310,8 @@ export type ConsultorioUpdateWithoutEspecialidadesOcultasInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2203,6 +2338,7 @@ export type ConsultorioUpdateWithoutEspecialidadesOcultasInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutConsultorioNestedInput
   disponibilidades?: Prisma.DisponibilidadHorariaUpdateManyWithoutConsultorioNestedInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUpdateOneWithoutConsultorioNestedInput
 }
 
 export type ConsultorioUncheckedUpdateWithoutEspecialidadesOcultasInput = {
@@ -2223,6 +2359,8 @@ export type ConsultorioUncheckedUpdateWithoutEspecialidadesOcultasInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2249,6 +2387,7 @@ export type ConsultorioUncheckedUpdateWithoutEspecialidadesOcultasInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutConsultorioNestedInput
   disponibilidades?: Prisma.DisponibilidadHorariaUncheckedUpdateManyWithoutConsultorioNestedInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedUpdateOneWithoutConsultorioNestedInput
 }
 
 export type ConsultorioCreateWithoutProfesionalEspecialidadesInput = {
@@ -2268,6 +2407,8 @@ export type ConsultorioCreateWithoutProfesionalEspecialidadesInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2294,6 +2435,7 @@ export type ConsultorioCreateWithoutProfesionalEspecialidadesInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutConsultorioInput
   disponibilidades?: Prisma.DisponibilidadHorariaCreateNestedManyWithoutConsultorioInput
   fechasBloqueadas?: Prisma.FechaBloqueadaCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioUncheckedCreateWithoutProfesionalEspecialidadesInput = {
@@ -2314,6 +2456,8 @@ export type ConsultorioUncheckedCreateWithoutProfesionalEspecialidadesInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2340,6 +2484,7 @@ export type ConsultorioUncheckedCreateWithoutProfesionalEspecialidadesInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutConsultorioInput
   disponibilidades?: Prisma.DisponibilidadHorariaUncheckedCreateNestedManyWithoutConsultorioInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioCreateOrConnectWithoutProfesionalEspecialidadesInput = {
@@ -2375,6 +2520,8 @@ export type ConsultorioUpdateWithoutProfesionalEspecialidadesInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2401,6 +2548,7 @@ export type ConsultorioUpdateWithoutProfesionalEspecialidadesInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutConsultorioNestedInput
   disponibilidades?: Prisma.DisponibilidadHorariaUpdateManyWithoutConsultorioNestedInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUpdateOneWithoutConsultorioNestedInput
 }
 
 export type ConsultorioUncheckedUpdateWithoutProfesionalEspecialidadesInput = {
@@ -2421,6 +2569,8 @@ export type ConsultorioUncheckedUpdateWithoutProfesionalEspecialidadesInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2447,6 +2597,7 @@ export type ConsultorioUncheckedUpdateWithoutProfesionalEspecialidadesInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutConsultorioNestedInput
   disponibilidades?: Prisma.DisponibilidadHorariaUncheckedUpdateManyWithoutConsultorioNestedInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedUpdateOneWithoutConsultorioNestedInput
 }
 
 export type ConsultorioCreateWithoutObrasSocialesInput = {
@@ -2466,6 +2617,8 @@ export type ConsultorioCreateWithoutObrasSocialesInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2492,6 +2645,7 @@ export type ConsultorioCreateWithoutObrasSocialesInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutConsultorioInput
   disponibilidades?: Prisma.DisponibilidadHorariaCreateNestedManyWithoutConsultorioInput
   fechasBloqueadas?: Prisma.FechaBloqueadaCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioUncheckedCreateWithoutObrasSocialesInput = {
@@ -2512,6 +2666,8 @@ export type ConsultorioUncheckedCreateWithoutObrasSocialesInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2538,6 +2694,7 @@ export type ConsultorioUncheckedCreateWithoutObrasSocialesInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutConsultorioInput
   disponibilidades?: Prisma.DisponibilidadHorariaUncheckedCreateNestedManyWithoutConsultorioInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioCreateOrConnectWithoutObrasSocialesInput = {
@@ -2573,6 +2730,8 @@ export type ConsultorioUpdateWithoutObrasSocialesInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2599,6 +2758,7 @@ export type ConsultorioUpdateWithoutObrasSocialesInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutConsultorioNestedInput
   disponibilidades?: Prisma.DisponibilidadHorariaUpdateManyWithoutConsultorioNestedInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUpdateOneWithoutConsultorioNestedInput
 }
 
 export type ConsultorioUncheckedUpdateWithoutObrasSocialesInput = {
@@ -2619,6 +2779,8 @@ export type ConsultorioUncheckedUpdateWithoutObrasSocialesInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2645,6 +2807,7 @@ export type ConsultorioUncheckedUpdateWithoutObrasSocialesInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutConsultorioNestedInput
   disponibilidades?: Prisma.DisponibilidadHorariaUncheckedUpdateManyWithoutConsultorioNestedInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedUpdateOneWithoutConsultorioNestedInput
 }
 
 export type ConsultorioCreateWithoutObrasSocialesOcultasInput = {
@@ -2664,6 +2827,8 @@ export type ConsultorioCreateWithoutObrasSocialesOcultasInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2690,6 +2855,7 @@ export type ConsultorioCreateWithoutObrasSocialesOcultasInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutConsultorioInput
   disponibilidades?: Prisma.DisponibilidadHorariaCreateNestedManyWithoutConsultorioInput
   fechasBloqueadas?: Prisma.FechaBloqueadaCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioUncheckedCreateWithoutObrasSocialesOcultasInput = {
@@ -2710,6 +2876,8 @@ export type ConsultorioUncheckedCreateWithoutObrasSocialesOcultasInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2736,6 +2904,7 @@ export type ConsultorioUncheckedCreateWithoutObrasSocialesOcultasInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutConsultorioInput
   disponibilidades?: Prisma.DisponibilidadHorariaUncheckedCreateNestedManyWithoutConsultorioInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioCreateOrConnectWithoutObrasSocialesOcultasInput = {
@@ -2771,6 +2940,8 @@ export type ConsultorioUpdateWithoutObrasSocialesOcultasInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2797,6 +2968,7 @@ export type ConsultorioUpdateWithoutObrasSocialesOcultasInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutConsultorioNestedInput
   disponibilidades?: Prisma.DisponibilidadHorariaUpdateManyWithoutConsultorioNestedInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUpdateOneWithoutConsultorioNestedInput
 }
 
 export type ConsultorioUncheckedUpdateWithoutObrasSocialesOcultasInput = {
@@ -2817,6 +2989,8 @@ export type ConsultorioUncheckedUpdateWithoutObrasSocialesOcultasInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2843,6 +3017,7 @@ export type ConsultorioUncheckedUpdateWithoutObrasSocialesOcultasInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutConsultorioNestedInput
   disponibilidades?: Prisma.DisponibilidadHorariaUncheckedUpdateManyWithoutConsultorioNestedInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedUpdateOneWithoutConsultorioNestedInput
 }
 
 export type ConsultorioCreateWithoutTurnosInput = {
@@ -2862,6 +3037,8 @@ export type ConsultorioCreateWithoutTurnosInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2888,6 +3065,7 @@ export type ConsultorioCreateWithoutTurnosInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutConsultorioInput
   disponibilidades?: Prisma.DisponibilidadHorariaCreateNestedManyWithoutConsultorioInput
   fechasBloqueadas?: Prisma.FechaBloqueadaCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioUncheckedCreateWithoutTurnosInput = {
@@ -2908,6 +3086,8 @@ export type ConsultorioUncheckedCreateWithoutTurnosInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2934,6 +3114,7 @@ export type ConsultorioUncheckedCreateWithoutTurnosInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutConsultorioInput
   disponibilidades?: Prisma.DisponibilidadHorariaUncheckedCreateNestedManyWithoutConsultorioInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioCreateOrConnectWithoutTurnosInput = {
@@ -2969,6 +3150,8 @@ export type ConsultorioUpdateWithoutTurnosInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2995,6 +3178,7 @@ export type ConsultorioUpdateWithoutTurnosInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutConsultorioNestedInput
   disponibilidades?: Prisma.DisponibilidadHorariaUpdateManyWithoutConsultorioNestedInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUpdateOneWithoutConsultorioNestedInput
 }
 
 export type ConsultorioUncheckedUpdateWithoutTurnosInput = {
@@ -3015,6 +3199,8 @@ export type ConsultorioUncheckedUpdateWithoutTurnosInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3041,6 +3227,7 @@ export type ConsultorioUncheckedUpdateWithoutTurnosInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutConsultorioNestedInput
   disponibilidades?: Prisma.DisponibilidadHorariaUncheckedUpdateManyWithoutConsultorioNestedInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedUpdateOneWithoutConsultorioNestedInput
 }
 
 export type ConsultorioCreateWithoutSeriesTurnoInput = {
@@ -3060,6 +3247,8 @@ export type ConsultorioCreateWithoutSeriesTurnoInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3086,6 +3275,7 @@ export type ConsultorioCreateWithoutSeriesTurnoInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutConsultorioInput
   disponibilidades?: Prisma.DisponibilidadHorariaCreateNestedManyWithoutConsultorioInput
   fechasBloqueadas?: Prisma.FechaBloqueadaCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioUncheckedCreateWithoutSeriesTurnoInput = {
@@ -3106,6 +3296,8 @@ export type ConsultorioUncheckedCreateWithoutSeriesTurnoInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3132,6 +3324,7 @@ export type ConsultorioUncheckedCreateWithoutSeriesTurnoInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutConsultorioInput
   disponibilidades?: Prisma.DisponibilidadHorariaUncheckedCreateNestedManyWithoutConsultorioInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioCreateOrConnectWithoutSeriesTurnoInput = {
@@ -3167,6 +3360,8 @@ export type ConsultorioUpdateWithoutSeriesTurnoInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3193,6 +3388,7 @@ export type ConsultorioUpdateWithoutSeriesTurnoInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutConsultorioNestedInput
   disponibilidades?: Prisma.DisponibilidadHorariaUpdateManyWithoutConsultorioNestedInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUpdateOneWithoutConsultorioNestedInput
 }
 
 export type ConsultorioUncheckedUpdateWithoutSeriesTurnoInput = {
@@ -3213,6 +3409,8 @@ export type ConsultorioUncheckedUpdateWithoutSeriesTurnoInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3239,6 +3437,7 @@ export type ConsultorioUncheckedUpdateWithoutSeriesTurnoInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutConsultorioNestedInput
   disponibilidades?: Prisma.DisponibilidadHorariaUncheckedUpdateManyWithoutConsultorioNestedInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedUpdateOneWithoutConsultorioNestedInput
 }
 
 export type ConsultorioCreateWithoutEvolucionesInput = {
@@ -3258,6 +3457,8 @@ export type ConsultorioCreateWithoutEvolucionesInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3284,6 +3485,7 @@ export type ConsultorioCreateWithoutEvolucionesInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutConsultorioInput
   disponibilidades?: Prisma.DisponibilidadHorariaCreateNestedManyWithoutConsultorioInput
   fechasBloqueadas?: Prisma.FechaBloqueadaCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioUncheckedCreateWithoutEvolucionesInput = {
@@ -3304,6 +3506,8 @@ export type ConsultorioUncheckedCreateWithoutEvolucionesInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3330,6 +3534,7 @@ export type ConsultorioUncheckedCreateWithoutEvolucionesInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutConsultorioInput
   disponibilidades?: Prisma.DisponibilidadHorariaUncheckedCreateNestedManyWithoutConsultorioInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioCreateOrConnectWithoutEvolucionesInput = {
@@ -3365,6 +3570,8 @@ export type ConsultorioUpdateWithoutEvolucionesInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3391,6 +3598,7 @@ export type ConsultorioUpdateWithoutEvolucionesInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutConsultorioNestedInput
   disponibilidades?: Prisma.DisponibilidadHorariaUpdateManyWithoutConsultorioNestedInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUpdateOneWithoutConsultorioNestedInput
 }
 
 export type ConsultorioUncheckedUpdateWithoutEvolucionesInput = {
@@ -3411,6 +3619,8 @@ export type ConsultorioUncheckedUpdateWithoutEvolucionesInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3437,6 +3647,7 @@ export type ConsultorioUncheckedUpdateWithoutEvolucionesInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutConsultorioNestedInput
   disponibilidades?: Prisma.DisponibilidadHorariaUncheckedUpdateManyWithoutConsultorioNestedInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedUpdateOneWithoutConsultorioNestedInput
 }
 
 export type ConsultorioCreateWithoutGruposEvolucionInput = {
@@ -3456,6 +3667,8 @@ export type ConsultorioCreateWithoutGruposEvolucionInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3482,6 +3695,7 @@ export type ConsultorioCreateWithoutGruposEvolucionInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutConsultorioInput
   disponibilidades?: Prisma.DisponibilidadHorariaCreateNestedManyWithoutConsultorioInput
   fechasBloqueadas?: Prisma.FechaBloqueadaCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioUncheckedCreateWithoutGruposEvolucionInput = {
@@ -3502,6 +3716,8 @@ export type ConsultorioUncheckedCreateWithoutGruposEvolucionInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3528,6 +3744,7 @@ export type ConsultorioUncheckedCreateWithoutGruposEvolucionInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutConsultorioInput
   disponibilidades?: Prisma.DisponibilidadHorariaUncheckedCreateNestedManyWithoutConsultorioInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioCreateOrConnectWithoutGruposEvolucionInput = {
@@ -3563,6 +3780,8 @@ export type ConsultorioUpdateWithoutGruposEvolucionInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3589,6 +3808,7 @@ export type ConsultorioUpdateWithoutGruposEvolucionInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutConsultorioNestedInput
   disponibilidades?: Prisma.DisponibilidadHorariaUpdateManyWithoutConsultorioNestedInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUpdateOneWithoutConsultorioNestedInput
 }
 
 export type ConsultorioUncheckedUpdateWithoutGruposEvolucionInput = {
@@ -3609,6 +3829,8 @@ export type ConsultorioUncheckedUpdateWithoutGruposEvolucionInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3635,6 +3857,7 @@ export type ConsultorioUncheckedUpdateWithoutGruposEvolucionInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutConsultorioNestedInput
   disponibilidades?: Prisma.DisponibilidadHorariaUncheckedUpdateManyWithoutConsultorioNestedInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedUpdateOneWithoutConsultorioNestedInput
 }
 
 export type ConsultorioCreateWithoutPlantillasEvolucionInput = {
@@ -3654,6 +3877,8 @@ export type ConsultorioCreateWithoutPlantillasEvolucionInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3680,6 +3905,7 @@ export type ConsultorioCreateWithoutPlantillasEvolucionInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutConsultorioInput
   disponibilidades?: Prisma.DisponibilidadHorariaCreateNestedManyWithoutConsultorioInput
   fechasBloqueadas?: Prisma.FechaBloqueadaCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioUncheckedCreateWithoutPlantillasEvolucionInput = {
@@ -3700,6 +3926,8 @@ export type ConsultorioUncheckedCreateWithoutPlantillasEvolucionInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3726,6 +3954,7 @@ export type ConsultorioUncheckedCreateWithoutPlantillasEvolucionInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutConsultorioInput
   disponibilidades?: Prisma.DisponibilidadHorariaUncheckedCreateNestedManyWithoutConsultorioInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioCreateOrConnectWithoutPlantillasEvolucionInput = {
@@ -3761,6 +3990,8 @@ export type ConsultorioUpdateWithoutPlantillasEvolucionInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3787,6 +4018,7 @@ export type ConsultorioUpdateWithoutPlantillasEvolucionInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutConsultorioNestedInput
   disponibilidades?: Prisma.DisponibilidadHorariaUpdateManyWithoutConsultorioNestedInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUpdateOneWithoutConsultorioNestedInput
 }
 
 export type ConsultorioUncheckedUpdateWithoutPlantillasEvolucionInput = {
@@ -3807,6 +4039,8 @@ export type ConsultorioUncheckedUpdateWithoutPlantillasEvolucionInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3833,6 +4067,7 @@ export type ConsultorioUncheckedUpdateWithoutPlantillasEvolucionInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutConsultorioNestedInput
   disponibilidades?: Prisma.DisponibilidadHorariaUncheckedUpdateManyWithoutConsultorioNestedInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedUpdateOneWithoutConsultorioNestedInput
 }
 
 export type ConsultorioCreateWithoutFichasInicialesInput = {
@@ -3852,6 +4087,8 @@ export type ConsultorioCreateWithoutFichasInicialesInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3878,6 +4115,7 @@ export type ConsultorioCreateWithoutFichasInicialesInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutConsultorioInput
   disponibilidades?: Prisma.DisponibilidadHorariaCreateNestedManyWithoutConsultorioInput
   fechasBloqueadas?: Prisma.FechaBloqueadaCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioUncheckedCreateWithoutFichasInicialesInput = {
@@ -3898,6 +4136,8 @@ export type ConsultorioUncheckedCreateWithoutFichasInicialesInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3924,6 +4164,7 @@ export type ConsultorioUncheckedCreateWithoutFichasInicialesInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutConsultorioInput
   disponibilidades?: Prisma.DisponibilidadHorariaUncheckedCreateNestedManyWithoutConsultorioInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioCreateOrConnectWithoutFichasInicialesInput = {
@@ -3959,6 +4200,8 @@ export type ConsultorioUpdateWithoutFichasInicialesInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3985,6 +4228,7 @@ export type ConsultorioUpdateWithoutFichasInicialesInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutConsultorioNestedInput
   disponibilidades?: Prisma.DisponibilidadHorariaUpdateManyWithoutConsultorioNestedInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUpdateOneWithoutConsultorioNestedInput
 }
 
 export type ConsultorioUncheckedUpdateWithoutFichasInicialesInput = {
@@ -4005,6 +4249,8 @@ export type ConsultorioUncheckedUpdateWithoutFichasInicialesInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4031,6 +4277,7 @@ export type ConsultorioUncheckedUpdateWithoutFichasInicialesInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutConsultorioNestedInput
   disponibilidades?: Prisma.DisponibilidadHorariaUncheckedUpdateManyWithoutConsultorioNestedInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedUpdateOneWithoutConsultorioNestedInput
 }
 
 export type ConsultorioCreateWithoutFichaAlertasCampoInput = {
@@ -4050,6 +4297,8 @@ export type ConsultorioCreateWithoutFichaAlertasCampoInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4076,6 +4325,7 @@ export type ConsultorioCreateWithoutFichaAlertasCampoInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutConsultorioInput
   disponibilidades?: Prisma.DisponibilidadHorariaCreateNestedManyWithoutConsultorioInput
   fechasBloqueadas?: Prisma.FechaBloqueadaCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioUncheckedCreateWithoutFichaAlertasCampoInput = {
@@ -4096,6 +4346,8 @@ export type ConsultorioUncheckedCreateWithoutFichaAlertasCampoInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4122,6 +4374,7 @@ export type ConsultorioUncheckedCreateWithoutFichaAlertasCampoInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutConsultorioInput
   disponibilidades?: Prisma.DisponibilidadHorariaUncheckedCreateNestedManyWithoutConsultorioInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioCreateOrConnectWithoutFichaAlertasCampoInput = {
@@ -4157,6 +4410,8 @@ export type ConsultorioUpdateWithoutFichaAlertasCampoInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4183,6 +4438,7 @@ export type ConsultorioUpdateWithoutFichaAlertasCampoInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutConsultorioNestedInput
   disponibilidades?: Prisma.DisponibilidadHorariaUpdateManyWithoutConsultorioNestedInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUpdateOneWithoutConsultorioNestedInput
 }
 
 export type ConsultorioUncheckedUpdateWithoutFichaAlertasCampoInput = {
@@ -4203,6 +4459,8 @@ export type ConsultorioUncheckedUpdateWithoutFichaAlertasCampoInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4229,6 +4487,7 @@ export type ConsultorioUncheckedUpdateWithoutFichaAlertasCampoInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutConsultorioNestedInput
   disponibilidades?: Prisma.DisponibilidadHorariaUncheckedUpdateManyWithoutConsultorioNestedInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedUpdateOneWithoutConsultorioNestedInput
 }
 
 export type ConsultorioCreateWithoutCatalogoClinicoItemsInput = {
@@ -4248,6 +4507,8 @@ export type ConsultorioCreateWithoutCatalogoClinicoItemsInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4274,6 +4535,7 @@ export type ConsultorioCreateWithoutCatalogoClinicoItemsInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutConsultorioInput
   disponibilidades?: Prisma.DisponibilidadHorariaCreateNestedManyWithoutConsultorioInput
   fechasBloqueadas?: Prisma.FechaBloqueadaCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioUncheckedCreateWithoutCatalogoClinicoItemsInput = {
@@ -4294,6 +4556,8 @@ export type ConsultorioUncheckedCreateWithoutCatalogoClinicoItemsInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4320,6 +4584,7 @@ export type ConsultorioUncheckedCreateWithoutCatalogoClinicoItemsInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutConsultorioInput
   disponibilidades?: Prisma.DisponibilidadHorariaUncheckedCreateNestedManyWithoutConsultorioInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioCreateOrConnectWithoutCatalogoClinicoItemsInput = {
@@ -4355,6 +4620,8 @@ export type ConsultorioUpdateWithoutCatalogoClinicoItemsInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4381,6 +4648,7 @@ export type ConsultorioUpdateWithoutCatalogoClinicoItemsInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutConsultorioNestedInput
   disponibilidades?: Prisma.DisponibilidadHorariaUpdateManyWithoutConsultorioNestedInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUpdateOneWithoutConsultorioNestedInput
 }
 
 export type ConsultorioUncheckedUpdateWithoutCatalogoClinicoItemsInput = {
@@ -4401,6 +4669,8 @@ export type ConsultorioUncheckedUpdateWithoutCatalogoClinicoItemsInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4427,6 +4697,7 @@ export type ConsultorioUncheckedUpdateWithoutCatalogoClinicoItemsInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutConsultorioNestedInput
   disponibilidades?: Prisma.DisponibilidadHorariaUncheckedUpdateManyWithoutConsultorioNestedInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedUpdateOneWithoutConsultorioNestedInput
 }
 
 export type ConsultorioCreateWithoutFichaAntecedentesInput = {
@@ -4446,6 +4717,8 @@ export type ConsultorioCreateWithoutFichaAntecedentesInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4472,6 +4745,7 @@ export type ConsultorioCreateWithoutFichaAntecedentesInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutConsultorioInput
   disponibilidades?: Prisma.DisponibilidadHorariaCreateNestedManyWithoutConsultorioInput
   fechasBloqueadas?: Prisma.FechaBloqueadaCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioUncheckedCreateWithoutFichaAntecedentesInput = {
@@ -4492,6 +4766,8 @@ export type ConsultorioUncheckedCreateWithoutFichaAntecedentesInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4518,6 +4794,7 @@ export type ConsultorioUncheckedCreateWithoutFichaAntecedentesInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutConsultorioInput
   disponibilidades?: Prisma.DisponibilidadHorariaUncheckedCreateNestedManyWithoutConsultorioInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioCreateOrConnectWithoutFichaAntecedentesInput = {
@@ -4553,6 +4830,8 @@ export type ConsultorioUpdateWithoutFichaAntecedentesInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4579,6 +4858,7 @@ export type ConsultorioUpdateWithoutFichaAntecedentesInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutConsultorioNestedInput
   disponibilidades?: Prisma.DisponibilidadHorariaUpdateManyWithoutConsultorioNestedInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUpdateOneWithoutConsultorioNestedInput
 }
 
 export type ConsultorioUncheckedUpdateWithoutFichaAntecedentesInput = {
@@ -4599,6 +4879,8 @@ export type ConsultorioUncheckedUpdateWithoutFichaAntecedentesInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4625,6 +4907,7 @@ export type ConsultorioUncheckedUpdateWithoutFichaAntecedentesInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutConsultorioNestedInput
   disponibilidades?: Prisma.DisponibilidadHorariaUncheckedUpdateManyWithoutConsultorioNestedInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedUpdateOneWithoutConsultorioNestedInput
 }
 
 export type ConsultorioCreateWithoutFichaAlergiasInput = {
@@ -4644,6 +4927,8 @@ export type ConsultorioCreateWithoutFichaAlergiasInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4670,6 +4955,7 @@ export type ConsultorioCreateWithoutFichaAlergiasInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutConsultorioInput
   disponibilidades?: Prisma.DisponibilidadHorariaCreateNestedManyWithoutConsultorioInput
   fechasBloqueadas?: Prisma.FechaBloqueadaCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioUncheckedCreateWithoutFichaAlergiasInput = {
@@ -4690,6 +4976,8 @@ export type ConsultorioUncheckedCreateWithoutFichaAlergiasInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4716,6 +5004,7 @@ export type ConsultorioUncheckedCreateWithoutFichaAlergiasInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutConsultorioInput
   disponibilidades?: Prisma.DisponibilidadHorariaUncheckedCreateNestedManyWithoutConsultorioInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioCreateOrConnectWithoutFichaAlergiasInput = {
@@ -4751,6 +5040,8 @@ export type ConsultorioUpdateWithoutFichaAlergiasInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4777,6 +5068,7 @@ export type ConsultorioUpdateWithoutFichaAlergiasInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutConsultorioNestedInput
   disponibilidades?: Prisma.DisponibilidadHorariaUpdateManyWithoutConsultorioNestedInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUpdateOneWithoutConsultorioNestedInput
 }
 
 export type ConsultorioUncheckedUpdateWithoutFichaAlergiasInput = {
@@ -4797,6 +5089,8 @@ export type ConsultorioUncheckedUpdateWithoutFichaAlergiasInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4823,6 +5117,7 @@ export type ConsultorioUncheckedUpdateWithoutFichaAlergiasInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutConsultorioNestedInput
   disponibilidades?: Prisma.DisponibilidadHorariaUncheckedUpdateManyWithoutConsultorioNestedInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedUpdateOneWithoutConsultorioNestedInput
 }
 
 export type ConsultorioCreateWithoutFichaMedicacionesInput = {
@@ -4842,6 +5137,8 @@ export type ConsultorioCreateWithoutFichaMedicacionesInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4868,6 +5165,7 @@ export type ConsultorioCreateWithoutFichaMedicacionesInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutConsultorioInput
   disponibilidades?: Prisma.DisponibilidadHorariaCreateNestedManyWithoutConsultorioInput
   fechasBloqueadas?: Prisma.FechaBloqueadaCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioUncheckedCreateWithoutFichaMedicacionesInput = {
@@ -4888,6 +5186,8 @@ export type ConsultorioUncheckedCreateWithoutFichaMedicacionesInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4914,6 +5214,7 @@ export type ConsultorioUncheckedCreateWithoutFichaMedicacionesInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutConsultorioInput
   disponibilidades?: Prisma.DisponibilidadHorariaUncheckedCreateNestedManyWithoutConsultorioInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioCreateOrConnectWithoutFichaMedicacionesInput = {
@@ -4949,6 +5250,8 @@ export type ConsultorioUpdateWithoutFichaMedicacionesInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4975,6 +5278,7 @@ export type ConsultorioUpdateWithoutFichaMedicacionesInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutConsultorioNestedInput
   disponibilidades?: Prisma.DisponibilidadHorariaUpdateManyWithoutConsultorioNestedInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUpdateOneWithoutConsultorioNestedInput
 }
 
 export type ConsultorioUncheckedUpdateWithoutFichaMedicacionesInput = {
@@ -4995,6 +5299,8 @@ export type ConsultorioUncheckedUpdateWithoutFichaMedicacionesInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5021,6 +5327,7 @@ export type ConsultorioUncheckedUpdateWithoutFichaMedicacionesInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutConsultorioNestedInput
   disponibilidades?: Prisma.DisponibilidadHorariaUncheckedUpdateManyWithoutConsultorioNestedInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedUpdateOneWithoutConsultorioNestedInput
 }
 
 export type ConsultorioCreateWithoutFichaEstudiosInput = {
@@ -5040,6 +5347,8 @@ export type ConsultorioCreateWithoutFichaEstudiosInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5066,6 +5375,7 @@ export type ConsultorioCreateWithoutFichaEstudiosInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutConsultorioInput
   disponibilidades?: Prisma.DisponibilidadHorariaCreateNestedManyWithoutConsultorioInput
   fechasBloqueadas?: Prisma.FechaBloqueadaCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioUncheckedCreateWithoutFichaEstudiosInput = {
@@ -5086,6 +5396,8 @@ export type ConsultorioUncheckedCreateWithoutFichaEstudiosInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5112,6 +5424,7 @@ export type ConsultorioUncheckedCreateWithoutFichaEstudiosInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutConsultorioInput
   disponibilidades?: Prisma.DisponibilidadHorariaUncheckedCreateNestedManyWithoutConsultorioInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioCreateOrConnectWithoutFichaEstudiosInput = {
@@ -5147,6 +5460,8 @@ export type ConsultorioUpdateWithoutFichaEstudiosInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5173,6 +5488,7 @@ export type ConsultorioUpdateWithoutFichaEstudiosInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutConsultorioNestedInput
   disponibilidades?: Prisma.DisponibilidadHorariaUpdateManyWithoutConsultorioNestedInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUpdateOneWithoutConsultorioNestedInput
 }
 
 export type ConsultorioUncheckedUpdateWithoutFichaEstudiosInput = {
@@ -5193,6 +5509,8 @@ export type ConsultorioUncheckedUpdateWithoutFichaEstudiosInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5219,6 +5537,7 @@ export type ConsultorioUncheckedUpdateWithoutFichaEstudiosInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutConsultorioNestedInput
   disponibilidades?: Prisma.DisponibilidadHorariaUncheckedUpdateManyWithoutConsultorioNestedInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedUpdateOneWithoutConsultorioNestedInput
 }
 
 export type ConsultorioCreateWithoutFichaSeccionesEstadoInput = {
@@ -5238,6 +5557,8 @@ export type ConsultorioCreateWithoutFichaSeccionesEstadoInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5264,6 +5585,7 @@ export type ConsultorioCreateWithoutFichaSeccionesEstadoInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutConsultorioInput
   disponibilidades?: Prisma.DisponibilidadHorariaCreateNestedManyWithoutConsultorioInput
   fechasBloqueadas?: Prisma.FechaBloqueadaCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioUncheckedCreateWithoutFichaSeccionesEstadoInput = {
@@ -5284,6 +5606,8 @@ export type ConsultorioUncheckedCreateWithoutFichaSeccionesEstadoInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5310,6 +5634,7 @@ export type ConsultorioUncheckedCreateWithoutFichaSeccionesEstadoInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutConsultorioInput
   disponibilidades?: Prisma.DisponibilidadHorariaUncheckedCreateNestedManyWithoutConsultorioInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioCreateOrConnectWithoutFichaSeccionesEstadoInput = {
@@ -5345,6 +5670,8 @@ export type ConsultorioUpdateWithoutFichaSeccionesEstadoInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5371,6 +5698,7 @@ export type ConsultorioUpdateWithoutFichaSeccionesEstadoInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutConsultorioNestedInput
   disponibilidades?: Prisma.DisponibilidadHorariaUpdateManyWithoutConsultorioNestedInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUpdateOneWithoutConsultorioNestedInput
 }
 
 export type ConsultorioUncheckedUpdateWithoutFichaSeccionesEstadoInput = {
@@ -5391,6 +5719,8 @@ export type ConsultorioUncheckedUpdateWithoutFichaSeccionesEstadoInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5417,6 +5747,7 @@ export type ConsultorioUncheckedUpdateWithoutFichaSeccionesEstadoInput = {
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutConsultorioNestedInput
   disponibilidades?: Prisma.DisponibilidadHorariaUncheckedUpdateManyWithoutConsultorioNestedInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedUpdateOneWithoutConsultorioNestedInput
 }
 
 export type ConsultorioCreateWithoutNotificacionesWhatsappInput = {
@@ -5436,6 +5767,8 @@ export type ConsultorioCreateWithoutNotificacionesWhatsappInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5462,6 +5795,7 @@ export type ConsultorioCreateWithoutNotificacionesWhatsappInput = {
   seriesTurno?: Prisma.SerieTurnoCreateNestedManyWithoutConsultorioInput
   disponibilidades?: Prisma.DisponibilidadHorariaCreateNestedManyWithoutConsultorioInput
   fechasBloqueadas?: Prisma.FechaBloqueadaCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioUncheckedCreateWithoutNotificacionesWhatsappInput = {
@@ -5482,6 +5816,8 @@ export type ConsultorioUncheckedCreateWithoutNotificacionesWhatsappInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5508,6 +5844,7 @@ export type ConsultorioUncheckedCreateWithoutNotificacionesWhatsappInput = {
   seriesTurno?: Prisma.SerieTurnoUncheckedCreateNestedManyWithoutConsultorioInput
   disponibilidades?: Prisma.DisponibilidadHorariaUncheckedCreateNestedManyWithoutConsultorioInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioCreateOrConnectWithoutNotificacionesWhatsappInput = {
@@ -5543,6 +5880,8 @@ export type ConsultorioUpdateWithoutNotificacionesWhatsappInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5569,6 +5908,7 @@ export type ConsultorioUpdateWithoutNotificacionesWhatsappInput = {
   seriesTurno?: Prisma.SerieTurnoUpdateManyWithoutConsultorioNestedInput
   disponibilidades?: Prisma.DisponibilidadHorariaUpdateManyWithoutConsultorioNestedInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUpdateOneWithoutConsultorioNestedInput
 }
 
 export type ConsultorioUncheckedUpdateWithoutNotificacionesWhatsappInput = {
@@ -5589,6 +5929,8 @@ export type ConsultorioUncheckedUpdateWithoutNotificacionesWhatsappInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5615,6 +5957,7 @@ export type ConsultorioUncheckedUpdateWithoutNotificacionesWhatsappInput = {
   seriesTurno?: Prisma.SerieTurnoUncheckedUpdateManyWithoutConsultorioNestedInput
   disponibilidades?: Prisma.DisponibilidadHorariaUncheckedUpdateManyWithoutConsultorioNestedInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedUpdateOneWithoutConsultorioNestedInput
 }
 
 export type ConsultorioCreateWithoutDisponibilidadesInput = {
@@ -5634,6 +5977,8 @@ export type ConsultorioCreateWithoutDisponibilidadesInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5660,6 +6005,7 @@ export type ConsultorioCreateWithoutDisponibilidadesInput = {
   seriesTurno?: Prisma.SerieTurnoCreateNestedManyWithoutConsultorioInput
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutConsultorioInput
   fechasBloqueadas?: Prisma.FechaBloqueadaCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioUncheckedCreateWithoutDisponibilidadesInput = {
@@ -5680,6 +6026,8 @@ export type ConsultorioUncheckedCreateWithoutDisponibilidadesInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5706,6 +6054,7 @@ export type ConsultorioUncheckedCreateWithoutDisponibilidadesInput = {
   seriesTurno?: Prisma.SerieTurnoUncheckedCreateNestedManyWithoutConsultorioInput
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutConsultorioInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioCreateOrConnectWithoutDisponibilidadesInput = {
@@ -5741,6 +6090,8 @@ export type ConsultorioUpdateWithoutDisponibilidadesInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5767,6 +6118,7 @@ export type ConsultorioUpdateWithoutDisponibilidadesInput = {
   seriesTurno?: Prisma.SerieTurnoUpdateManyWithoutConsultorioNestedInput
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutConsultorioNestedInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUpdateOneWithoutConsultorioNestedInput
 }
 
 export type ConsultorioUncheckedUpdateWithoutDisponibilidadesInput = {
@@ -5787,6 +6139,8 @@ export type ConsultorioUncheckedUpdateWithoutDisponibilidadesInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5813,6 +6167,7 @@ export type ConsultorioUncheckedUpdateWithoutDisponibilidadesInput = {
   seriesTurno?: Prisma.SerieTurnoUncheckedUpdateManyWithoutConsultorioNestedInput
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutConsultorioNestedInput
   fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedUpdateOneWithoutConsultorioNestedInput
 }
 
 export type ConsultorioCreateWithoutFechasBloqueadasInput = {
@@ -5832,6 +6187,8 @@ export type ConsultorioCreateWithoutFechasBloqueadasInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5858,6 +6215,7 @@ export type ConsultorioCreateWithoutFechasBloqueadasInput = {
   seriesTurno?: Prisma.SerieTurnoCreateNestedManyWithoutConsultorioInput
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutConsultorioInput
   disponibilidades?: Prisma.DisponibilidadHorariaCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioUncheckedCreateWithoutFechasBloqueadasInput = {
@@ -5878,6 +6236,8 @@ export type ConsultorioUncheckedCreateWithoutFechasBloqueadasInput = {
   modalidadAtencion?: $Enums.ModalidadAtencion
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5904,6 +6264,7 @@ export type ConsultorioUncheckedCreateWithoutFechasBloqueadasInput = {
   seriesTurno?: Prisma.SerieTurnoUncheckedCreateNestedManyWithoutConsultorioInput
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutConsultorioInput
   disponibilidades?: Prisma.DisponibilidadHorariaUncheckedCreateNestedManyWithoutConsultorioInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedCreateNestedOneWithoutConsultorioInput
 }
 
 export type ConsultorioCreateOrConnectWithoutFechasBloqueadasInput = {
@@ -5939,6 +6300,8 @@ export type ConsultorioUpdateWithoutFechasBloqueadasInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5965,6 +6328,7 @@ export type ConsultorioUpdateWithoutFechasBloqueadasInput = {
   seriesTurno?: Prisma.SerieTurnoUpdateManyWithoutConsultorioNestedInput
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutConsultorioNestedInput
   disponibilidades?: Prisma.DisponibilidadHorariaUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUpdateOneWithoutConsultorioNestedInput
 }
 
 export type ConsultorioUncheckedUpdateWithoutFechasBloqueadasInput = {
@@ -5985,6 +6349,8 @@ export type ConsultorioUncheckedUpdateWithoutFechasBloqueadasInput = {
   modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
   reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -6011,6 +6377,217 @@ export type ConsultorioUncheckedUpdateWithoutFechasBloqueadasInput = {
   seriesTurno?: Prisma.SerieTurnoUncheckedUpdateManyWithoutConsultorioNestedInput
   notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutConsultorioNestedInput
   disponibilidades?: Prisma.DisponibilidadHorariaUncheckedUpdateManyWithoutConsultorioNestedInput
+  mercadoPagoCuenta?: Prisma.MercadoPagoCuentaUncheckedUpdateOneWithoutConsultorioNestedInput
+}
+
+export type ConsultorioCreateWithoutMercadoPagoCuentaInput = {
+  nombre: string
+  slug: string
+  email?: string | null
+  telefono?: string | null
+  direccion?: string | null
+  ciudad?: string | null
+  provincia?: string | null
+  zonaHoraria?: string
+  diasCortePack?: number
+  duracionTurnoMinutos?: number
+  intervaloTurnoMinutos?: number
+  anticipacionReservaMinutos?: number
+  ventanaReservaDias?: number
+  modalidadAtencion?: $Enums.ModalidadAtencion
+  reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
+  activo?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  pacientes?: Prisma.PacienteCreateNestedManyWithoutConsultorioInput
+  profesionales?: Prisma.ProfesionalCreateNestedManyWithoutConsultorioInput
+  especialidades?: Prisma.EspecialidadCreateNestedManyWithoutConsultorioInput
+  obrasSociales?: Prisma.ObraSocialCreateNestedManyWithoutConsultorioInput
+  turnos?: Prisma.TurnoCreateNestedManyWithoutConsultorioInput
+  evoluciones?: Prisma.EvolucionCreateNestedManyWithoutConsultorioInput
+  profesionalEspecialidades?: Prisma.ProfesionalEspecialidadCreateNestedManyWithoutConsultorioInput
+  usuarios?: Prisma.UsuarioCreateNestedManyWithoutConsultorioInput
+  fichasIniciales?: Prisma.FichaInicialCreateNestedManyWithoutConsultorioInput
+  fichaAntecedentes?: Prisma.FichaAntecedenteCreateNestedManyWithoutConsultorioInput
+  fichaAlergias?: Prisma.FichaAlergiaCreateNestedManyWithoutConsultorioInput
+  fichaMedicaciones?: Prisma.FichaMedicacionCreateNestedManyWithoutConsultorioInput
+  fichaEstudios?: Prisma.FichaEstudioComplementarioCreateNestedManyWithoutConsultorioInput
+  fichaSeccionesEstado?: Prisma.FichaSeccionEstadoCreateNestedManyWithoutConsultorioInput
+  catalogoClinicoItems?: Prisma.CatalogoClinicoItemCreateNestedManyWithoutConsultorioInput
+  especialidadesOcultas?: Prisma.ConsultorioEspecialidadOcultaCreateNestedManyWithoutConsultorioInput
+  obrasSocialesOcultas?: Prisma.ConsultorioObraSocialOcultaCreateNestedManyWithoutConsultorioInput
+  fichaAlertasCampo?: Prisma.FichaAlertaCampoCreateNestedManyWithoutConsultorioInput
+  gruposEvolucion?: Prisma.GrupoEvolucionCreateNestedManyWithoutConsultorioInput
+  plantillasEvolucion?: Prisma.PlantillaEvolucionCreateNestedManyWithoutConsultorioInput
+  seriesTurno?: Prisma.SerieTurnoCreateNestedManyWithoutConsultorioInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappCreateNestedManyWithoutConsultorioInput
+  disponibilidades?: Prisma.DisponibilidadHorariaCreateNestedManyWithoutConsultorioInput
+  fechasBloqueadas?: Prisma.FechaBloqueadaCreateNestedManyWithoutConsultorioInput
+}
+
+export type ConsultorioUncheckedCreateWithoutMercadoPagoCuentaInput = {
+  id?: number
+  nombre: string
+  slug: string
+  email?: string | null
+  telefono?: string | null
+  direccion?: string | null
+  ciudad?: string | null
+  provincia?: string | null
+  zonaHoraria?: string
+  diasCortePack?: number
+  duracionTurnoMinutos?: number
+  intervaloTurnoMinutos?: number
+  anticipacionReservaMinutos?: number
+  ventanaReservaDias?: number
+  modalidadAtencion?: $Enums.ModalidadAtencion
+  reservasOnlineActivas?: boolean
+  reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: number | null
+  activo?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  pacientes?: Prisma.PacienteUncheckedCreateNestedManyWithoutConsultorioInput
+  profesionales?: Prisma.ProfesionalUncheckedCreateNestedManyWithoutConsultorioInput
+  especialidades?: Prisma.EspecialidadUncheckedCreateNestedManyWithoutConsultorioInput
+  obrasSociales?: Prisma.ObraSocialUncheckedCreateNestedManyWithoutConsultorioInput
+  turnos?: Prisma.TurnoUncheckedCreateNestedManyWithoutConsultorioInput
+  evoluciones?: Prisma.EvolucionUncheckedCreateNestedManyWithoutConsultorioInput
+  profesionalEspecialidades?: Prisma.ProfesionalEspecialidadUncheckedCreateNestedManyWithoutConsultorioInput
+  usuarios?: Prisma.UsuarioUncheckedCreateNestedManyWithoutConsultorioInput
+  fichasIniciales?: Prisma.FichaInicialUncheckedCreateNestedManyWithoutConsultorioInput
+  fichaAntecedentes?: Prisma.FichaAntecedenteUncheckedCreateNestedManyWithoutConsultorioInput
+  fichaAlergias?: Prisma.FichaAlergiaUncheckedCreateNestedManyWithoutConsultorioInput
+  fichaMedicaciones?: Prisma.FichaMedicacionUncheckedCreateNestedManyWithoutConsultorioInput
+  fichaEstudios?: Prisma.FichaEstudioComplementarioUncheckedCreateNestedManyWithoutConsultorioInput
+  fichaSeccionesEstado?: Prisma.FichaSeccionEstadoUncheckedCreateNestedManyWithoutConsultorioInput
+  catalogoClinicoItems?: Prisma.CatalogoClinicoItemUncheckedCreateNestedManyWithoutConsultorioInput
+  especialidadesOcultas?: Prisma.ConsultorioEspecialidadOcultaUncheckedCreateNestedManyWithoutConsultorioInput
+  obrasSocialesOcultas?: Prisma.ConsultorioObraSocialOcultaUncheckedCreateNestedManyWithoutConsultorioInput
+  fichaAlertasCampo?: Prisma.FichaAlertaCampoUncheckedCreateNestedManyWithoutConsultorioInput
+  gruposEvolucion?: Prisma.GrupoEvolucionUncheckedCreateNestedManyWithoutConsultorioInput
+  plantillasEvolucion?: Prisma.PlantillaEvolucionUncheckedCreateNestedManyWithoutConsultorioInput
+  seriesTurno?: Prisma.SerieTurnoUncheckedCreateNestedManyWithoutConsultorioInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedCreateNestedManyWithoutConsultorioInput
+  disponibilidades?: Prisma.DisponibilidadHorariaUncheckedCreateNestedManyWithoutConsultorioInput
+  fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedCreateNestedManyWithoutConsultorioInput
+}
+
+export type ConsultorioCreateOrConnectWithoutMercadoPagoCuentaInput = {
+  where: Prisma.ConsultorioWhereUniqueInput
+  create: Prisma.XOR<Prisma.ConsultorioCreateWithoutMercadoPagoCuentaInput, Prisma.ConsultorioUncheckedCreateWithoutMercadoPagoCuentaInput>
+}
+
+export type ConsultorioUpsertWithoutMercadoPagoCuentaInput = {
+  update: Prisma.XOR<Prisma.ConsultorioUpdateWithoutMercadoPagoCuentaInput, Prisma.ConsultorioUncheckedUpdateWithoutMercadoPagoCuentaInput>
+  create: Prisma.XOR<Prisma.ConsultorioCreateWithoutMercadoPagoCuentaInput, Prisma.ConsultorioUncheckedCreateWithoutMercadoPagoCuentaInput>
+  where?: Prisma.ConsultorioWhereInput
+}
+
+export type ConsultorioUpdateToOneWithWhereWithoutMercadoPagoCuentaInput = {
+  where?: Prisma.ConsultorioWhereInput
+  data: Prisma.XOR<Prisma.ConsultorioUpdateWithoutMercadoPagoCuentaInput, Prisma.ConsultorioUncheckedUpdateWithoutMercadoPagoCuentaInput>
+}
+
+export type ConsultorioUpdateWithoutMercadoPagoCuentaInput = {
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  direccion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ciudad?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provincia?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  zonaHoraria?: Prisma.StringFieldUpdateOperationsInput | string
+  diasCortePack?: Prisma.IntFieldUpdateOperationsInput | number
+  duracionTurnoMinutos?: Prisma.IntFieldUpdateOperationsInput | number
+  intervaloTurnoMinutos?: Prisma.IntFieldUpdateOperationsInput | number
+  anticipacionReservaMinutos?: Prisma.IntFieldUpdateOperationsInput | number
+  ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
+  modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
+  reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pacientes?: Prisma.PacienteUpdateManyWithoutConsultorioNestedInput
+  profesionales?: Prisma.ProfesionalUpdateManyWithoutConsultorioNestedInput
+  especialidades?: Prisma.EspecialidadUpdateManyWithoutConsultorioNestedInput
+  obrasSociales?: Prisma.ObraSocialUpdateManyWithoutConsultorioNestedInput
+  turnos?: Prisma.TurnoUpdateManyWithoutConsultorioNestedInput
+  evoluciones?: Prisma.EvolucionUpdateManyWithoutConsultorioNestedInput
+  profesionalEspecialidades?: Prisma.ProfesionalEspecialidadUpdateManyWithoutConsultorioNestedInput
+  usuarios?: Prisma.UsuarioUpdateManyWithoutConsultorioNestedInput
+  fichasIniciales?: Prisma.FichaInicialUpdateManyWithoutConsultorioNestedInput
+  fichaAntecedentes?: Prisma.FichaAntecedenteUpdateManyWithoutConsultorioNestedInput
+  fichaAlergias?: Prisma.FichaAlergiaUpdateManyWithoutConsultorioNestedInput
+  fichaMedicaciones?: Prisma.FichaMedicacionUpdateManyWithoutConsultorioNestedInput
+  fichaEstudios?: Prisma.FichaEstudioComplementarioUpdateManyWithoutConsultorioNestedInput
+  fichaSeccionesEstado?: Prisma.FichaSeccionEstadoUpdateManyWithoutConsultorioNestedInput
+  catalogoClinicoItems?: Prisma.CatalogoClinicoItemUpdateManyWithoutConsultorioNestedInput
+  especialidadesOcultas?: Prisma.ConsultorioEspecialidadOcultaUpdateManyWithoutConsultorioNestedInput
+  obrasSocialesOcultas?: Prisma.ConsultorioObraSocialOcultaUpdateManyWithoutConsultorioNestedInput
+  fichaAlertasCampo?: Prisma.FichaAlertaCampoUpdateManyWithoutConsultorioNestedInput
+  gruposEvolucion?: Prisma.GrupoEvolucionUpdateManyWithoutConsultorioNestedInput
+  plantillasEvolucion?: Prisma.PlantillaEvolucionUpdateManyWithoutConsultorioNestedInput
+  seriesTurno?: Prisma.SerieTurnoUpdateManyWithoutConsultorioNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUpdateManyWithoutConsultorioNestedInput
+  disponibilidades?: Prisma.DisponibilidadHorariaUpdateManyWithoutConsultorioNestedInput
+  fechasBloqueadas?: Prisma.FechaBloqueadaUpdateManyWithoutConsultorioNestedInput
+}
+
+export type ConsultorioUncheckedUpdateWithoutMercadoPagoCuentaInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  direccion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ciudad?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provincia?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  zonaHoraria?: Prisma.StringFieldUpdateOperationsInput | string
+  diasCortePack?: Prisma.IntFieldUpdateOperationsInput | number
+  duracionTurnoMinutos?: Prisma.IntFieldUpdateOperationsInput | number
+  intervaloTurnoMinutos?: Prisma.IntFieldUpdateOperationsInput | number
+  anticipacionReservaMinutos?: Prisma.IntFieldUpdateOperationsInput | number
+  ventanaReservaDias?: Prisma.IntFieldUpdateOperationsInput | number
+  modalidadAtencion?: Prisma.EnumModalidadAtencionFieldUpdateOperationsInput | $Enums.ModalidadAtencion
+  reservasOnlineActivas?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pacientes?: Prisma.PacienteUncheckedUpdateManyWithoutConsultorioNestedInput
+  profesionales?: Prisma.ProfesionalUncheckedUpdateManyWithoutConsultorioNestedInput
+  especialidades?: Prisma.EspecialidadUncheckedUpdateManyWithoutConsultorioNestedInput
+  obrasSociales?: Prisma.ObraSocialUncheckedUpdateManyWithoutConsultorioNestedInput
+  turnos?: Prisma.TurnoUncheckedUpdateManyWithoutConsultorioNestedInput
+  evoluciones?: Prisma.EvolucionUncheckedUpdateManyWithoutConsultorioNestedInput
+  profesionalEspecialidades?: Prisma.ProfesionalEspecialidadUncheckedUpdateManyWithoutConsultorioNestedInput
+  usuarios?: Prisma.UsuarioUncheckedUpdateManyWithoutConsultorioNestedInput
+  fichasIniciales?: Prisma.FichaInicialUncheckedUpdateManyWithoutConsultorioNestedInput
+  fichaAntecedentes?: Prisma.FichaAntecedenteUncheckedUpdateManyWithoutConsultorioNestedInput
+  fichaAlergias?: Prisma.FichaAlergiaUncheckedUpdateManyWithoutConsultorioNestedInput
+  fichaMedicaciones?: Prisma.FichaMedicacionUncheckedUpdateManyWithoutConsultorioNestedInput
+  fichaEstudios?: Prisma.FichaEstudioComplementarioUncheckedUpdateManyWithoutConsultorioNestedInput
+  fichaSeccionesEstado?: Prisma.FichaSeccionEstadoUncheckedUpdateManyWithoutConsultorioNestedInput
+  catalogoClinicoItems?: Prisma.CatalogoClinicoItemUncheckedUpdateManyWithoutConsultorioNestedInput
+  especialidadesOcultas?: Prisma.ConsultorioEspecialidadOcultaUncheckedUpdateManyWithoutConsultorioNestedInput
+  obrasSocialesOcultas?: Prisma.ConsultorioObraSocialOcultaUncheckedUpdateManyWithoutConsultorioNestedInput
+  fichaAlertasCampo?: Prisma.FichaAlertaCampoUncheckedUpdateManyWithoutConsultorioNestedInput
+  gruposEvolucion?: Prisma.GrupoEvolucionUncheckedUpdateManyWithoutConsultorioNestedInput
+  plantillasEvolucion?: Prisma.PlantillaEvolucionUncheckedUpdateManyWithoutConsultorioNestedInput
+  seriesTurno?: Prisma.SerieTurnoUncheckedUpdateManyWithoutConsultorioNestedInput
+  notificacionesWhatsapp?: Prisma.NotificacionWhatsappUncheckedUpdateManyWithoutConsultorioNestedInput
+  disponibilidades?: Prisma.DisponibilidadHorariaUncheckedUpdateManyWithoutConsultorioNestedInput
+  fechasBloqueadas?: Prisma.FechaBloqueadaUncheckedUpdateManyWithoutConsultorioNestedInput
 }
 
 
@@ -6269,6 +6846,8 @@ export type ConsultorioSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   modalidadAtencion?: boolean
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: boolean
   activo?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -6296,6 +6875,7 @@ export type ConsultorioSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   notificacionesWhatsapp?: boolean | Prisma.Consultorio$notificacionesWhatsappArgs<ExtArgs>
   disponibilidades?: boolean | Prisma.Consultorio$disponibilidadesArgs<ExtArgs>
   fechasBloqueadas?: boolean | Prisma.Consultorio$fechasBloqueadasArgs<ExtArgs>
+  mercadoPagoCuenta?: boolean | Prisma.Consultorio$mercadoPagoCuentaArgs<ExtArgs>
   _count?: boolean | Prisma.ConsultorioCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["consultorio"]>
 
@@ -6319,12 +6899,14 @@ export type ConsultorioSelectScalar = {
   modalidadAtencion?: boolean
   reservasOnlineActivas?: boolean
   reservasSoloConsulta?: boolean
+  senaActiva?: boolean
+  senaMonto?: boolean
   activo?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ConsultorioOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nombre" | "slug" | "email" | "telefono" | "direccion" | "ciudad" | "provincia" | "zonaHoraria" | "diasCortePack" | "duracionTurnoMinutos" | "intervaloTurnoMinutos" | "anticipacionReservaMinutos" | "ventanaReservaDias" | "modalidadAtencion" | "reservasOnlineActivas" | "reservasSoloConsulta" | "activo" | "createdAt" | "updatedAt", ExtArgs["result"]["consultorio"]>
+export type ConsultorioOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nombre" | "slug" | "email" | "telefono" | "direccion" | "ciudad" | "provincia" | "zonaHoraria" | "diasCortePack" | "duracionTurnoMinutos" | "intervaloTurnoMinutos" | "anticipacionReservaMinutos" | "ventanaReservaDias" | "modalidadAtencion" | "reservasOnlineActivas" | "reservasSoloConsulta" | "senaActiva" | "senaMonto" | "activo" | "createdAt" | "updatedAt", ExtArgs["result"]["consultorio"]>
 export type ConsultorioInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   pacientes?: boolean | Prisma.Consultorio$pacientesArgs<ExtArgs>
   profesionales?: boolean | Prisma.Consultorio$profesionalesArgs<ExtArgs>
@@ -6350,6 +6932,7 @@ export type ConsultorioInclude<ExtArgs extends runtime.Types.Extensions.Internal
   notificacionesWhatsapp?: boolean | Prisma.Consultorio$notificacionesWhatsappArgs<ExtArgs>
   disponibilidades?: boolean | Prisma.Consultorio$disponibilidadesArgs<ExtArgs>
   fechasBloqueadas?: boolean | Prisma.Consultorio$fechasBloqueadasArgs<ExtArgs>
+  mercadoPagoCuenta?: boolean | Prisma.Consultorio$mercadoPagoCuentaArgs<ExtArgs>
   _count?: boolean | Prisma.ConsultorioCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -6380,6 +6963,7 @@ export type $ConsultorioPayload<ExtArgs extends runtime.Types.Extensions.Interna
     notificacionesWhatsapp: Prisma.$NotificacionWhatsappPayload<ExtArgs>[]
     disponibilidades: Prisma.$DisponibilidadHorariaPayload<ExtArgs>[]
     fechasBloqueadas: Prisma.$FechaBloqueadaPayload<ExtArgs>[]
+    mercadoPagoCuenta: Prisma.$MercadoPagoCuentaPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -6399,6 +6983,8 @@ export type $ConsultorioPayload<ExtArgs extends runtime.Types.Extensions.Interna
     modalidadAtencion: $Enums.ModalidadAtencion
     reservasOnlineActivas: boolean
     reservasSoloConsulta: boolean
+    senaActiva: boolean
+    senaMonto: number | null
     activo: boolean
     createdAt: Date
     updatedAt: Date
@@ -6766,6 +7352,7 @@ export interface Prisma__ConsultorioClient<T, Null = never, ExtArgs extends runt
   notificacionesWhatsapp<T extends Prisma.Consultorio$notificacionesWhatsappArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Consultorio$notificacionesWhatsappArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificacionWhatsappPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   disponibilidades<T extends Prisma.Consultorio$disponibilidadesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Consultorio$disponibilidadesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DisponibilidadHorariaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   fechasBloqueadas<T extends Prisma.Consultorio$fechasBloqueadasArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Consultorio$fechasBloqueadasArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FechaBloqueadaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  mercadoPagoCuenta<T extends Prisma.Consultorio$mercadoPagoCuentaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Consultorio$mercadoPagoCuentaArgs<ExtArgs>>): Prisma.Prisma__MercadoPagoCuentaClient<runtime.Types.Result.GetResult<Prisma.$MercadoPagoCuentaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -6812,6 +7399,8 @@ export interface ConsultorioFieldRefs {
   readonly modalidadAtencion: Prisma.FieldRef<"Consultorio", 'ModalidadAtencion'>
   readonly reservasOnlineActivas: Prisma.FieldRef<"Consultorio", 'Boolean'>
   readonly reservasSoloConsulta: Prisma.FieldRef<"Consultorio", 'Boolean'>
+  readonly senaActiva: Prisma.FieldRef<"Consultorio", 'Boolean'>
+  readonly senaMonto: Prisma.FieldRef<"Consultorio", 'Int'>
   readonly activo: Prisma.FieldRef<"Consultorio", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Consultorio", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Consultorio", 'DateTime'>
@@ -7736,6 +8325,25 @@ export type Consultorio$fechasBloqueadasArgs<ExtArgs extends runtime.Types.Exten
   take?: number
   skip?: number
   distinct?: Prisma.FechaBloqueadaScalarFieldEnum | Prisma.FechaBloqueadaScalarFieldEnum[]
+}
+
+/**
+ * Consultorio.mercadoPagoCuenta
+ */
+export type Consultorio$mercadoPagoCuentaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MercadoPagoCuenta
+   */
+  select?: Prisma.MercadoPagoCuentaSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MercadoPagoCuenta
+   */
+  omit?: Prisma.MercadoPagoCuentaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MercadoPagoCuentaInclude<ExtArgs> | null
+  where?: Prisma.MercadoPagoCuentaWhereInput
 }
 
 /**

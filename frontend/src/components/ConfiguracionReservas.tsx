@@ -20,6 +20,8 @@ type AgendaForm = {
   ventanaReservaDias: number
   modalidadAtencion: ModalidadAtencion
   reservasSoloConsulta: boolean
+  senaActiva: boolean
+  senaMonto: string
 }
 
 // Lunes primero, como se lee una agenda.
@@ -59,6 +61,8 @@ function formDesde(c: Consultorio): AgendaForm {
     ventanaReservaDias: c.ventanaReservaDias,
     modalidadAtencion: c.modalidadAtencion,
     reservasSoloConsulta: c.reservasSoloConsulta,
+    senaActiva: c.senaActiva,
+    senaMonto: c.senaMonto ? String(c.senaMonto) : '',
   }
 }
 
@@ -170,7 +174,7 @@ const SECCIONES: { key: Seccion; texto: string; detalle: string }[] = [
   { key: 'turnos', texto: 'Turnos', detalle: 'Duración y anticipación' },
   { key: 'disponibilidad', texto: 'Disponibilidad', detalle: 'Días, horarios y profesionales' },
   { key: 'bloqueos', texto: 'Fechas bloqueadas', detalle: 'Feriados y vacaciones' },
-  { key: 'senas', texto: 'Cobro de señas', detalle: 'Próximamente' },
+  { key: 'senas', texto: 'Cobro de señas', detalle: 'Mercado Pago' },
 ]
 
 function fechaCorta(fecha: string) {
@@ -300,8 +304,24 @@ function FechasBloqueadas({ hoy }: { hoy: string }) {
   )
 }
 
+// Vuelta del OAuth de Mercado Pago: /?mp=conectado | /?mp=error.
+const RESULTADO_MP = new URLSearchParams(window.location.search).get('mp')
+
+function formatoPesos(monto: number) {
+  return new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 }).format(monto)
+}
+
 export default function ConfiguracionReservas() {
-  const [seccion, setSeccion] = useState<Seccion>('general')
+  const [seccion, setSeccion] = useState<Seccion>(RESULTADO_MP ? 'senas' : 'general')
+  const [mp, setMp] = useState<api.MercadoPagoEstado | null>(null)
+  const [mpCargando, setMpCargando] = useState(false)
+  const [mpAviso] = useState(RESULTADO_MP)
+
+  useEffect(() => {
+    api.getMercadoPago().then(setMp).catch(() => setMp({ disponible: false, conectada: false, cuenta: null }))
+    // Limpia ?mp= de la URL para que un F5 no repita el aviso.
+    if (RESULTADO_MP) window.history.replaceState(null, '', window.location.pathname)
+  }, [])
   const [consultorio, setConsultorio] = useState<Consultorio | null>(null)
   const [form, setForm] = useState<AgendaForm | null>(null)
   const [franjasGuardadas, setFranjasGuardadas] = useState<FranjaDisponibilidad[]>([])
@@ -350,7 +370,12 @@ export default function ConfiguracionReservas() {
     setSaving(true)
     setError(null)
     try {
-      const actualizado = await api.patchConsultorio({ ...form, duracionTurnoMinutos: duracion, intervaloTurnoMinutos: intervalo })
+      const actualizado = await api.patchConsultorio({
+        ...form,
+        duracionTurnoMinutos: duracion,
+        intervaloTurnoMinutos: intervalo,
+        senaMonto: form.senaMonto.trim() ? Number(form.senaMonto) : null,
+      })
       await api.putDisponibilidad(null, franjasConsultorio)
       api.setConsultorioDuracionTurno(actualizado.duracionTurnoMinutos)
       setConsultorio(actualizado)
@@ -596,21 +621,93 @@ export default function ConfiguracionReservas() {
 
           {seccion === 'senas' ? (
             <>
-              <div className="kq-option-row kq-option-row--disabled">
-                <div>
-                  <strong>Cobrar seña al reservar <span className="kq-soon">Próximamente</span></strong>
-                  <p>El paciente paga una seña online para confirmar el turno. Reduce las ausencias y se descuenta del valor de la sesión.</p>
+              {mpAviso === 'conectado' ? <p className="kq-notice kq-notice--ok">✓ Tu cuenta de Mercado Pago quedó conectada.</p> : null}
+              {mpAviso === 'error' ? <p className="kq-notice kq-notice--error">No se pudo conectar Mercado Pago. Probá de nuevo.</p> : null}
+
+              <section className={`kq-mp-card${mp?.conectada ? ' kq-mp-card--on' : ''}`}>
+                <span className="kq-mp-logo" aria-hidden="true">MP</span>
+                <div className="kq-mp-info">
+                  <strong>Mercado Pago</strong>
+                  {mp === null ? (
+                    <p>Cargando…</p>
+                  ) : mp.conectada ? (
+                    <p>Conectada{mp.cuenta && !mp.cuenta.liveMode ? ' (modo prueba)' : ''}. Las señas se acreditan directo en tu cuenta.</p>
+                  ) : mp.disponible ? (
+                    <p>Conectá la cuenta donde querés recibir las señas. Kineq nunca ve tu contraseña.</p>
+                  ) : (
+                    <p>La conexión con Mercado Pago todavía no está habilitada en Kineq.</p>
+                  )}
                 </div>
-                <Interruptor activo={false} etiqueta="Cobrar seña (próximamente)" disabled onChange={() => undefined} />
+                {mp?.conectada ? (
+                  <button
+                    type="button"
+                    className="ghost-button"
+                    disabled={mpCargando}
+                    onClick={() => {
+                      setMpCargando(true)
+                      api.desconectarMercadoPago()
+                        .then(() => {
+                          setMp({ ...mp, conectada: false, cuenta: null })
+                          update({ senaActiva: false })
+                          setConsultorio((c) => (c ? { ...c, senaActiva: false } : c))
+                        })
+                        .catch((e) => setError(getErrorMessage(e, 'No se pudo desconectar.')))
+                        .finally(() => setMpCargando(false))
+                    }}
+                  >
+                    Desconectar
+                  </button>
+                ) : mp?.disponible ? (
+                  <button
+                    type="button"
+                    className="primary-button kq-mp-connect"
+                    disabled={mpCargando}
+                    onClick={() => {
+                      setMpCargando(true)
+                      api.conectarMercadoPago()
+                        .then(({ url }) => { window.location.href = url })
+                        .catch((e) => { setError(getErrorMessage(e, 'No se pudo iniciar la conexión.')); setMpCargando(false) })
+                    }}
+                  >
+                    {mpCargando ? 'Abriendo…' : 'Conectar con Mercado Pago'}
+                  </button>
+                ) : null}
+              </section>
+
+              <h3 className="kq-subtitle">Seña</h3>
+              <div className="ficha-form-grid">
+                <label className="ficha-field">
+                  <span>Monto de la seña</span>
+                  <span className="kq-suffix-input kq-prefix-input">
+                    <span>$</span>
+                    <input type="number" min={1} step={100} placeholder="Ej.: 5000" value={form.senaMonto} onChange={(e) => update({ senaMonto: e.target.value })} />
+                  </span>
+                  <small className="ficha-saving-hint">El mismo monto para cualquier turno reservado online.</small>
+                </label>
               </div>
-              <div className="kq-empty">
-                <strong>Medios de pago</strong>
-                <span>Vas a poder conectar Mercado Pago para cobrar las señas. Estamos trabajando en esta función.</span>
+              <div className={`kq-option-row${mp?.conectada ? '' : ' kq-option-row--disabled'}`}>
+                <div>
+                  <strong>Cobrar seña al reservar</strong>
+                  <p>
+                    El paciente paga la seña por Mercado Pago para confirmar el turno. El horario queda reservado 15 minutos esperando el pago; si no paga, se libera solo.
+                    Si un paciente cancela, la devolución la hacés vos desde Mercado Pago.
+                  </p>
+                </div>
+                <Interruptor
+                  activo={form.senaActiva}
+                  etiqueta="Cobrar seña al reservar"
+                  disabled={!mp?.conectada}
+                  onChange={(v) => update({ senaActiva: v })}
+                />
               </div>
+              {form.senaActiva && Number(form.senaMonto) > 0 ? (
+                <p className="kq-example">Tus pacientes van a pagar <b>{formatoPesos(Number(form.senaMonto))}</b> de seña al reservar online.</p>
+              ) : null}
+              {barraGuardar}
             </>
           ) : null}
 
-          {seccion !== 'bloqueos' && seccion !== 'senas' && error ? <p className="evolution-form-error">{error}</p> : null}
+          {seccion !== 'bloqueos' && error ? <p className="evolution-form-error">{error}</p> : null}
         </div>
       </div>
     </div>

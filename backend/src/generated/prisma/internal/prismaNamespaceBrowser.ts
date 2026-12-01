@@ -77,7 +77,8 @@ export const ModelName = {
   FichaSeccionEstado: 'FichaSeccionEstado',
   NotificacionWhatsapp: 'NotificacionWhatsapp',
   DisponibilidadHoraria: 'DisponibilidadHoraria',
-  FechaBloqueada: 'FechaBloqueada'
+  FechaBloqueada: 'FechaBloqueada',
+  MercadoPagoCuenta: 'MercadoPagoCuenta'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -114,6 +115,8 @@ export const ConsultorioScalarFieldEnum = {
   modalidadAtencion: 'modalidadAtencion',
   reservasOnlineActivas: 'reservasOnlineActivas',
   reservasSoloConsulta: 'reservasSoloConsulta',
+  senaActiva: 'senaActiva',
+  senaMonto: 'senaMonto',
   activo: 'activo',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -263,6 +266,12 @@ export const TurnoScalarFieldEnum = {
   motivoReprogramacion: 'motivoReprogramacion',
   origen: 'origen',
   modalidad: 'modalidad',
+  senaEstado: 'senaEstado',
+  senaMonto: 'senaMonto',
+  senaVenceAt: 'senaVenceAt',
+  senaPagadaAt: 'senaPagadaAt',
+  mpPaymentId: 'mpPaymentId',
+  reservaCodigo: 'reservaCodigo',
   eliminadoAt: 'eliminadoAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -568,6 +577,21 @@ export const FechaBloqueadaScalarFieldEnum = {
 export type FechaBloqueadaScalarFieldEnum = (typeof FechaBloqueadaScalarFieldEnum)[keyof typeof FechaBloqueadaScalarFieldEnum]
 
 
+export const MercadoPagoCuentaScalarFieldEnum = {
+  id: 'id',
+  consultorioId: 'consultorioId',
+  mpUserId: 'mpUserId',
+  accessTokenEnc: 'accessTokenEnc',
+  refreshTokenEnc: 'refreshTokenEnc',
+  liveMode: 'liveMode',
+  expiraAt: 'expiraAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MercadoPagoCuentaScalarFieldEnum = (typeof MercadoPagoCuentaScalarFieldEnum)[keyof typeof MercadoPagoCuentaScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -655,7 +679,9 @@ export type ObraSocialOrderByRelevanceFieldEnum = (typeof ObraSocialOrderByRelev
 
 export const TurnoOrderByRelevanceFieldEnum = {
   notas: 'notas',
-  motivoReprogramacion: 'motivoReprogramacion'
+  motivoReprogramacion: 'motivoReprogramacion',
+  mpPaymentId: 'mpPaymentId',
+  reservaCodigo: 'reservaCodigo'
 } as const
 
 export type TurnoOrderByRelevanceFieldEnum = (typeof TurnoOrderByRelevanceFieldEnum)[keyof typeof TurnoOrderByRelevanceFieldEnum]
@@ -816,4 +842,13 @@ export const FechaBloqueadaOrderByRelevanceFieldEnum = {
 } as const
 
 export type FechaBloqueadaOrderByRelevanceFieldEnum = (typeof FechaBloqueadaOrderByRelevanceFieldEnum)[keyof typeof FechaBloqueadaOrderByRelevanceFieldEnum]
+
+
+export const MercadoPagoCuentaOrderByRelevanceFieldEnum = {
+  mpUserId: 'mpUserId',
+  accessTokenEnc: 'accessTokenEnc',
+  refreshTokenEnc: 'refreshTokenEnc'
+} as const
+
+export type MercadoPagoCuentaOrderByRelevanceFieldEnum = (typeof MercadoPagoCuentaOrderByRelevanceFieldEnum)[keyof typeof MercadoPagoCuentaOrderByRelevanceFieldEnum]
 

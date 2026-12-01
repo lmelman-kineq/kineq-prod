@@ -35,6 +35,8 @@ export type TurnosPageItem = {
   grupoId?: number | null
   status: TurnoStatus
   motivoReprogramacion?: string | null
+  senaEstado?: 'PENDIENTE' | 'PAGADA' | 'VENCIDA' | null
+  senaMonto?: number | null
   startAttention?: string | null
   color: string
   updatedAt?: string

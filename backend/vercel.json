@@ -1,3 +1,6 @@
 {
-  "crons": [{ "path": "/cron/whatsapp", "schedule": "*/5 * * * *" }]
+  "crons": [
+    { "path": "/cron/whatsapp", "schedule": "*/5 * * * *" },
+    { "path": "/cron/reservas", "schedule": "*/5 * * * *" }
+  ]
 }

@@ -8812,3 +8812,74 @@ select:disabled {
     align-items: stretch;
   }
 }
+
+/* Cobro de señas: input con prefijo "$" y tarjeta de Mercado Pago. */
+.kq-prefix-input > span {
+  order: -1;
+  border-left: none;
+  border-right: 1px solid var(--color-border);
+}
+
+.kq-notice {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.kq-notice--ok {
+  background: color-mix(in srgb, var(--color-success) 14%, transparent);
+  color: var(--color-success);
+}
+
+.kq-notice--error {
+  background: color-mix(in srgb, var(--color-danger) 14%, transparent);
+  color: var(--color-danger);
+}
+
+.kq-mp-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+}
+
+.kq-mp-card--on {
+  border-color: var(--color-success);
+}
+
+.kq-mp-logo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #009ee3;
+  color: #fff;
+  font-weight: 800;
+}
+
+.kq-mp-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.kq-mp-info p {
+  margin: 2px 0 0;
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+@media (max-width: 640px) {
+  .kq-mp-card {
+    flex-wrap: wrap;
+  }
+
+  .kq-mp-card > button {
+    width: 100%;
+  }
+}

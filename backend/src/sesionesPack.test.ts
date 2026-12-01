@@ -15,7 +15,7 @@ describe('calcularNumerosSesion', () => {
     expect([n.get(a.id), n.get(b.id), n.get(c.id)]).toEqual([1, 2, 3])
   })
 
-  it('un hueco mayor al corte arranca un pack nuevo del mismo diagnóstico', () => {
+  it('un hueco mayor al corte arranca un pack nuevo', () => {
     const a = turno('2026-01-10')
     const b = turno('2026-01-17')
     const c = turno('2026-07-01')
@@ -32,13 +32,21 @@ describe('calcularNumerosSesion', () => {
     expect([n.get(a.id), n.get(b.id), n.get(c.id), n.get(d.id)]).toEqual([1, 2, 1, 2])
   })
 
-  it('cada diagnóstico (y "sin diagnóstico") numera por separado', () => {
+  it('el diagnóstico no separa la numeración: es una sola cuenta consecutiva por paciente', () => {
     const lumbar = turno('2026-01-10', { grupoId: 1 })
     const cervical = turno('2026-01-11', { grupoId: 2 })
     const sinDx = turno('2026-01-12', { grupoId: null })
     const lumbar2 = turno('2026-01-13', { grupoId: 1 })
     const n = calcularNumerosSesion([lumbar, cervical, sinDx, lumbar2], 60)
-    expect([n.get(lumbar.id), n.get(cervical.id), n.get(sinDx.id), n.get(lumbar2.id)]).toEqual([1, 1, 1, 2])
+    expect([n.get(lumbar.id), n.get(cervical.id), n.get(sinDx.id), n.get(lumbar2.id)]).toEqual([1, 2, 3, 4])
+  })
+
+  it('cambiar de diagnóstico sin marcar "Comienzo de módulo" no reinicia; marcándolo, sí', () => {
+    const a = turno('2026-04-01', { grupoId: 1 })
+    const b = turno('2026-04-08', { grupoId: 2 })
+    const c = turno('2026-04-15', { grupoId: 2, inicioModulo: true })
+    const n = calcularNumerosSesion([a, b, c], 60)
+    expect([n.get(a.id), n.get(b.id), n.get(c.id)]).toEqual([1, 2, 1])
   })
 
   it('cancelado, reprogramado y consulta no consumen número; ausente sí', () => {

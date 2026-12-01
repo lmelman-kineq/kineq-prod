@@ -174,3 +174,8 @@ export type DisponibilidadHoraria = Prisma.DisponibilidadHorariaModel
  * 
  */
 export type FechaBloqueada = Prisma.FechaBloqueadaModel
+/**
+ * Model MercadoPagoCuenta
+ * 
+ */
+export type MercadoPagoCuenta = Prisma.MercadoPagoCuentaModel

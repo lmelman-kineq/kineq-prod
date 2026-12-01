@@ -606,14 +606,6 @@ export type EnumRolUsuarioFieldUpdateOperationsInput = {
   set?: $Enums.RolUsuario
 }
 
-export type NullableIntFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type UsuarioCreateNestedOneWithoutProfesionalInput = {
   create?: Prisma.XOR<Prisma.UsuarioCreateWithoutProfesionalInput, Prisma.UsuarioUncheckedCreateWithoutProfesionalInput>
   connectOrCreate?: Prisma.UsuarioCreateOrConnectWithoutProfesionalInput
