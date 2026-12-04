@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kineq · Software para kinesiología</title>
+<meta name="description" content="Agenda, historia clínica, evoluciones, reservas online y recordatorios por WhatsApp para kinesiólogos y consultorios de rehabilitación. Probalo gratis 3 meses." />
+<meta property="og:title" content="Kineq · Software para kinesiología" />
+<meta property="og:description" content="Agenda, evoluciones, reservas online y recordatorios por WhatsApp. 3 meses sin cargo, sin permanencia." />
+<meta property="og:type" content="website" />
+<meta name="theme-color" content="#602de6" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --v50: #f5f1ff; --v100: #e9dfff; --v200: #d2befa; --v400: #9976ed;
+    --v600: #602de6; --v700: #5622e3; --v900: #311675; --navy: #071538;
+    --text: #333447; --muted: #6b7280; --border: #e5e7eb; --bg: #f6f7fb; --ok: #059669;
+    --radius: 20px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: Inter, system-ui, sans-serif; color: var(--text); background: #fff; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3 { color: var(--navy); line-height: 1.15; margin: 0; letter-spacing: -0.02em; }
+  p { margin: 0; }
+  .wrap { width: min(1160px, 100% - 32px); margin: 0 auto; }
+  .eyebrow { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--v600); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 22px; border-radius: 999px; font-weight: 700; font-size: 15px; border: 1px solid transparent; transition: transform .15s ease, background .15s ease, box-shadow .15s ease; cursor: pointer; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--v600); color: #fff; box-shadow: 0 10px 24px -10px rgba(96, 45, 230, .7); }
+  .btn-primary:hover { background: var(--v700); }
+  .btn-ghost { background: #fff; color: var(--navy); border-color: var(--border); }
+  .btn-ghost:hover { border-color: var(--v200); }
+  .btn:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--v400); outline-offset: 3px; }
+
+  /* Nav */
+  header.nav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.85); backdrop-filter: saturate(180%) blur(12px); border-bottom: 1px solid rgba(229,231,235,.7); }
+  .nav-in { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px; color: var(--navy); letter-spacing: -0.03em; }
+  .brand img { width: 32px; height: 32px; }
+  .nav-links { display: flex; align-items: center; gap: 28px; font-size: 15px; font-weight: 500; }
+  .nav-links a:not(.btn):hover { color: var(--v600); }
+  .nav-links .btn { padding: 10px 18px; }
+
+  /* Hero */
+  .hero { position: relative; overflow: hidden; padding: 72px 0 96px; background: radial-gradient(1100px 520px at 85% -10%, var(--v100), transparent 60%), radial-gradient(700px 400px at -10% 10%, #eef2ff, transparent 60%); }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px 7px 8px; border-radius: 999px; background: #fff; border: 1px solid var(--v100); font-size: 14px; font-weight: 600; color: var(--v900); box-shadow: 0 4px 14px -8px rgba(49,22,117,.3); }
+  .pill b { background: var(--v600); color: #fff; padding: 3px 9px; border-radius: 999px; font-size: 12px; }
+  .hero h1 { font-size: clamp(38px, 5.4vw, 62px); font-weight: 800; margin: 22px 0 18px; }
+  .hero h1 em { font-style: normal; background: linear-gradient(90deg, var(--v600), #8b5cf6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero .lead { font-size: 19px; color: var(--muted); max-width: 540px; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .hero-note { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 18px; font-size: 14px; color: var(--muted); }
+  .hero-note span::before { content: "✓"; color: var(--ok); font-weight: 800; margin-right: 6px; }
+
+  /* Mock de producto (dibujado en CSS) */
+  .mock { position: relative; }
+  .mock-card { background: #fff; border: 1px solid var(--border); border-radius: 24px; box-shadow: 0 40px 80px -40px rgba(7,21,56,.35), 0 12px 30px -18px rgba(96,45,230,.35); padding: 18px; }
+  .mock-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .mock-top strong { color: var(--navy); font-size: 15px; }
+  .mock-tabs { display: flex; gap: 6px; font-size: 12px; font-weight: 600; }
+  .mock-tabs span { padding: 5px 10px; border-radius: 999px; background: var(--bg); color: var(--muted); }
+  .mock-tabs span.on { background: var(--v600); color: #fff; }
+  .agenda { display: grid; grid-template-columns: 44px repeat(3, 1fr); gap: 6px; font-size: 12px; }
+  .agenda .h { color: var(--muted); font-weight: 600; padding-top: 4px; }
+  .agenda .col-h { text-align: center; font-weight: 700; color: var(--navy); padding-bottom: 4px; }
+  .slot { border-radius: 10px; padding: 8px 9px; min-height: 50px; }
+  .slot b { display: block; font-size: 12px; color: var(--navy); }
+  .slot small { color: var(--muted); font-size: 11px; }
+  .s1 { background: #ede7ff; border-left: 3px solid var(--v600); }
+  .s2 { background: #e0f2fe; border-left: 3px solid #0284c7; }
+  .s3 { background: #dcfce7; border-left: 3px solid var(--ok); }
+  .s4 { background: #fef3c7; border-left: 3px solid #d97706; }
+  .empty { background: repeating-linear-gradient(135deg, #f8fafc 0 8px, #f1f5f9 8px 16px); }
+  .float { position: absolute; background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 12px 14px; box-shadow: 0 20px 40px -24px rgba(7,21,56,.45); font-size: 13px; display: flex; align-items: center; gap: 10px; }
+  .float .ic { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-size: 17px; flex: none; }
+  .float b { display: block; color: var(--navy); font-size: 13px; }
+  .float small { color: var(--muted); }
+  .f-wa { left: -34px; bottom: -26px; }
+  .f-wa .ic { background: #dcfce7; }
+  .f-pay { right: -22px; top: -28px; }
+  .f-pay .ic { background: var(--v50); }
+
+  /* Secciones */
+  section { padding: 96px 0; }
+  .sec-head { max-width: 720px; margin: 0 auto 52px; text-align: center; }
+  .sec-head h2 { font-size: clamp(30px, 3.6vw, 44px); font-weight: 800; margin-top: 10px; }
+  .sec-head p { margin-top: 14px; font-size: 18px; color: var(--muted); }
+
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .feat { padding: 28px; border-radius: var(--radius); background: #fff; border: 1px solid var(--border); transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease; }
+  .feat:hover { border-color: var(--v200); transform: translateY(-3px); box-shadow: 0 18px 40px -28px rgba(96,45,230,.5); }
+  .feat .ic { width: 46px; height: 46px; border-radius: 14px; background: var(--v50); color: var(--v600); display: grid; place-items: center; margin-bottom: 18px; }
+  .feat .ic svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .feat h3 { font-size: 19px; margin-bottom: 8px; }
+  .feat p { color: var(--muted); font-size: 15px; }
+
+  .band { background: var(--bg); }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .split h2 { font-size: clamp(28px, 3.2vw, 40px); font-weight: 800; margin: 10px 0 16px; }
+  .split > div > p { color: var(--muted); font-size: 17px; }
+  .checks { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 14px; }
+  .checks li { display: flex; gap: 12px; font-size: 16px; }
+  .checks li::before { content: ""; flex: none; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; background: var(--v600) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/13px no-repeat; }
+
+  .evo { background: #fff; border: 1px solid var(--border); border-radius: 24px; padding: 22px; box-shadow: 0 30px 60px -40px rgba(7,21,56,.4); }
+  .evo-row { display: grid; grid-template-columns: 52px 1fr auto; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .evo-row:last-child { border-bottom: 0; }
+  .evo-n { width: 44px; height: 44px; border-radius: 12px; background: var(--v50); color: var(--v600); font-weight: 800; display: grid; place-items: center; }
+  .evo-row b { color: var(--navy); font-size: 15px; display: block; }
+  .evo-row small { color: var(--muted); font-size: 13px; }
+  .tag { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #dcfce7; color: #047857; white-space: nowrap; }
+  .tag.v { background: var(--v50); color: var(--v700); }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: paso; }
+  .step { padding: 30px; border-radius: var(--radius); background: #fff; border: 1px solid var(--border); counter-increment: paso; }
+  .step::before { content: counter(paso); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--navy); color: #fff; font-weight: 800; margin-bottom: 18px; }
+  .step h3 { font-size: 19px; margin-bottom: 8px; }
+  .step p { color: var(--muted); font-size: 15px; }
+
+  /* Planes */
+  .promo { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; margin: -20px auto 44px; padding: 14px 22px; width: fit-content; max-width: 100%; border-radius: 999px; background: var(--v50); border: 1px solid var(--v100); color: var(--v900); font-weight: 600; text-align: center; }
+  .promo b { color: var(--v600); }
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
+  .plan { position: relative; display: flex; flex-direction: column; padding: 34px 30px; border-radius: 24px; background: #fff; border: 1px solid var(--border); }
+  .plan.star { background: linear-gradient(180deg, var(--navy), #13205a); color: #d8dcf0; border-color: transparent; box-shadow: 0 40px 80px -40px rgba(49,22,117,.8); transform: translateY(-10px); }
+  .plan.star h3, .plan.star .price { color: #fff; }
+  .badge { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: linear-gradient(90deg, var(--v600), #8b5cf6); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 6px 14px; border-radius: 999px; white-space: nowrap; }
+  .plan h3 { font-size: 22px; }
+  .plan .for { margin-top: 6px; font-size: 15px; color: var(--muted); }
+  .plan.star .for { color: #aab1d6; }
+  .price { margin: 26px 0 4px; font-size: 42px; font-weight: 800; color: var(--navy); letter-spacing: -0.03em; }
+  .price span { font-size: 16px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+  .plan.star .price span { color: #aab1d6; }
+  .price-note { font-size: 14px; color: var(--ok); font-weight: 600; min-height: 22px; }
+  .plan.star .price-note { color: #6ee7b7; }
+  .plan .btn { margin: 24px 0 26px; width: 100%; }
+  .plan.star .btn-primary { background: #fff; color: var(--v700); box-shadow: none; }
+  .plan.star .btn-primary:hover { background: var(--v50); }
+  .plan ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 11px; font-size: 15px; }
+  .plan li { display: flex; gap: 10px; }
+  .plan li::before { content: "✓"; flex: none; font-weight: 800; color: var(--v600); }
+  .plan.star li::before { color: #a78bfa; }
+  .plan li.lead { font-weight: 700; color: var(--navy); }
+  .plan.star li.lead { color: #fff; }
+  .plans-foot { text-align: center; margin-top: 28px; color: var(--muted); font-size: 14px; }
+
+  /* FAQ */
+  .faq { max-width: 780px; margin: 0 auto; display: grid; gap: 12px; }
+  details { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 0 22px; }
+  details[open] { border-color: var(--v200); }
+  summary { cursor: pointer; list-style: none; padding: 20px 0; font-weight: 700; color: var(--navy); display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-size: 22px; line-height: 1; color: var(--v600); transition: transform .2s ease; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { padding: 0 0 20px; color: var(--muted); }
+
+  /* CTA final */
+  .cta { padding: 0 0 96px; }
+  .cta-box { position: relative; overflow: hidden; border-radius: 32px; padding: 64px 40px; text-align: center; color: #e4e0ff; background: radial-gradient(600px 300px at 80% 0%, rgba(139,92,246,.55), transparent 60%), linear-gradient(135deg, var(--v700), var(--v900)); }
+  .cta-box h2 { color: #fff; font-size: clamp(28px, 3.6vw, 44px); font-weight: 800; }
+  .cta-box p { margin: 14px auto 30px; max-width: 560px; font-size: 18px; }
+  .cta-box .btn-primary { background: #fff; color: var(--v700); box-shadow: none; }
+  .cta-box .btn-ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.4); }
+
+  footer { border-top: 1px solid var(--border); padding: 32px 0; font-size: 14px; color: var(--muted); }
+  .foot-in { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .foot-in .brand { font-size: 18px; }
+  .foot-in .brand img { width: 26px; height: 26px; }
+
+  /* Animación de entrada al hacer scroll */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+  @media (max-width: 980px) {
+    .hero-grid, .split { grid-template-columns: 1fr; gap: 48px; }
+    .features, .steps { grid-template-columns: 1fr 1fr; }
+    .plans { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+    .plan.star { transform: none; }
+    .nav-links a:not(.btn) { display: none; }
+    .f-wa { left: 8px; } .f-pay { right: 8px; }
+  }
+  .hero-grid > *, .split > *, .agenda > * { min-width: 0; }
+  @media (max-width: 640px) {
+    .nav-links .btn-ghost { display: none; }
+    .pill { font-size: 13px; }
+    .f-pay { right: 4px; top: -34px; }
+    section { padding: 72px 0; }
+    .hero { padding: 48px 0 80px; }
+    .hero .lead { font-size: 17px; }
+    .features, .steps { grid-template-columns: 1fr; }
+    .agenda { grid-template-columns: 38px repeat(2, 1fr); }
+    .agenda .c3 { display: none; }
+    .cta-box { padding: 48px 22px; }
+    .hero-cta .btn { flex: 1 1 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="#" class="brand" aria-label="Kineq, inicio"><img src="/favicon.svg" alt="" />Kineq</a>
+    <nav class="nav-links" aria-label="Principal">
+      <a href="#funciones">Funciones</a>
+      <a href="#planes">Planes</a>
+      <a href="#preguntas">Preguntas</a>
+      <a href="https://app.kineqpro.com" class="btn btn-ghost">Ingresar</a>
+      <a href="#empezar" class="btn btn-primary js-contacto">Probar gratis</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill"><b>Nuevo</b> Reservas online con seña por Mercado Pago</span>
+        <h1>El consultorio de kinesiología, <em>en orden y en un solo lugar.</em></h1>
+        <p class="lead">Agenda, historia clínica, evoluciones por sesión, reservas online y recordatorios por WhatsApp. Pensado para kinesiólogos, no adaptado de una agenda médica genérica.</p>
+        <div class="hero-cta">
+          <a href="#empezar" class="btn btn-primary js-contacto">Probar 3 meses gratis →</a>
+          <a href="#planes" class="btn btn-ghost">Ver planes</a>
+        </div>
+        <div class="hero-note"><span>Sin tarjeta</span><span>Sin permanencia</span><span>Desde el celular o la compu</span></div>
+      </div>
+
+      <div class="mock" aria-hidden="true">
+        <div class="mock-card">
+          <div class="mock-top">
+            <strong>Martes 15</strong>
+            <div class="mock-tabs"><span>Día</span><span class="on">Semana</span><span>Mes</span></div>
+          </div>
+          <div class="agenda">
+            <span></span><span class="col-h">Lic. Pérez</span><span class="col-h">Lic. Gómez</span><span class="col-h c3">Lic. Ruiz</span>
+            <span class="h">09:00</span>
+            <div class="slot s1"><b>Martina L.</b><small>Sesión 4 de 10</small></div>
+            <div class="slot s2"><b>Julián R.</b><small>Consulta</small></div>
+            <div class="slot s3 c3"><b>Sofía M.</b><small>RPG · 2/8</small></div>
+            <span class="h">10:00</span>
+            <div class="slot empty"></div>
+            <div class="slot s1"><b>Carlos D.</b><small>Sesión 7 de 10</small></div>
+            <div class="slot s4 c3"><b>Ana P.</b><small>Reserva online</small></div>
+            <span class="h">11:00</span>
+            <div class="slot s3"><b>Lucía F.</b><small>Deportiva · 3/6</small></div>
+            <div class="slot empty"></div>
+            <div class="slot s2 c3"><b>Diego S.</b><small>Consulta</small></div>
+          </div>
+        </div>
+        <div class="float f-pay"><span class="ic">💳</span><div><b>Seña acreditada</b><small>Reserva online confirmada</small></div></div>
+        <div class="float f-wa"><span class="ic">💬</span><div><b>Recordatorio enviado</b><small>WhatsApp · 24 h antes</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="funciones">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Todo lo que usás todos los días</span>
+        <h2>Menos papeles y planillas. Más tiempo para tus pacientes.</h2>
+        <p>Kineq ordena el día a día del consultorio: desde que el paciente reserva hasta la última evolución del tratamiento.</p>
+      </div>
+      <div class="features">
+        <article class="feat reveal">
+          <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg></div>
+          <h3>Agenda y turnos recurrentes</h3>
+          <p>Vista por día, semana o mes y por profesional. Cargá un tratamiento de 10 sesiones en un clic.</p>
+        </article>
+        <article class="feat reveal">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div>
+          <h3>Historia clínica y evoluciones</h3>
+          <p>Ficha completa, antecedentes y evoluciones por sesión con numeración automática de packs y módulos.</p>
+        </article>
+        <article class="feat reveal">
+          <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <h3>Reservas online 24 h</h3>
+          <p>Tus pacientes reservan desde un link o un QR, sin llamar. Con seña opcional por Mercado Pago.</p>
+        </article>
+        <article class="feat reveal">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div>
+          <h3>Recordatorios por WhatsApp</h3>
+          <p>Avisos automáticos 24 h y 2 h antes del turno. Menos ausencias, menos huecos en la agenda.</p>
+        </article>
+        <article class="feat reveal">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
+          <h3>Estadísticas del consultorio</h3>
+          <p>Turnos, asistencia, pacientes nuevos y rendimiento por profesional. Exportá lo que necesites.</p>
+        </article>
+        <article class="feat reveal">
+          <div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg></div>
+          <h3>Equipo, roles y permisos</h3>
+          <p>Profesionales, recepción y coordinación, cada uno ve lo que le corresponde. La historia clínica, solo quien atiende.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">Hecho para kinesiología</span>
+        <h2>Cada sesión del tratamiento, bien contada.</h2>
+        <p>Kineq entiende cómo trabaja un kinesiólogo: tratamientos por packs, sesiones consecutivas, obras sociales y evoluciones que se escriben entre paciente y paciente.</p>
+        <ul class="checks">
+          <li>Numeración de sesiones automática por pack o módulo.</li>
+          <li>Obras sociales y especialidades configurables (RPG, deportiva, neuro, respiratoria…).</li>
+          <li>Estudios y archivos adjuntos en la ficha del paciente.</li>
+          <li>Funciona en el celular: evolucioná desde la camilla.</li>
+        </ul>
+      </div>
+      <div class="evo reveal" aria-hidden="true">
+        <div class="evo-row"><span class="evo-n">6</span><div><b>Movilidad de hombro +15°</b><small>Lic. Pérez · Jue 10/04</small></div><span class="tag">Evolucionada</span></div>
+        <div class="evo-row"><span class="evo-n">5</span><div><b>Disminuye dolor nocturno</b><small>Lic. Pérez · Mar 08/04</small></div><span class="tag">Evolucionada</span></div>
+        <div class="evo-row"><span class="evo-n">4</span><div><b>Ejercicios de fortalecimiento</b><small>Lic. Gómez · Jue 03/04</small></div><span class="tag">Evolucionada</span></div>
+        <div class="evo-row"><span class="evo-n">1</span><div><b>Comienzo de pack · 10 sesiones</b><small>OSDE · Hombro derecho</small></div><span class="tag v">Pack</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Empezar es simple</span>
+        <h2>Tu consultorio funcionando en un día.</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><h3>Creamos tu consultorio</h3><p>Te damos de alta y te acompañamos en la configuración inicial. Sin instalar nada.</p></div>
+        <div class="step reveal"><h3>Configurás tu agenda</h3><p>Profesionales, especialidades, horarios de atención y obras sociales.</p></div>
+        <div class="step reveal"><h3>¡Ya estás atendiendo!</h3><p>Compartí tu link de reservas y empezá a cargar turnos y evoluciones.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="planes" class="band">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Planes</span>
+        <h2>Un precio claro, para todo el consultorio.</h2>
+        <p>Sin costos por paciente ni por turno. Cambiá de plan cuando lo necesites.</p>
+      </div>
+      <div class="promo reveal">🎁 <span><b>Primeros 3 meses sin cargo</b> en cualquier plan · Sin permanencia</span></div>
+
+      <div class="plans">
+        <article class="plan reveal">
+          <h3>Kineq Esencial</h3>
+          <p class="for">Para profesionales y consultorios chicos.</p>
+          <p class="price">$49.900 <span>/mes</span></p>
+          <p class="price-note">3 meses sin cargo</p>
+          <a href="#empezar" class="btn btn-ghost js-contacto">Empezar gratis</a>
+          <ul>
+            <li class="lead">Hasta 3 profesionales</li>
+            <li>Agenda y calendario</li>
+            <li>Turnos recurrentes</li>
+            <li>Pacientes e historia clínica</li>
+            <li>Evoluciones por sesión</li>
+            <li>Estudios y archivos</li>
+            <li>Especialidades y obras sociales</li>
+            <li>Usuarios y roles básicos</li>
+            <li>Estadísticas y exportaciones</li>
+            <li>Uso desde el celular</li>
+            <li>Soporte</li>
+          </ul>
+        </article>
+
+        <article class="plan star reveal">
+          <span class="badge">Más elegido</span>
+          <h3>Kineq Consultorio</h3>
+          <p class="for">Para equipos con profesionales y recepción.</p>
+          <p class="price">$99.900 <span>/mes</span></p>
+          <p class="price-note">3 meses sin cargo</p>
+          <a href="#empezar" class="btn btn-primary js-contacto">Empezar gratis</a>
+          <ul>
+            <li class="lead">Hasta 10 profesionales</li>
+            <li class="lead">Todo lo de Esencial, más:</li>
+            <li>Recepción y múltiples usuarios</li>
+            <li>Roles y permisos</li>
+            <li>Gestión integral del equipo</li>
+            <li>Recordatorios por WhatsApp</li>
+            <li>Estadísticas y reportes completos</li>
+            <li>Mayor almacenamiento</li>
+            <li>Más configuración del consultorio</li>
+            <li>Soporte prioritario</li>
+          </ul>
+        </article>
+
+        <article class="plan reveal">
+          <h3>Kineq Institucional</h3>
+          <p class="for">Para centros grandes y necesidades especiales.</p>
+          <p class="price">A consultar</p>
+          <p class="price-note">Propuesta a medida</p>
+          <a href="#empezar" class="btn btn-ghost js-contacto">Hablemos</a>
+          <ul>
+            <li class="lead">Más de 10 profesionales</li>
+            <li class="lead">Todo lo de Consultorio, más:</li>
+            <li>Onboarding personalizado</li>
+            <li>Migración de datos</li>
+            <li>Integraciones</li>
+            <li>Alto volumen de turnos</li>
+            <li>Configuración especial</li>
+            <li>Múltiples sedes</li>
+            <li>Soporte prioritario dedicado</li>
+          </ul>
+        </article>
+      </div>
+      <p class="plans-foot">Precios en pesos argentinos. Podés cancelar cuando quieras.</p>
+    </div>
+  </section>
+
+  <section id="preguntas">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Preguntas frecuentes</span>
+        <h2>Lo que nos suelen preguntar</h2>
+      </div>
+      <div class="faq">
+        <details class="reveal"><summary>¿Cómo funcionan los 3 meses sin cargo?</summary><p>Usás Kineq completo durante 3 meses sin pagar nada. Al terminar, elegís si querés seguir y con qué plan. No hay permanencia: si no te sirve, simplemente no continuás.</p></details>
+        <details class="reveal"><summary>¿Tengo que instalar algo?</summary><p>No. Kineq funciona en el navegador, en la computadora, la tablet o el celular. Tus datos quedan guardados en la nube.</p></details>
+        <details class="reveal"><summary>¿Quién puede ver la historia clínica de los pacientes?</summary><p>Solo los profesionales. La recepción gestiona turnos y pacientes, pero no accede a las evoluciones ni a la historia clínica. Cada usuario tiene su rol y sus permisos.</p></details>
+        <details class="reveal"><summary>¿Cómo reservan turnos mis pacientes?</summary><p>Con tu link de reservas (o el QR del consultorio) eligen especialidad, profesional, día y horario. El turno entra directo a tu agenda. Si querés, podés cobrar una seña por Mercado Pago para confirmarlo; la plata va directo a tu cuenta.</p></details>
+        <details class="reveal"><summary>¿Puedo pasar mis pacientes desde otro sistema o planilla?</summary><p>Sí. Te ayudamos a importar tus pacientes. En el plan Institucional incluimos la migración completa de datos.</p></details>
+        <details class="reveal"><summary>¿Puedo cambiar de plan más adelante?</summary><p>Sí, cuando quieras. Si tu equipo crece, pasás al plan siguiente sin perder nada de tu información.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="empezar">
+    <div class="wrap">
+      <div class="cta-box reveal">
+        <h2>Probá Kineq gratis durante 3 meses.</h2>
+        <p>Escribinos y dejamos tu consultorio listo para empezar. Sin tarjeta y sin permanencia.</p>
+        <div class="hero-cta" style="justify-content:center">
+          <a href="#" class="btn btn-primary js-contacto js-final">Quiero probar Kineq</a>
+          <a href="#planes" class="btn btn-ghost">Ver planes</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <a href="#" class="brand"><img src="/favicon.svg" alt="" />Kineq</a>
+    <span>© <span id="anio">2026</span> Kineq · Software para kinesiología</span>
+    <a href="https://app.kineqpro.com">Ingresar a Kineq</a>
+  </div>
+</footer>
+
+<script>
+  // Contacto comercial: completá el número de WhatsApp (formato internacional,
+  // sin "+" ni espacios, ej. 5491112345678). Vacío = los botones bajan a #empezar.
+  var WHATSAPP = '';
+  var MENSAJE = 'Hola! Quiero probar Kineq en mi consultorio.';
+  if (WHATSAPP) {
+    var url = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(MENSAJE);
+    document.querySelectorAll('.js-contacto').forEach(function (a) {
+      a.href = url; a.target = '_blank'; a.rel = 'noopener';
+    });
+  } else {
+    document.querySelectorAll('.js-final').forEach(function (a) { a.href = '#empezar'; });
+  }
+  document.getElementById('anio').textContent = new Date().getFullYear();
+
+  // Entrada suave de las secciones al hacer scroll.
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+  }
+</script>
+</body>
+</html>

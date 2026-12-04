@@ -27,7 +27,8 @@ export function mpConfig(env: NodeJS.ProcessEnv = process.env) {
     redirectUri: env.MP_REDIRECT_URI?.trim() ?? '',
     webhookSecret: env.MP_WEBHOOK_SECRET?.trim() ?? '',
     apiPublicUrl: (env.API_PUBLIC_URL?.trim() ?? '').replace(/\/$/, ''),
-    frontendUrl: (env.FRONTEND_ORIGIN?.trim() || 'http://localhost:5173').replace(/\/$/, ''),
+    // Con varios dominios (separados por coma), el primero es el de la app.
+    frontendUrl: (env.FRONTEND_ORIGIN?.split(',')[0]?.trim() || 'http://localhost:5173').replace(/\/$/, ''),
   }
   const faltan = [
     !config.clientId && 'MP_CLIENT_ID',

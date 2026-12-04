@@ -1,3 +1,11 @@
 {
-  "rewrites": [{ "source": "/reservar/:slug", "destination": "/index.html" }]
+  "redirects": [
+    { "source": "/", "has": [{ "type": "host", "value": "www.kineqpro.com" }], "destination": "https://kineqpro.com/", "permanent": true },
+    { "source": "/reservar/:slug", "has": [{ "type": "host", "value": "(www\\.)?kineqpro\\.com" }], "destination": "https://app.kineqpro.com/reservar/:slug", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/", "has": [{ "type": "host", "value": "kineqpro.com" }], "destination": "/planes/index.html" },
+    { "source": "/planes", "destination": "/planes/index.html" },
+    { "source": "/reservar/:slug", "destination": "/index.html" }
+  ]
 }

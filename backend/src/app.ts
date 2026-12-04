@@ -98,9 +98,12 @@ async function especialidadesInvalidasParaConsultorio(especialidadIds: number[],
   return validas !== especialidadIds.length
 }
 
-const FRONTEND_ORIGIN = process.env.FRONTEND_ORIGIN || 'http://localhost:5173'
+// FRONTEND_ORIGIN admite varios dominios separados por coma; el primero es el
+// principal (adonde vuelven Mercado Pago y el OAuth). Ej.:
+// "https://app.kineqpro.com,https://kineqpro.com"
+const FRONTEND_ORIGINS = (process.env.FRONTEND_ORIGIN || 'http://localhost:5173').split(',').map((o) => o.trim().replace(/\/$/, '')).filter(Boolean)
 
-app.use(cors({ origin: FRONTEND_ORIGIN, credentials: true }))
+app.use(cors({ origin: FRONTEND_ORIGINS, credentials: true }))
 app.use(express.json())
 app.use(cookieParser())
 
