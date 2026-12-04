@@ -1,11 +1,10 @@
 {
-  "redirects": [
-    { "source": "/", "has": [{ "type": "host", "value": "www.kineqpro.com" }], "destination": "https://kineqpro.com/", "permanent": true },
-    { "source": "/reservar/:slug", "has": [{ "type": "host", "value": "(www\\.)?kineqpro\\.com" }], "destination": "https://app.kineqpro.com/reservar/:slug", "permanent": true }
-  ],
-  "rewrites": [
-    { "source": "/", "has": [{ "type": "host", "value": "kineqpro.com" }], "destination": "/planes/index.html" },
-    { "source": "/planes", "destination": "/planes/index.html" },
-    { "source": "/reservar/:slug", "destination": "/index.html" }
+  "routes": [
+    { "src": "/", "has": [{ "type": "host", "value": "www.kineqpro.com" }], "status": 308, "headers": { "Location": "https://kineqpro.com/" } },
+    { "src": "/reservar/([^/]+)/?", "has": [{ "type": "host", "value": "(www\\.)?kineqpro\\.com" }], "status": 308, "headers": { "Location": "https://app.kineqpro.com/reservar/$1" } },
+    { "src": "/", "has": [{ "type": "host", "value": "kineqpro.com" }], "dest": "/planes/index.html" },
+    { "handle": "filesystem" },
+    { "src": "/planes/?", "dest": "/planes/index.html" },
+    { "src": "/reservar/[^/]+/?", "dest": "/index.html" }
   ]
 }
