@@ -107,6 +107,29 @@ export class ApiError extends Error {
   }
 }
 
+export const EVENTO_SUSCRIPCION = 'kineq:suscripcion'
+
+export type SuscripcionEstado = {
+  estado: 'CORTESIA' | 'PRUEBA' | 'ACTIVA' | 'SUSPENDIDA'
+  plan: 'ESENCIAL' | 'CONSULTORIO' | 'INSTITUCIONAL' | null
+  pruebaHasta: string | null
+  diasPrueba: number | null
+  /** true = solo lectura hasta elegir un plan. */
+  bloqueada: boolean
+  /** false = el cobro de planes todavía no está configurado (MP_ACCESS_TOKEN). */
+  disponible: boolean
+  profesionalesActivos: number
+  planes: { id: string; nombre: string; precio: number | null; maxProfesionales: number | null }[]
+}
+
+export function getSuscripcion(preapprovalId?: string | null): Promise<SuscripcionEstado> {
+  return request(`/api/suscripcion${preapprovalId ? `?preapproval_id=${encodeURIComponent(preapprovalId)}` : ''}`)
+}
+
+export function crearSuscripcion(plan: string, email: string): Promise<{ url: string }> {
+  return request('/api/suscripcion', { method: 'POST', body: JSON.stringify({ plan, email }) })
+}
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(`${BASE_URL}${path}`, {
     ...init,
@@ -122,6 +145,8 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   })
 
   if (!response.ok) {
+    // Cuenta en solo lectura: avisa al banner de suscripción para que se muestre.
+    if (response.status === 402) window.dispatchEvent(new Event(EVENTO_SUSCRIPCION))
     const body = (await response.json().catch(() => ({}))) as ApiErrorBody
     throw new ApiError(body.error ?? body.message ?? `Error HTTP ${response.status}`, response.status, body)
   }

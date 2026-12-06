@@ -19,7 +19,13 @@ const MIN_MS = 60 * 1000
 
 async function consultorioPublico(slug: string) {
   return prisma.consultorio.findFirst({
-    where: { slug, activo: true, reservasOnlineActivas: true },
+    where: {
+      slug,
+      activo: true,
+      reservasOnlineActivas: true,
+      // Cuenta en solo lectura (prueba vencida / suspendida): sin reservas online.
+      OR: [{ estadoCuenta: { in: ['CORTESIA', 'ACTIVA'] } }, { estadoCuenta: 'PRUEBA', pruebaHasta: { gt: new Date() } }],
+    },
     include: { mercadoPagoCuenta: { select: { id: true } } },
   })
 }

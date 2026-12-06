@@ -18,6 +18,7 @@ import { renumerarSesionesPaciente, renumerarSesionesConsultorio } from './sesio
 import { cronWhatsappHandler } from './whatsappNotificaciones'
 import disponibilidadRoutes from './disponibilidadRoutes'
 import reservasPublicasRoutes from './reservasPublicasRoutes'
+import { excedeLimiteProfesionales, soloLecturaSiBloqueada, suscripcionRouter } from './suscripcion'
 import { cronReservasHandler, mercadoPagoCallback, mercadoPagoRouter, mercadoPagoWebhook } from './mercadoPagoRoutes'
 import {
   ADMIN_DATA_ROLES,
@@ -130,6 +131,9 @@ app.get('/cron/reservas', cronReservasHandler)
 // El consultorio activo se toma siempre de `req.usuario`, nunca de un
 // parámetro enviado por el cliente.
 app.use('/api', requireAuth)
+// Prueba vencida o suscripción suspendida: solo lectura (ver suscripcion.ts).
+app.use('/api', soloLecturaSiBloqueada)
+app.use('/api/suscripcion', suscripcionRouter)
 
 // ESTADÍSTICAS
 // Módulo aislado (ruta + servicio de agregación en archivos propios) para no
@@ -609,6 +613,8 @@ app.post('/api/profesionales', requireRole(RolUsuario.ADMINISTRADOR), async (req
   const especialidadIdList: number[] = Array.isArray(especialidadIds) ? especialidadIds.map(Number) : []
 
   try {
+    const limite = await excedeLimiteProfesionales(consultorioId)
+    if (limite) return res.status(409).json({ error: limite, code: 'LIMITE_PLAN' })
     if (!(await habilitarEspecialidadesParaProfesional(especialidadIdList, consultorioId))) {
       return res.status(404).json({ error: 'una o más especialidades no pertenecen al consultorio' })
     }

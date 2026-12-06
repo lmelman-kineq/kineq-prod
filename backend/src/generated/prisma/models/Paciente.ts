@@ -746,10 +746,6 @@ export type PacienteUncheckedUpdateManyWithoutConsultorioNestedInput = {
   deleteMany?: Prisma.PacienteScalarWhereInput | Prisma.PacienteScalarWhereInput[]
 }
 
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
-}
-
 export type PacienteCreateNestedManyWithoutObraSocialInput = {
   create?: Prisma.XOR<Prisma.PacienteCreateWithoutObraSocialInput, Prisma.PacienteUncheckedCreateWithoutObraSocialInput> | Prisma.PacienteCreateWithoutObraSocialInput[] | Prisma.PacienteUncheckedCreateWithoutObraSocialInput[]
   connectOrCreate?: Prisma.PacienteCreateOrConnectWithoutObraSocialInput | Prisma.PacienteCreateOrConnectWithoutObraSocialInput[]

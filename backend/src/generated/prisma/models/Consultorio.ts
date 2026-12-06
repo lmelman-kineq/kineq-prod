@@ -66,6 +66,10 @@ export type ConsultorioMinAggregateOutputType = {
   reservasSoloConsulta: boolean | null
   senaActiva: boolean | null
   senaMonto: number | null
+  estadoCuenta: $Enums.EstadoCuenta | null
+  plan: $Enums.PlanKineq | null
+  pruebaHasta: Date | null
+  mpPreapprovalId: string | null
   activo: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -91,6 +95,10 @@ export type ConsultorioMaxAggregateOutputType = {
   reservasSoloConsulta: boolean | null
   senaActiva: boolean | null
   senaMonto: number | null
+  estadoCuenta: $Enums.EstadoCuenta | null
+  plan: $Enums.PlanKineq | null
+  pruebaHasta: Date | null
+  mpPreapprovalId: string | null
   activo: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -116,6 +124,10 @@ export type ConsultorioCountAggregateOutputType = {
   reservasSoloConsulta: number
   senaActiva: number
   senaMonto: number
+  estadoCuenta: number
+  plan: number
+  pruebaHasta: number
+  mpPreapprovalId: number
   activo: number
   createdAt: number
   updatedAt: number
@@ -163,6 +175,10 @@ export type ConsultorioMinAggregateInputType = {
   reservasSoloConsulta?: true
   senaActiva?: true
   senaMonto?: true
+  estadoCuenta?: true
+  plan?: true
+  pruebaHasta?: true
+  mpPreapprovalId?: true
   activo?: true
   createdAt?: true
   updatedAt?: true
@@ -188,6 +204,10 @@ export type ConsultorioMaxAggregateInputType = {
   reservasSoloConsulta?: true
   senaActiva?: true
   senaMonto?: true
+  estadoCuenta?: true
+  plan?: true
+  pruebaHasta?: true
+  mpPreapprovalId?: true
   activo?: true
   createdAt?: true
   updatedAt?: true
@@ -213,6 +233,10 @@ export type ConsultorioCountAggregateInputType = {
   reservasSoloConsulta?: true
   senaActiva?: true
   senaMonto?: true
+  estadoCuenta?: true
+  plan?: true
+  pruebaHasta?: true
+  mpPreapprovalId?: true
   activo?: true
   createdAt?: true
   updatedAt?: true
@@ -325,6 +349,10 @@ export type ConsultorioGroupByOutputType = {
   reservasSoloConsulta: boolean
   senaActiva: boolean
   senaMonto: number | null
+  estadoCuenta: $Enums.EstadoCuenta
+  plan: $Enums.PlanKineq | null
+  pruebaHasta: Date | null
+  mpPreapprovalId: string | null
   activo: boolean
   createdAt: Date
   updatedAt: Date
@@ -373,6 +401,10 @@ export type ConsultorioWhereInput = {
   reservasSoloConsulta?: Prisma.BoolFilter<"Consultorio"> | boolean
   senaActiva?: Prisma.BoolFilter<"Consultorio"> | boolean
   senaMonto?: Prisma.IntNullableFilter<"Consultorio"> | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFilter<"Consultorio"> | $Enums.EstadoCuenta
+  plan?: Prisma.EnumPlanKineqNullableFilter<"Consultorio"> | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.DateTimeNullableFilter<"Consultorio"> | Date | string | null
+  mpPreapprovalId?: Prisma.StringNullableFilter<"Consultorio"> | string | null
   activo?: Prisma.BoolFilter<"Consultorio"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Consultorio"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Consultorio"> | Date | string
@@ -423,6 +455,10 @@ export type ConsultorioOrderByWithRelationInput = {
   reservasSoloConsulta?: Prisma.SortOrder
   senaActiva?: Prisma.SortOrder
   senaMonto?: Prisma.SortOrderInput | Prisma.SortOrder
+  estadoCuenta?: Prisma.SortOrder
+  plan?: Prisma.SortOrderInput | Prisma.SortOrder
+  pruebaHasta?: Prisma.SortOrderInput | Prisma.SortOrder
+  mpPreapprovalId?: Prisma.SortOrderInput | Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -457,6 +493,7 @@ export type ConsultorioOrderByWithRelationInput = {
 export type ConsultorioWhereUniqueInput = Prisma.AtLeast<{
   id?: number
   slug?: string
+  mpPreapprovalId?: string
   AND?: Prisma.ConsultorioWhereInput | Prisma.ConsultorioWhereInput[]
   OR?: Prisma.ConsultorioWhereInput[]
   NOT?: Prisma.ConsultorioWhereInput | Prisma.ConsultorioWhereInput[]
@@ -477,6 +514,9 @@ export type ConsultorioWhereUniqueInput = Prisma.AtLeast<{
   reservasSoloConsulta?: Prisma.BoolFilter<"Consultorio"> | boolean
   senaActiva?: Prisma.BoolFilter<"Consultorio"> | boolean
   senaMonto?: Prisma.IntNullableFilter<"Consultorio"> | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFilter<"Consultorio"> | $Enums.EstadoCuenta
+  plan?: Prisma.EnumPlanKineqNullableFilter<"Consultorio"> | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.DateTimeNullableFilter<"Consultorio"> | Date | string | null
   activo?: Prisma.BoolFilter<"Consultorio"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Consultorio"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Consultorio"> | Date | string
@@ -505,7 +545,7 @@ export type ConsultorioWhereUniqueInput = Prisma.AtLeast<{
   disponibilidades?: Prisma.DisponibilidadHorariaListRelationFilter
   fechasBloqueadas?: Prisma.FechaBloqueadaListRelationFilter
   mercadoPagoCuenta?: Prisma.XOR<Prisma.MercadoPagoCuentaNullableScalarRelationFilter, Prisma.MercadoPagoCuentaWhereInput> | null
-}, "id" | "slug">
+}, "id" | "slug" | "mpPreapprovalId">
 
 export type ConsultorioOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -527,6 +567,10 @@ export type ConsultorioOrderByWithAggregationInput = {
   reservasSoloConsulta?: Prisma.SortOrder
   senaActiva?: Prisma.SortOrder
   senaMonto?: Prisma.SortOrderInput | Prisma.SortOrder
+  estadoCuenta?: Prisma.SortOrder
+  plan?: Prisma.SortOrderInput | Prisma.SortOrder
+  pruebaHasta?: Prisma.SortOrderInput | Prisma.SortOrder
+  mpPreapprovalId?: Prisma.SortOrderInput | Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -560,6 +604,10 @@ export type ConsultorioScalarWhereWithAggregatesInput = {
   reservasSoloConsulta?: Prisma.BoolWithAggregatesFilter<"Consultorio"> | boolean
   senaActiva?: Prisma.BoolWithAggregatesFilter<"Consultorio"> | boolean
   senaMonto?: Prisma.IntNullableWithAggregatesFilter<"Consultorio"> | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaWithAggregatesFilter<"Consultorio"> | $Enums.EstadoCuenta
+  plan?: Prisma.EnumPlanKineqNullableWithAggregatesFilter<"Consultorio"> | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.DateTimeNullableWithAggregatesFilter<"Consultorio"> | Date | string | null
+  mpPreapprovalId?: Prisma.StringNullableWithAggregatesFilter<"Consultorio"> | string | null
   activo?: Prisma.BoolWithAggregatesFilter<"Consultorio"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Consultorio"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Consultorio"> | Date | string
@@ -584,6 +632,10 @@ export type ConsultorioCreateInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -634,6 +686,10 @@ export type ConsultorioUncheckedCreateInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -683,6 +739,10 @@ export type ConsultorioUpdateInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -733,6 +793,10 @@ export type ConsultorioUncheckedUpdateInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -783,6 +847,10 @@ export type ConsultorioCreateManyInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -807,6 +875,10 @@ export type ConsultorioUpdateManyMutationInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -832,6 +904,10 @@ export type ConsultorioUncheckedUpdateManyInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -863,6 +939,10 @@ export type ConsultorioCountOrderByAggregateInput = {
   reservasSoloConsulta?: Prisma.SortOrder
   senaActiva?: Prisma.SortOrder
   senaMonto?: Prisma.SortOrder
+  estadoCuenta?: Prisma.SortOrder
+  plan?: Prisma.SortOrder
+  pruebaHasta?: Prisma.SortOrder
+  mpPreapprovalId?: Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -898,6 +978,10 @@ export type ConsultorioMaxOrderByAggregateInput = {
   reservasSoloConsulta?: Prisma.SortOrder
   senaActiva?: Prisma.SortOrder
   senaMonto?: Prisma.SortOrder
+  estadoCuenta?: Prisma.SortOrder
+  plan?: Prisma.SortOrder
+  pruebaHasta?: Prisma.SortOrder
+  mpPreapprovalId?: Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -923,6 +1007,10 @@ export type ConsultorioMinOrderByAggregateInput = {
   reservasSoloConsulta?: Prisma.SortOrder
   senaActiva?: Prisma.SortOrder
   senaMonto?: Prisma.SortOrder
+  estadoCuenta?: Prisma.SortOrder
+  plan?: Prisma.SortOrder
+  pruebaHasta?: Prisma.SortOrder
+  mpPreapprovalId?: Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -978,6 +1066,18 @@ export type NullableIntFieldUpdateOperationsInput = {
   decrement?: number
   multiply?: number
   divide?: number
+}
+
+export type EnumEstadoCuentaFieldUpdateOperationsInput = {
+  set?: $Enums.EstadoCuenta
+}
+
+export type NullableEnumPlanKineqFieldUpdateOperationsInput = {
+  set?: $Enums.PlanKineq | null
+}
+
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
 }
 
 export type DateTimeFieldUpdateOperationsInput = {
@@ -1359,6 +1459,10 @@ export type ConsultorioCreateWithoutUsuariosInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1408,6 +1512,10 @@ export type ConsultorioUncheckedCreateWithoutUsuariosInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1472,6 +1580,10 @@ export type ConsultorioUpdateWithoutUsuariosInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1521,6 +1633,10 @@ export type ConsultorioUncheckedUpdateWithoutUsuariosInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1569,6 +1685,10 @@ export type ConsultorioCreateWithoutPacientesInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1618,6 +1738,10 @@ export type ConsultorioUncheckedCreateWithoutPacientesInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1682,6 +1806,10 @@ export type ConsultorioUpdateWithoutPacientesInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1731,6 +1859,10 @@ export type ConsultorioUncheckedUpdateWithoutPacientesInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1779,6 +1911,10 @@ export type ConsultorioCreateWithoutProfesionalesInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1828,6 +1964,10 @@ export type ConsultorioUncheckedCreateWithoutProfesionalesInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1892,6 +2032,10 @@ export type ConsultorioUpdateWithoutProfesionalesInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1941,6 +2085,10 @@ export type ConsultorioUncheckedUpdateWithoutProfesionalesInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1989,6 +2137,10 @@ export type ConsultorioCreateWithoutEspecialidadesInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2038,6 +2190,10 @@ export type ConsultorioUncheckedCreateWithoutEspecialidadesInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2102,6 +2258,10 @@ export type ConsultorioUpdateWithoutEspecialidadesInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2151,6 +2311,10 @@ export type ConsultorioUncheckedUpdateWithoutEspecialidadesInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2199,6 +2363,10 @@ export type ConsultorioCreateWithoutEspecialidadesOcultasInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2248,6 +2416,10 @@ export type ConsultorioUncheckedCreateWithoutEspecialidadesOcultasInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2312,6 +2484,10 @@ export type ConsultorioUpdateWithoutEspecialidadesOcultasInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2361,6 +2537,10 @@ export type ConsultorioUncheckedUpdateWithoutEspecialidadesOcultasInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2409,6 +2589,10 @@ export type ConsultorioCreateWithoutProfesionalEspecialidadesInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2458,6 +2642,10 @@ export type ConsultorioUncheckedCreateWithoutProfesionalEspecialidadesInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2522,6 +2710,10 @@ export type ConsultorioUpdateWithoutProfesionalEspecialidadesInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2571,6 +2763,10 @@ export type ConsultorioUncheckedUpdateWithoutProfesionalEspecialidadesInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2619,6 +2815,10 @@ export type ConsultorioCreateWithoutObrasSocialesInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2668,6 +2868,10 @@ export type ConsultorioUncheckedCreateWithoutObrasSocialesInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2732,6 +2936,10 @@ export type ConsultorioUpdateWithoutObrasSocialesInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2781,6 +2989,10 @@ export type ConsultorioUncheckedUpdateWithoutObrasSocialesInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2829,6 +3041,10 @@ export type ConsultorioCreateWithoutObrasSocialesOcultasInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2878,6 +3094,10 @@ export type ConsultorioUncheckedCreateWithoutObrasSocialesOcultasInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2942,6 +3162,10 @@ export type ConsultorioUpdateWithoutObrasSocialesOcultasInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2991,6 +3215,10 @@ export type ConsultorioUncheckedUpdateWithoutObrasSocialesOcultasInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3039,6 +3267,10 @@ export type ConsultorioCreateWithoutTurnosInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3088,6 +3320,10 @@ export type ConsultorioUncheckedCreateWithoutTurnosInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3152,6 +3388,10 @@ export type ConsultorioUpdateWithoutTurnosInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3201,6 +3441,10 @@ export type ConsultorioUncheckedUpdateWithoutTurnosInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3249,6 +3493,10 @@ export type ConsultorioCreateWithoutSeriesTurnoInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3298,6 +3546,10 @@ export type ConsultorioUncheckedCreateWithoutSeriesTurnoInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3362,6 +3614,10 @@ export type ConsultorioUpdateWithoutSeriesTurnoInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3411,6 +3667,10 @@ export type ConsultorioUncheckedUpdateWithoutSeriesTurnoInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3459,6 +3719,10 @@ export type ConsultorioCreateWithoutEvolucionesInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3508,6 +3772,10 @@ export type ConsultorioUncheckedCreateWithoutEvolucionesInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3572,6 +3840,10 @@ export type ConsultorioUpdateWithoutEvolucionesInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3621,6 +3893,10 @@ export type ConsultorioUncheckedUpdateWithoutEvolucionesInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3669,6 +3945,10 @@ export type ConsultorioCreateWithoutGruposEvolucionInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3718,6 +3998,10 @@ export type ConsultorioUncheckedCreateWithoutGruposEvolucionInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3782,6 +4066,10 @@ export type ConsultorioUpdateWithoutGruposEvolucionInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3831,6 +4119,10 @@ export type ConsultorioUncheckedUpdateWithoutGruposEvolucionInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3879,6 +4171,10 @@ export type ConsultorioCreateWithoutPlantillasEvolucionInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3928,6 +4224,10 @@ export type ConsultorioUncheckedCreateWithoutPlantillasEvolucionInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3992,6 +4292,10 @@ export type ConsultorioUpdateWithoutPlantillasEvolucionInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4041,6 +4345,10 @@ export type ConsultorioUncheckedUpdateWithoutPlantillasEvolucionInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4089,6 +4397,10 @@ export type ConsultorioCreateWithoutFichasInicialesInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4138,6 +4450,10 @@ export type ConsultorioUncheckedCreateWithoutFichasInicialesInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4202,6 +4518,10 @@ export type ConsultorioUpdateWithoutFichasInicialesInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4251,6 +4571,10 @@ export type ConsultorioUncheckedUpdateWithoutFichasInicialesInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4299,6 +4623,10 @@ export type ConsultorioCreateWithoutFichaAlertasCampoInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4348,6 +4676,10 @@ export type ConsultorioUncheckedCreateWithoutFichaAlertasCampoInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4412,6 +4744,10 @@ export type ConsultorioUpdateWithoutFichaAlertasCampoInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4461,6 +4797,10 @@ export type ConsultorioUncheckedUpdateWithoutFichaAlertasCampoInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4509,6 +4849,10 @@ export type ConsultorioCreateWithoutCatalogoClinicoItemsInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4558,6 +4902,10 @@ export type ConsultorioUncheckedCreateWithoutCatalogoClinicoItemsInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4622,6 +4970,10 @@ export type ConsultorioUpdateWithoutCatalogoClinicoItemsInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4671,6 +5023,10 @@ export type ConsultorioUncheckedUpdateWithoutCatalogoClinicoItemsInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4719,6 +5075,10 @@ export type ConsultorioCreateWithoutFichaAntecedentesInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4768,6 +5128,10 @@ export type ConsultorioUncheckedCreateWithoutFichaAntecedentesInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4832,6 +5196,10 @@ export type ConsultorioUpdateWithoutFichaAntecedentesInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4881,6 +5249,10 @@ export type ConsultorioUncheckedUpdateWithoutFichaAntecedentesInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4929,6 +5301,10 @@ export type ConsultorioCreateWithoutFichaAlergiasInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4978,6 +5354,10 @@ export type ConsultorioUncheckedCreateWithoutFichaAlergiasInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5042,6 +5422,10 @@ export type ConsultorioUpdateWithoutFichaAlergiasInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5091,6 +5475,10 @@ export type ConsultorioUncheckedUpdateWithoutFichaAlergiasInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5139,6 +5527,10 @@ export type ConsultorioCreateWithoutFichaMedicacionesInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5188,6 +5580,10 @@ export type ConsultorioUncheckedCreateWithoutFichaMedicacionesInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5252,6 +5648,10 @@ export type ConsultorioUpdateWithoutFichaMedicacionesInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5301,6 +5701,10 @@ export type ConsultorioUncheckedUpdateWithoutFichaMedicacionesInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5349,6 +5753,10 @@ export type ConsultorioCreateWithoutFichaEstudiosInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5398,6 +5806,10 @@ export type ConsultorioUncheckedCreateWithoutFichaEstudiosInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5462,6 +5874,10 @@ export type ConsultorioUpdateWithoutFichaEstudiosInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5511,6 +5927,10 @@ export type ConsultorioUncheckedUpdateWithoutFichaEstudiosInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5559,6 +5979,10 @@ export type ConsultorioCreateWithoutFichaSeccionesEstadoInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5608,6 +6032,10 @@ export type ConsultorioUncheckedCreateWithoutFichaSeccionesEstadoInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5672,6 +6100,10 @@ export type ConsultorioUpdateWithoutFichaSeccionesEstadoInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5721,6 +6153,10 @@ export type ConsultorioUncheckedUpdateWithoutFichaSeccionesEstadoInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5769,6 +6205,10 @@ export type ConsultorioCreateWithoutNotificacionesWhatsappInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5818,6 +6258,10 @@ export type ConsultorioUncheckedCreateWithoutNotificacionesWhatsappInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5882,6 +6326,10 @@ export type ConsultorioUpdateWithoutNotificacionesWhatsappInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5931,6 +6379,10 @@ export type ConsultorioUncheckedUpdateWithoutNotificacionesWhatsappInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5979,6 +6431,10 @@ export type ConsultorioCreateWithoutDisponibilidadesInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -6028,6 +6484,10 @@ export type ConsultorioUncheckedCreateWithoutDisponibilidadesInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -6092,6 +6552,10 @@ export type ConsultorioUpdateWithoutDisponibilidadesInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -6141,6 +6605,10 @@ export type ConsultorioUncheckedUpdateWithoutDisponibilidadesInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -6189,6 +6657,10 @@ export type ConsultorioCreateWithoutFechasBloqueadasInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -6238,6 +6710,10 @@ export type ConsultorioUncheckedCreateWithoutFechasBloqueadasInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -6302,6 +6778,10 @@ export type ConsultorioUpdateWithoutFechasBloqueadasInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -6351,6 +6831,10 @@ export type ConsultorioUncheckedUpdateWithoutFechasBloqueadasInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -6399,6 +6883,10 @@ export type ConsultorioCreateWithoutMercadoPagoCuentaInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -6448,6 +6936,10 @@ export type ConsultorioUncheckedCreateWithoutMercadoPagoCuentaInput = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: number | null
+  estadoCuenta?: $Enums.EstadoCuenta
+  plan?: $Enums.PlanKineq | null
+  pruebaHasta?: Date | string | null
+  mpPreapprovalId?: string | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -6512,6 +7004,10 @@ export type ConsultorioUpdateWithoutMercadoPagoCuentaInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -6561,6 +7057,10 @@ export type ConsultorioUncheckedUpdateWithoutMercadoPagoCuentaInput = {
   reservasSoloConsulta?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaActiva?: Prisma.BoolFieldUpdateOperationsInput | boolean
   senaMonto?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estadoCuenta?: Prisma.EnumEstadoCuentaFieldUpdateOperationsInput | $Enums.EstadoCuenta
+  plan?: Prisma.NullableEnumPlanKineqFieldUpdateOperationsInput | $Enums.PlanKineq | null
+  pruebaHasta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mpPreapprovalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -6848,6 +7348,10 @@ export type ConsultorioSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: boolean
+  estadoCuenta?: boolean
+  plan?: boolean
+  pruebaHasta?: boolean
+  mpPreapprovalId?: boolean
   activo?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -6901,12 +7405,16 @@ export type ConsultorioSelectScalar = {
   reservasSoloConsulta?: boolean
   senaActiva?: boolean
   senaMonto?: boolean
+  estadoCuenta?: boolean
+  plan?: boolean
+  pruebaHasta?: boolean
+  mpPreapprovalId?: boolean
   activo?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ConsultorioOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nombre" | "slug" | "email" | "telefono" | "direccion" | "ciudad" | "provincia" | "zonaHoraria" | "diasCortePack" | "duracionTurnoMinutos" | "intervaloTurnoMinutos" | "anticipacionReservaMinutos" | "ventanaReservaDias" | "modalidadAtencion" | "reservasOnlineActivas" | "reservasSoloConsulta" | "senaActiva" | "senaMonto" | "activo" | "createdAt" | "updatedAt", ExtArgs["result"]["consultorio"]>
+export type ConsultorioOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nombre" | "slug" | "email" | "telefono" | "direccion" | "ciudad" | "provincia" | "zonaHoraria" | "diasCortePack" | "duracionTurnoMinutos" | "intervaloTurnoMinutos" | "anticipacionReservaMinutos" | "ventanaReservaDias" | "modalidadAtencion" | "reservasOnlineActivas" | "reservasSoloConsulta" | "senaActiva" | "senaMonto" | "estadoCuenta" | "plan" | "pruebaHasta" | "mpPreapprovalId" | "activo" | "createdAt" | "updatedAt", ExtArgs["result"]["consultorio"]>
 export type ConsultorioInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   pacientes?: boolean | Prisma.Consultorio$pacientesArgs<ExtArgs>
   profesionales?: boolean | Prisma.Consultorio$profesionalesArgs<ExtArgs>
@@ -6985,6 +7493,10 @@ export type $ConsultorioPayload<ExtArgs extends runtime.Types.Extensions.Interna
     reservasSoloConsulta: boolean
     senaActiva: boolean
     senaMonto: number | null
+    estadoCuenta: $Enums.EstadoCuenta
+    plan: $Enums.PlanKineq | null
+    pruebaHasta: Date | null
+    mpPreapprovalId: string | null
     activo: boolean
     createdAt: Date
     updatedAt: Date
@@ -7401,6 +7913,10 @@ export interface ConsultorioFieldRefs {
   readonly reservasSoloConsulta: Prisma.FieldRef<"Consultorio", 'Boolean'>
   readonly senaActiva: Prisma.FieldRef<"Consultorio", 'Boolean'>
   readonly senaMonto: Prisma.FieldRef<"Consultorio", 'Int'>
+  readonly estadoCuenta: Prisma.FieldRef<"Consultorio", 'EstadoCuenta'>
+  readonly plan: Prisma.FieldRef<"Consultorio", 'PlanKineq'>
+  readonly pruebaHasta: Prisma.FieldRef<"Consultorio", 'DateTime'>
+  readonly mpPreapprovalId: Prisma.FieldRef<"Consultorio", 'String'>
   readonly activo: Prisma.FieldRef<"Consultorio", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Consultorio", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Consultorio", 'DateTime'>

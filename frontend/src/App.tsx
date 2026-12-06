@@ -23,6 +23,7 @@ import PatientViewModal from './components/PatientViewModal'
 import PatientFormModal from './components/PatientFormModal'
 import AuthorizedImg from './components/AuthorizedImg'
 import ConfiguracionPage from './components/ConfiguracionPage'
+import SuscripcionBanner from './components/SuscripcionBanner'
 import EstadisticasPage from './components/EstadisticasPage'
 import * as api from './services/api'
 import type { Turno as ApiTurno, Paciente, Profesional, Especialidad, ObraSocial, EstadoTurno, GrupoEvolucion } from './types/domain'
@@ -697,7 +698,16 @@ function Dashboard() {
   const puedeModificarTurno = (turno: { professionalId?: number | null }) =>
     !esRolProfesional || (turno.professionalId != null && turno.professionalId === user?.profesionalId)
   // Al volver de conectar Mercado Pago (?mp=...), abrir directo Configuración.
-  const [activePage, setActivePage] = useState<AppPage>(() => (new URLSearchParams(window.location.search).has('mp') ? 'configuracion' : 'home'))
+  const [activePage, setActivePage] = useState<AppPage>(() => {
+    const q = new URLSearchParams(window.location.search)
+    return q.has('mp') || q.has('suscripcion') ? 'configuracion' : 'home'
+  })
+  // "Elegir plan" del aviso de suscripción: abre Configuración → Plan
+  // (configKey remonta la página para que tome la pestaña pedida).
+  const [configTab, setConfigTab] = useState<string | undefined>(undefined)
+  const [configKey, setConfigKey] = useState(0)
+  const [suscripcionVersion, setSuscripcionVersion] = useState(0)
+  const refrescarSuscripcion = useCallback(() => setSuscripcionVersion((n) => n + 1), [])
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   // Sidebar comprimida a solo íconos (desktop): en vez de tooltips CSS
   // puros (`::after` con `content: attr(...)`), que quedarían recortados
@@ -2691,6 +2701,10 @@ function Dashboard() {
           activePage !== 'home' ? 'turnos-main-area' : ''
         }`}
       >
+        <SuscripcionBanner
+          version={suscripcionVersion}
+          onElegirPlan={() => { setConfigTab('plan'); setConfigKey((k) => k + 1); setActivePage('configuracion') }}
+        />
         {activePage === 'home' ? (
           <>
         <header className="main-header">
@@ -3176,7 +3190,13 @@ function Dashboard() {
         ) : activePage === 'estadisticas' ? (
           <EstadisticasPage />
         ) : activePage === 'configuracion' ? (
-          <ConfiguracionPage onRequestConfirm={setConfirmDialog} onProfesionalesChanged={() => setReloadKey((key) => key + 1)} />
+          <ConfiguracionPage
+            key={configKey}
+            tabInicial={configTab}
+            onRequestConfirm={setConfirmDialog}
+            onProfesionalesChanged={() => setReloadKey((key) => key + 1)}
+            onSuscripcionCambio={refrescarSuscripcion}
+          />
         ) : (
           <PatientsPage
             refreshKey={turnosPageRefreshKey}
@@ -3746,7 +3766,8 @@ function Dashboard() {
 
 function App() {
   const { user, loading, loginBootTrigger } = useAuth()
-  const [authView, setAuthView] = useState<'login' | 'registro'>('login')
+  // Desde la landing ("Probar gratis") se llega con ?registro.
+  const [authView, setAuthView] = useState<'login' | 'registro'>(() => (new URLSearchParams(window.location.search).has('registro') ? 'registro' : 'login'))
   const bootPhase = useBootPhase(loading, loginBootTrigger)
 
   if (!user) {

@@ -147,6 +147,25 @@ export const OrigenTurno = {
 export type OrigenTurno = (typeof OrigenTurno)[keyof typeof OrigenTurno]
 
 
+export const EstadoCuenta = {
+  CORTESIA: 'CORTESIA',
+  PRUEBA: 'PRUEBA',
+  ACTIVA: 'ACTIVA',
+  SUSPENDIDA: 'SUSPENDIDA'
+} as const
+
+export type EstadoCuenta = (typeof EstadoCuenta)[keyof typeof EstadoCuenta]
+
+
+export const PlanKineq = {
+  ESENCIAL: 'ESENCIAL',
+  CONSULTORIO: 'CONSULTORIO',
+  INSTITUCIONAL: 'INSTITUCIONAL'
+} as const
+
+export type PlanKineq = (typeof PlanKineq)[keyof typeof PlanKineq]
+
+
 export const SenaEstado = {
   PENDIENTE: 'PENDIENTE',
   PAGADA: 'PAGADA',

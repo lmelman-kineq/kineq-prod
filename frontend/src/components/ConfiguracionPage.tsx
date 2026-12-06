@@ -7,10 +7,14 @@ import ConfiguracionProfesionales from './ConfiguracionProfesionales'
 import ConfiguracionEspecialidades from './ConfiguracionEspecialidades'
 import ConfiguracionObrasSociales from './ConfiguracionObrasSociales'
 import ConfiguracionReservas from './ConfiguracionReservas'
+import PlanSuscripcion from './PlanSuscripcion'
 
 type ConfiguracionPageProps = {
   onRequestConfirm: (dialog: ConfirmDialogOptions) => void
   onProfesionalesChanged?: () => void
+  /** Pestaña a abrir al montar (ej. 'plan' desde el aviso de suscripción). */
+  tabInicial?: string
+  onSuscripcionCambio?: () => void
 }
 
 const TABS: ClinicalTab[] = [
@@ -20,10 +24,16 @@ const TABS: ClinicalTab[] = [
   { key: 'especialidades', label: 'Especialidades' },
   { key: 'obras-sociales', label: 'Obras sociales' },
   { key: 'reservas', label: 'Reservas online' },
+  { key: 'plan', label: 'Plan' },
 ]
 
-export default function ConfiguracionPage({ onRequestConfirm, onProfesionalesChanged }: ConfiguracionPageProps) {
-  const [activeTab, setActiveTab] = useState(() => (new URLSearchParams(window.location.search).has('mp') ? 'reservas' : 'general'))
+function tabDeUrl() {
+  const q = new URLSearchParams(window.location.search)
+  return q.has('mp') ? 'reservas' : q.has('suscripcion') ? 'plan' : 'general'
+}
+
+export default function ConfiguracionPage({ onRequestConfirm, onProfesionalesChanged, tabInicial, onSuscripcionCambio }: ConfiguracionPageProps) {
+  const [activeTab, setActiveTab] = useState(() => tabInicial ?? tabDeUrl())
 
   const panels: Record<string, ReactNode> = {
     general: <ConfiguracionGeneral />,
@@ -35,6 +45,7 @@ export default function ConfiguracionPage({ onRequestConfirm, onProfesionalesCha
     // así trae profesionales y horarios al día, incluidos los recién cargados
     // en la pestaña Profesionales.
     reservas: activeTab === 'reservas' ? <ConfiguracionReservas /> : null,
+    plan: activeTab === 'plan' ? <PlanSuscripcion onCambio={onSuscripcionCambio} /> : null,
   }
 
   return (

@@ -2351,6 +2351,10 @@ export const ConsultorioScalarFieldEnum = {
   reservasSoloConsulta: 'reservasSoloConsulta',
   senaActiva: 'senaActiva',
   senaMonto: 'senaMonto',
+  estadoCuenta: 'estadoCuenta',
+  plan: 'plan',
+  pruebaHasta: 'pruebaHasta',
+  mpPreapprovalId: 'mpPreapprovalId',
   activo: 'activo',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -2850,7 +2854,8 @@ export const ConsultorioOrderByRelevanceFieldEnum = {
   direccion: 'direccion',
   ciudad: 'ciudad',
   provincia: 'provincia',
-  zonaHoraria: 'zonaHoraria'
+  zonaHoraria: 'zonaHoraria',
+  mpPreapprovalId: 'mpPreapprovalId'
 } as const
 
 export type ConsultorioOrderByRelevanceFieldEnum = (typeof ConsultorioOrderByRelevanceFieldEnum)[keyof typeof ConsultorioOrderByRelevanceFieldEnum]
@@ -3118,6 +3123,20 @@ export type EnumModalidadAtencionFieldRefInput<$PrismaModel> = FieldRefInputType
  * Reference to a field of type 'Boolean'
  */
 export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+/**
+ * Reference to a field of type 'EstadoCuenta'
+ */
+export type EnumEstadoCuentaFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EstadoCuenta'>
+    
+
+
+/**
+ * Reference to a field of type 'PlanKineq'
+ */
+export type EnumPlanKineqFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PlanKineq'>
     
 
 

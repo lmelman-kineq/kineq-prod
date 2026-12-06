@@ -117,6 +117,10 @@ export const ConsultorioScalarFieldEnum = {
   reservasSoloConsulta: 'reservasSoloConsulta',
   senaActiva: 'senaActiva',
   senaMonto: 'senaMonto',
+  estadoCuenta: 'estadoCuenta',
+  plan: 'plan',
+  pruebaHasta: 'pruebaHasta',
+  mpPreapprovalId: 'mpPreapprovalId',
   activo: 'activo',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -616,7 +620,8 @@ export const ConsultorioOrderByRelevanceFieldEnum = {
   direccion: 'direccion',
   ciudad: 'ciudad',
   provincia: 'provincia',
-  zonaHoraria: 'zonaHoraria'
+  zonaHoraria: 'zonaHoraria',
+  mpPreapprovalId: 'mpPreapprovalId'
 } as const
 
 export type ConsultorioOrderByRelevanceFieldEnum = (typeof ConsultorioOrderByRelevanceFieldEnum)[keyof typeof ConsultorioOrderByRelevanceFieldEnum]
