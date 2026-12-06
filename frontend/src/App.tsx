@@ -126,6 +126,32 @@ function getInitialTheme(): Theme {
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 }
 
+// Íconos del menú de acciones de un turno (por key de acción).
+const TURNO_MENU_ICON_PATHS: Record<string, string[]> = {
+  historia: ['M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z', 'M14 3v5h5', 'M9 13h6', 'M9 17h4'],
+  turnos: ['M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z', 'M4 10h16', 'M8 3v4', 'M16 3v4'],
+  datos: ['M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z', 'M4 20a8 8 0 0 1 16 0'],
+  editar: ['M12 20h9', 'M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z'],
+  estado: ['M20 11a8 8 0 0 0-14.9-3.9L4 8', 'M4 4v4h4', 'M4 13a8 8 0 0 0 14.9 3.9L20 16', 'M20 20v-4h-4'],
+  'en-espera': ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z', 'M12 7v5l3 2'],
+  ausente: ['M10 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z', 'M3 20a7 7 0 0 1 12-4.9', 'M17 15l4 4', 'M21 15l-4 4'],
+  cancelar: ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z', 'M15 9l-6 6', 'M9 9l6 6'],
+  iniciar: ['M7 4l13 8-13 8z'],
+  continuar: ['M7 4l13 8-13 8z'],
+  finalizar: ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z', 'M8 12l3 3 5-6'],
+  eliminar: ['M4 7h16', 'M10 11v6', 'M14 11v6', 'M6 7l1 13h10l1-13', 'M9 7V4h6v3'],
+}
+
+function TurnoMenuIcon({ name }: { name: string }) {
+  const paths = TURNO_MENU_ICON_PATHS[name]
+  if (!paths) return null
+  return (
+    <svg className="context-menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+      {paths.map((d) => <path key={d} d={d} />)}
+    </svg>
+  )
+}
+
 function ThemeIcon({ theme }: { theme: Theme }) {
   if (theme === 'dark') {
     return (
@@ -3490,7 +3516,7 @@ function Dashboard() {
                     openPatientDetail(menuTurno.patientId)
                   }}
                 >
-                  Ver Historia Clínica
+                  <TurnoMenuIcon name="historia" />Ver Historia Clínica
                 </button>
               ) : null}
               {menuTurno ? (
@@ -3502,7 +3528,7 @@ function Dashboard() {
                     openPatientDetail(menuTurno.patientId, 'turnos')
                   }}
                 >
-                  Ver Turnos
+                  <TurnoMenuIcon name="turnos" />Ver Turnos
                 </button>
               ) : null}
               {menuTurno ? (
@@ -3514,7 +3540,7 @@ function Dashboard() {
                     setViewPatientId(menuTurno.patientId)
                   }}
                 >
-                  Ver Datos del Paciente
+                  <TurnoMenuIcon name="datos" />Ver Datos del Paciente
                 </button>
               ) : null}
               {menuTurno ? (
@@ -3526,7 +3552,7 @@ function Dashboard() {
                     openTurnoDetails(menuTurno)
                   }}
                 >
-                  Editar Turno
+                  <TurnoMenuIcon name="editar" />Editar Turno
                 </button>
               ) : null}
               {stateActions.map((action) => (
@@ -3536,18 +3562,23 @@ function Dashboard() {
                   className={`context-menu-item context-menu-item--${action.tone}`}
                   onClick={action.onClick}
                 >
-                  {action.label}
+                  <TurnoMenuIcon name={action.key} />{action.label}
                 </button>
               ))}
               {estadoActions.length > 0 ? (
-                <div className="context-submenu-wrapper">
+                <div
+                  className="context-submenu-wrapper"
+                  // Desktop: se despliega también con hover (en mobile, solo tap).
+                  onMouseEnter={isMobile ? undefined : () => setContextMenu((current) => current && { ...current, estados: true })}
+                  onMouseLeave={isMobile ? undefined : () => setContextMenu((current) => current && { ...current, estados: false })}
+                >
                   <button
                     type="button"
-                    className="context-menu-item context-submenu-trigger"
+                    className="context-menu-item context-menu-item--warning context-submenu-trigger"
                     aria-expanded={Boolean(contextMenu.estados)}
                     onClick={() => setContextMenu((current) => current && { ...current, estados: !current.estados })}
                   >
-                    Cambiar estado
+                    <span className="context-menu-item-label"><TurnoMenuIcon name="estado" />Cambiar estado</span>
                     <span aria-hidden="true">{isMobile ? (contextMenu.estados ? '▴' : '▾') : '›'}</span>
                   </button>
                   {contextMenu.estados ? (
@@ -3559,7 +3590,7 @@ function Dashboard() {
                           className={`context-menu-item context-menu-item--${action.tone}`}
                           onClick={action.onClick}
                         >
-                          {action.label}
+                          <TurnoMenuIcon name={action.key} />{action.label}
                         </button>
                       ))}
                     </div>
@@ -3572,7 +3603,7 @@ function Dashboard() {
                   className={`context-menu-item context-menu-item--${eliminarAction.tone}`}
                   onClick={eliminarAction.onClick}
                 >
-                  Eliminar Turno
+                  <TurnoMenuIcon name="eliminar" />Eliminar Turno
                 </button>
               ) : null}
             </div>

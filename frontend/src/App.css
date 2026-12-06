@@ -3088,6 +3088,25 @@ select:disabled {
   position: relative;
 }
 
+.turno-action-menu .context-menu-item,
+.context-menu-item-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.context-menu-icon {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.85;
+}
+
 .context-submenu-trigger {
   display: flex;
   justify-content: space-between;
@@ -3104,6 +3123,22 @@ select:disabled {
 .context-submenu--left {
   left: auto;
   right: calc(100% + 6px);
+}
+
+/* Puente invisible sobre el hueco entre el menú y el submenú: sin esto el
+   hover se corta al cruzarlo con el mouse y el submenú se cierra. */
+.context-submenu::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -14px;
+  width: 14px;
+}
+
+.context-submenu--left::before {
+  left: auto;
+  right: -14px;
 }
 
 /* Botón "Alertas clínicas" del header (mobile) — reemplaza la card fija del
@@ -9055,6 +9090,10 @@ select:disabled {
     border: none;
     box-shadow: none;
     background: transparent;
+  }
+
+  .context-submenu::before {
+    display: none;
   }
 
   .patient-edit-button {
