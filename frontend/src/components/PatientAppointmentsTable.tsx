@@ -65,7 +65,7 @@ export default function PatientAppointmentsTable({ turnos, onEditTurno }: Patien
                 </span>
               </td>
               <td data-label="Sesión">{turno.numeroSesion ?? '—'}</td>
-              <td data-label="Monto">{formatMonto(turno.monto)}</td>
+              <td data-label="Monto" className={turno.monto == null ? 'patient-turnos-cell--empty' : undefined}>{formatMonto(turno.monto)}</td>
               <td data-label="Estado">
                 <span className={`turnos-status-pill turnos-status-pill--${statusClass(mapEstadoToStatus(turno.estado))}`}>
                   {mapEstadoToStatus(turno.estado)}

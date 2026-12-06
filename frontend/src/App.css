@@ -3076,6 +3076,36 @@ select:disabled {
   left: auto;
 }
 
+/* "Editar Paciente" dentro del menú ⋮: solo mobile (ahí reemplaza al lápiz
+   del header, ver @media 820px al final). */
+.patient-header-menu .patient-header-menu-edit {
+  display: none;
+}
+
+/* Submenú "Cambiar estado" del menú de un turno: flyout al costado en
+   desktop; en el bottom sheet mobile se despliega debajo (ver @media). */
+.context-submenu-wrapper {
+  position: relative;
+}
+
+.context-submenu-trigger {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.context-submenu {
+  position: absolute;
+  top: -6px;
+  left: calc(100% + 6px);
+}
+
+.context-submenu--left {
+  left: auto;
+  right: calc(100% + 6px);
+}
+
 /* Botón "Alertas clínicas" del header (mobile) — reemplaza la card fija del
    aside, oculta en mobile (ver @media 820px), por un ícono+badge que abre
    el mismo contenido (ClinicalSummaryPanel, sin duplicar ese render) en un
@@ -7204,6 +7234,21 @@ select:disabled {
     width: auto;
   }
 
+  /* Card de turno del Paciente más compacta: fecha y hora en una línea, y
+     sin la fila "Monto" cuando el turno no tiene monto. */
+  .patient-turnos-table td:first-child strong,
+  .patient-turnos-table td:first-child small {
+    display: inline;
+  }
+
+  .patient-turnos-table td:first-child small {
+    margin: 0 0 0 8px;
+  }
+
+  .turnos-table td.patient-turnos-cell--empty {
+    display: none;
+  }
+
   /* Mismo bug, mismo fix, en el listado principal de Turnos (`TurnosPage`):
      `.turnos-table-col-sesion` fija `width: 1%` para achicar la columna
      "Sesión" en desktop — en mobile, donde cada <td> es su propia fila
@@ -8999,5 +9044,24 @@ select:disabled {
   .kq-sub-banner {
     flex-direction: column;
     align-items: stretch;
+  }
+}
+
+@media (max-width: 820px) {
+  .context-submenu {
+    position: static;
+    min-width: 0;
+    padding: 0 0 0 14px;
+    border: none;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  .patient-edit-button {
+    display: none;
+  }
+
+  .patient-header-menu .patient-header-menu-edit {
+    display: block;
   }
 }

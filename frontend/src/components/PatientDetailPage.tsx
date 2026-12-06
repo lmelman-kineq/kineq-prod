@@ -36,6 +36,10 @@ type PatientDetailPageProps = {
   patientSocialWorkById: Record<number, string | null>
   refreshKey: number
   onBack: () => void
+  // Texto del botón Volver según a dónde vuelve (default: Pacientes).
+  backLabel?: string
+  // Pestaña con la que abre (ej. 'turnos' desde "Ver Turnos" del calendario).
+  tabInicial?: string
   onNewTurno?: (patient: { id: number; displayName: string }) => void
   onEditTurno?: (turno: Turno) => void
   onRequestConfirm: (dialog: ConfirmDialogOptions) => void
@@ -59,6 +63,8 @@ export default function PatientDetailPage({
   patientSocialWorkById,
   refreshKey,
   onBack,
+  backLabel = 'Volver a Pacientes',
+  tabInicial,
   onNewTurno,
   onEditTurno,
   onRequestConfirm,
@@ -79,7 +85,7 @@ export default function PatientDetailPage({
   const [evoluciones, setEvoluciones] = useState<Evolucion[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
-  const [activeTab, setActiveTab] = useState(() => (canEditClinical ? 'evoluciones' : 'turnos'))
+  const [activeTab, setActiveTab] = useState(() => tabInicial ?? (canEditClinical ? 'evoluciones' : 'turnos'))
   const [editPatientOpen, setEditPatientOpen] = useState(false)
   const [viewPatientOpen, setViewPatientOpen] = useState(false)
   const [deleting, setDeleting] = useState(false)
@@ -555,7 +561,7 @@ export default function PatientDetailPage({
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M15 6l-6 6 6 6" />
           </svg>
-          Volver a Pacientes
+          {backLabel}
         </button>
         <section className="schedule-panel" role="alert">
           <h2>No se pudo cargar el paciente</h2>
@@ -978,12 +984,12 @@ export default function PatientDetailPage({
           type="button"
           className="patient-detail-back-button"
           onClick={onBack}
-          aria-label={activeTurno ? 'Volver' : 'Volver a Pacientes'}
+          aria-label={activeTurno ? 'Volver' : backLabel}
         >
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M15 6l-6 6 6 6" />
           </svg>
-          <span className="patient-detail-back-label" aria-hidden="true">{activeTurno ? 'Volver' : 'Volver a Pacientes'}</span>
+          <span className="patient-detail-back-label" aria-hidden="true">{activeTurno ? 'Volver' : backLabel}</span>
         </button>
 
         <div className="patient-detail-topbar-actions">
@@ -1005,7 +1011,7 @@ export default function PatientDetailPage({
           {canEditAdmin ? (
             <button
               type="button"
-              className="icon-button"
+              className="icon-button patient-edit-button"
               aria-label="Editar paciente"
               title="Editar paciente"
               onClick={() => setEditPatientOpen(true)}
@@ -1084,6 +1090,14 @@ export default function PatientDetailPage({
               </button>
               {headerMenuOpen ? (
                 <div className="context-menu patient-header-menu">
+                  {/* Solo mobile: el lápiz del header se oculta ahí (ver App.css). */}
+                  <button
+                    type="button"
+                    className="context-menu-item patient-header-menu-edit"
+                    onClick={() => { setHeaderMenuOpen(false); setEditPatientOpen(true) }}
+                  >
+                    Editar Paciente
+                  </button>
                   <button
                     type="button"
                     className="context-menu-item"

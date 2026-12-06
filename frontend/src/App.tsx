@@ -748,6 +748,10 @@ function Dashboard() {
   const [patientSocialWorkById, setPatientSocialWorkById] = useState<Record<number, string | null>>({})
   const [turnosPageRefreshKey, setTurnosPageRefreshKey] = useState(0)
   const [selectedPatientId, setSelectedPatientId] = useState<number | null>(null)
+  // A dónde vuelve "Volver" del Paciente (la pantalla desde la que se abrió)
+  // y con qué pestaña abre ("Ver Turnos" del menú de un turno → 'turnos').
+  const [patientReturnPage, setPatientReturnPage] = useState<AppPage>('pacientes')
+  const [patientInitialTab, setPatientInitialTab] = useState<string | undefined>(undefined)
   // "Ver Datos del Paciente" (solo lectura, con lápiz interno hacia
   // "Editar paciente") desde el menú de acciones de un turno — no navega a
   // Historia Clínica, se resuelve en un modal sobre la pantalla actual.
@@ -883,7 +887,8 @@ function Dashboard() {
   const [turnosLoading, setTurnosLoading] = useState(true)
   const [loadError, setLoadError] = useState<string | null>(null)
   const [reloadKey, setReloadKey] = useState(0)
-  const [contextMenu, setContextMenu] = useState<{ turnoId: number; x: number; y: number } | null>(null)
+  // `estados`: submenú "Cambiar estado" abierto (se resetea solo al abrir otro menú).
+  const [contextMenu, setContextMenu] = useState<{ turnoId: number; x: number; y: number; estados?: boolean } | null>(null)
   const [confirmDialog, setConfirmDialog] = useState<ConfirmDialogState>(null)
   const [serieScopeDialog, setSerieScopeDialog] = useState<SerieScopeDialogState>(null)
   const [serieScopeChoice, setSerieScopeChoice] = useState<'unico' | 'siguientes'>('unico')
@@ -1529,14 +1534,16 @@ function Dashboard() {
     })
   }
 
-  const openPatientDetail = (patientId: number) => {
+  const openPatientDetail = (patientId: number, tab?: string) => {
+    if (activePage !== 'paciente-detalle') setPatientReturnPage(activePage)
+    setPatientInitialTab(tab)
     setSelectedPatientId(patientId)
     setActivePage('paciente-detalle')
   }
 
   const closePatientDetail = () => {
     setSelectedPatientId(null)
-    setActivePage('pacientes')
+    setActivePage(patientReturnPage)
   }
 
   const closeAttentionScreen = () => {
@@ -3167,6 +3174,8 @@ function Dashboard() {
             patientSocialWorkById={patientSocialWorkById}
             refreshKey={turnosPageRefreshKey}
             onBack={closePatientDetail}
+            backLabel={patientReturnPage === 'pacientes' ? 'Volver a Pacientes' : 'Volver'}
+            tabInicial={patientInitialTab}
             onNewTurno={(patient) => openNewTurnoModal(undefined, undefined, patient)}
             onEditTurno={(turno) => openTurnoDetails(mapApiTurnoToUi(turno))}
             onRequestConfirm={setConfirmDialog}
@@ -3452,8 +3461,15 @@ function Dashboard() {
           // estado acá para reubicarlo siempre al final — el filtro por rol
           // que ya aplica getTurnoQuickActions (quién ve "eliminar") se
           // respeta igual, solo cambia dónde se renderiza.
-          const stateActions = allActions.filter((action) => action.key !== 'eliminar')
+          // "Marcar en espera / ausente / Cancelar" se agrupan en un solo
+          // item "Cambiar estado" con submenú (al costado en desktop, debajo
+          // en el bottom sheet mobile); Iniciar/Continuar/Finalizar quedan
+          // a la vista porque son la acción principal del turno.
+          const estadoKeys = ['en-espera', 'ausente', 'cancelar']
+          const estadoActions = allActions.filter((action) => estadoKeys.includes(action.key))
+          const stateActions = allActions.filter((action) => action.key !== 'eliminar' && !estadoKeys.includes(action.key))
           const eliminarAction = allActions.find((action) => action.key === 'eliminar')
+          const submenuLeft = !isMobile && contextMenu.x + 2 * 190 + 16 > window.innerWidth
 
           return (
             <div
@@ -3475,6 +3491,18 @@ function Dashboard() {
                   }}
                 >
                   Ver Historia Clínica
+                </button>
+              ) : null}
+              {menuTurno ? (
+                <button
+                  type="button"
+                  className="context-menu-item"
+                  onClick={() => {
+                    setContextMenu(null)
+                    openPatientDetail(menuTurno.patientId, 'turnos')
+                  }}
+                >
+                  Ver Turnos
                 </button>
               ) : null}
               {menuTurno ? (
@@ -3511,6 +3539,33 @@ function Dashboard() {
                   {action.label}
                 </button>
               ))}
+              {estadoActions.length > 0 ? (
+                <div className="context-submenu-wrapper">
+                  <button
+                    type="button"
+                    className="context-menu-item context-submenu-trigger"
+                    aria-expanded={Boolean(contextMenu.estados)}
+                    onClick={() => setContextMenu((current) => current && { ...current, estados: !current.estados })}
+                  >
+                    Cambiar estado
+                    <span aria-hidden="true">{isMobile ? (contextMenu.estados ? '▴' : '▾') : '›'}</span>
+                  </button>
+                  {contextMenu.estados ? (
+                    <div className={`context-menu context-submenu${submenuLeft ? ' context-submenu--left' : ''}`}>
+                      {estadoActions.map((action) => (
+                        <button
+                          key={action.key}
+                          type="button"
+                          className={`context-menu-item context-menu-item--${action.tone}`}
+                          onClick={action.onClick}
+                        >
+                          {action.label}
+                        </button>
+                      ))}
+                    </div>
+                  ) : null}
+                </div>
+              ) : null}
               {eliminarAction ? (
                 <button
                   type="button"
