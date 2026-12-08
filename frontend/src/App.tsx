@@ -2364,9 +2364,9 @@ function Dashboard() {
 
   const goToPreviousPeriod = () => setSelectedDate((current) => navigateDate(current, calendarView, -1))
   const goToNextPeriod = () => setSelectedDate((current) => navigateDate(current, calendarView, 1))
+  // "Hoy" mantiene la vista actual (Lista, Semana, Mes…): solo mueve la fecha.
   const goToToday = () => {
     setSelectedDate(todayInTimeZone(api.getConsultorioTimeZone()))
-    setCalendarView('day')
   }
   // Swipe horizontal sobre el área del calendario — mismo destino que las
   // flechas, nunca las reemplaza. Izquierda = siguiente, derecha = anterior.
