@@ -1,6 +1,5 @@
 import { Router } from 'express'
 import prisma from './prisma'
-import { finDePrueba } from './suscripcion'
 import { RolUsuario } from './generated/prisma/client'
 import {
   MIN_PASSWORD_LENGTH,
@@ -64,7 +63,7 @@ router.post('/register', async (req, res) => {
     const usuario = await prisma.$transaction(async (tx) => {
       const consultorio = await tx.consultorio.create({
         // Registro público: arranca la prueba gratuita (ver suscripcion.ts).
-        data: { nombre: nombreConsultorio, slug, estadoCuenta: 'PRUEBA', pruebaHasta: finDePrueba() },
+        data: { nombre: nombreConsultorio, slug, estadoCuenta: 'GRATIS' },
       })
 
       return tx.usuario.create({

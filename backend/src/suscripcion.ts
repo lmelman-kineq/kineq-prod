@@ -4,12 +4,14 @@ import { RolUsuario, type EstadoCuenta, type PlanKineq } from './generated/prism
 import { normalizeEmail, requireRole } from './auth'
 import { mpConfig } from './mercadoPago'
 
-// Suscripción de los consultorios a Kineq: prueba de 3 meses desde el registro
-// y después débito automático mensual con Mercado Pago (preapproval, cobrado
-// en la cuenta de Kineq — MP_ACCESS_TOKEN, no la del consultorio). Sin plan
-// vigente, la app queda en solo lectura: los datos clínicos siempre se ven.
+// Suscripción de los consultorios a Kineq (freemium): el plan Gratis no vence
+// y tiene las funciones básicas; los planes pagos (débito automático mensual
+// con Mercado Pago — preapproval cobrado en la cuenta de Kineq,
+// MP_ACCESS_TOKEN, no la del consultorio) suman las funciones 👑. Nunca se
+// bloquea la cuenta: sin plan pago solo se cierran esas funciones.
 
-export const PRUEBA_MESES = 3
+/** Profesionales activos permitidos en el plan Gratis. */
+export const GRATIS_MAX_PROFESIONALES = 1
 
 // ponytail: precios y límites en código; si cambian seguido, pasarlos a una tabla.
 export const PLANES: Record<PlanKineq, { nombre: string; precio: number | null; maxProfesionales: number | null }> = {
@@ -20,20 +22,15 @@ export const PLANES: Record<PlanKineq, { nombre: string; precio: number | null; 
 
 type CuentaConsultorio = { estadoCuenta: EstadoCuenta; plan: PlanKineq | null; pruebaHasta: Date | null }
 
-export function finDePrueba(desde = new Date()) {
-  const fin = new Date(desde)
-  fin.setMonth(fin.getMonth() + PRUEBA_MESES)
-  return fin
+/** true = tiene las funciones de los planes pagos (plan vigente, cortesía o prueba legado vigente). */
+export function tienePlanPago(c: CuentaConsultorio, ahora = new Date()) {
+  if (c.estadoCuenta === 'CORTESIA' || c.estadoCuenta === 'ACTIVA') return true
+  return c.estadoCuenta === 'PRUEBA' && !!c.pruebaHasta && c.pruebaHasta > ahora
 }
 
-/** true = solo lectura (prueba vencida o suscripción suspendida). */
-export function cuentaBloqueada(c: CuentaConsultorio, ahora = new Date()) {
-  if (c.estadoCuenta === 'SUSPENDIDA') return true
-  return c.estadoCuenta === 'PRUEBA' && (!c.pruebaHasta || c.pruebaHasta <= ahora)
-}
-
-/** Máximo de profesionales activos; null = sin límite (prueba, cortesía, institucional). */
-export function limiteProfesionales(c: CuentaConsultorio): number | null {
+/** Máximo de profesionales activos; null = sin límite (cortesía, prueba, institucional). */
+export function limiteProfesionales(c: CuentaConsultorio, ahora = new Date()): number | null {
+  if (!tienePlanPago(c, ahora)) return GRATIS_MAX_PROFESIONALES
   if (c.estadoCuenta !== 'ACTIVA' || !c.plan) return null
   return PLANES[c.plan].maxProfesionales
 }
@@ -44,23 +41,22 @@ export function resumenCuenta(c: CuentaConsultorio, ahora = new Date()) {
     estado: c.estadoCuenta,
     plan: c.plan,
     pruebaHasta: c.pruebaHasta,
-    diasPrueba: c.estadoCuenta === 'PRUEBA' && dias !== null ? Math.max(dias, 0) : null,
-    bloqueada: cuentaBloqueada(c, ahora),
+    diasPrueba: c.estadoCuenta === 'PRUEBA' && dias !== null && dias > 0 ? dias : null,
+    pago: tienePlanPago(c, ahora),
   }
 }
 
-export const MENSAJE_BLOQUEO = 'Tu período de prueba terminó. Elegí un plan en Configuración → Plan para seguir cargando datos en Kineq.'
+export const MENSAJE_PLAN_PAGO = 'Esta función es de los planes pagos. Elegí un plan en Configuración → Plan para usarla.'
 
-// Middleware de /api: con la cuenta bloqueada solo se permite leer. Excepción:
-// las rutas de la propia suscripción (para poder pagar) y la foto de perfil no.
-export async function soloLecturaSiBloqueada(req: Request, res: Response, next: NextFunction) {
-  if (req.method === 'GET' || req.method === 'HEAD' || req.path.startsWith('/suscripcion')) return next()
-  const consultorio = await prisma.consultorio.findUnique({
-    where: { id: req.usuario!.consultorioId },
-    select: { estadoCuenta: true, plan: true, pruebaHasta: true },
-  })
-  if (consultorio && cuentaBloqueada(consultorio)) return res.status(402).json({ error: MENSAJE_BLOQUEO, code: 'SUSCRIPCION_REQUERIDA' })
-  next()
+export async function consultorioTienePlanPago(consultorioId: number) {
+  const c = await prisma.consultorio.findUnique({ where: { id: consultorioId }, select: { estadoCuenta: true, plan: true, pruebaHasta: true } })
+  return !!c && tienePlanPago(c)
+}
+
+// Middleware para rutas 👑 (ej. /api/estadisticas): 402 sin plan pago.
+export async function requierePlanPago(req: Request, res: Response, next: NextFunction) {
+  if (await consultorioTienePlanPago(req.usuario!.consultorioId)) return next()
+  res.status(402).json({ error: MENSAJE_PLAN_PAGO, code: 'PLAN_REQUERIDO' })
 }
 
 // ---- Mercado Pago (preapproval) -------------------------------------------
@@ -152,11 +148,11 @@ export async function sincronizarSuscripcion(preapprovalId: string, soloConsulto
   // hace falta reaccionar a cada débito rechazado, escuchar también
   // subscription_authorized_payment.
   if ((status === 'paused' || status === 'cancelled') && consultorio.mpPreapprovalId === preapprovalId) {
-    // Cancelada durante la prueba: vuelve a la prueba (vence en su fecha).
+    // Cancelada: vuelve al plan Gratis (o a la prueba legado, si todavía le queda).
     const quedaPrueba = consultorio.pruebaHasta && consultorio.pruebaHasta > new Date()
     await prisma.consultorio.update({
       where: { id: consultorio.id },
-      data: { estadoCuenta: quedaPrueba ? 'PRUEBA' : 'SUSPENDIDA', mpPreapprovalId: null },
+      data: { estadoCuenta: quedaPrueba ? 'PRUEBA' : 'GRATIS', mpPreapprovalId: null },
     })
     return 'suspendida' as const
   }
@@ -220,7 +216,8 @@ suscripcionRouter.post('/', requireRole(RolUsuario.ADMINISTRADOR), async (req, r
 export async function excedeLimiteProfesionales(consultorioId: number): Promise<string | null> {
   const c = await prisma.consultorio.findUnique({ where: { id: consultorioId }, select: { estadoCuenta: true, plan: true, pruebaHasta: true } })
   const max = c ? limiteProfesionales(c) : null
-  if (max === null || !c?.plan) return null
+  if (max === null || !c) return null
   if ((await contarProfesionalesActivos(consultorioId)) < max) return null
-  return `Tu plan ${PLANES[c.plan].nombre} admite hasta ${max} profesionales activos. Pasate a un plan mayor en Configuración → Plan.`
+  const nombre = c.plan && tienePlanPago(c) ? PLANES[c.plan].nombre : 'Gratis'
+  return `Tu plan ${nombre} admite hasta ${max} ${max === 1 ? 'profesional activo' : 'profesionales activos'}. Pasate a un plan mayor en Configuración → Plan.`
 }

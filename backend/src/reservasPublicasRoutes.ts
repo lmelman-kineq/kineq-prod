@@ -5,6 +5,7 @@ import { diaSemana, fechaLocal, slotsDelDia, sumarDias, type Franja } from './di
 import { renumerarSesionesPaciente } from './sesionesPack'
 import { randomBytes } from 'node:crypto'
 import { SENA_MINUTOS, crearPreferencia, procesarPago, tokenConsultorio } from './mercadoPago'
+import { tienePlanPago } from './suscripcion'
 
 // Página pública de reservas: /public/reservas/:slug. Sin sesión. Solo
 // responde si el consultorio está activo y activó las reservas online; todo
@@ -23,15 +24,15 @@ async function consultorioPublico(slug: string) {
       slug,
       activo: true,
       reservasOnlineActivas: true,
-      // Cuenta en solo lectura (prueba vencida / suspendida): sin reservas online.
-      OR: [{ estadoCuenta: { in: ['CORTESIA', 'ACTIVA'] } }, { estadoCuenta: 'PRUEBA', pruebaHasta: { gt: new Date() } }],
     },
     include: { mercadoPagoCuenta: { select: { id: true } } },
   })
 }
 
-// Monto de seña a cobrar, o null si el consultorio no cobra seña.
-function senaDe(consultorio: { senaActiva: boolean; senaMonto: number | null; mercadoPagoCuenta: { id: number } | null }): number | null {
+// Monto de seña a cobrar, o null si el consultorio no cobra seña. La seña es
+// función 👑: sin plan pago las reservas online siguen, pero sin seña.
+function senaDe(consultorio: Parameters<typeof tienePlanPago>[0] & { senaActiva: boolean; senaMonto: number | null; mercadoPagoCuenta: { id: number } | null }): number | null {
+  if (!tienePlanPago(consultorio)) return null
   return consultorio.senaActiva && consultorio.senaMonto && consultorio.mercadoPagoCuenta ? consultorio.senaMonto : null
 }
 type ConsultorioPublico = NonNullable<Awaited<ReturnType<typeof consultorioPublico>>>

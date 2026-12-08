@@ -4,7 +4,7 @@ import type { SuscripcionEstado } from '../services/api'
 import { textoEstado } from '../utils/suscripcion'
 import { useAuth } from '../auth/AuthContext'
 
-// Configuración → Plan: estado de la cuenta (prueba / plan vigente / bloqueada)
+// Configuración → Plan: estado de la cuenta (Gratis / prueba legado / plan vigente)
 // y suscripción con débito automático de Mercado Pago.
 
 // Vuelta de Mercado Pago: /?suscripcion=volver&preapproval_id=...
@@ -55,13 +55,13 @@ export default function PlanSuscripcion({ onCambio }: { onCambio?: () => void })
         <p className="kq-notice">Estamos esperando la confirmación de Mercado Pago. Puede tardar unos minutos; actualizá esta página en un rato.</p>
       ) : null}
 
-      <section className={`kq-plan-status${estado.bloqueada ? ' kq-plan-status--off' : ''}`}>
+      <section className="kq-plan-status">
         <strong>{textoEstado(estado)}</strong>
         <p>
-          {estado.bloqueada
-            ? 'Kineq quedó en modo solo lectura: podés ver y exportar tus datos, pero no cargar ni editar. Elegí un plan para seguir.'
+          {!estado.pago
+            ? 'Agenda, pacientes, historia clínica, evoluciones y reservas online para 1 profesional, sin vencimiento. Con un plan pago sumás más profesionales, estadísticas, cobro de señas, recordatorios por WhatsApp y más (las funciones 👑).'
             : estado.estado === 'PRUEBA' && estado.pruebaHasta
-              ? `Tenés todas las funciones hasta el ${fecha(estado.pruebaHasta)}. Si te suscribís antes, el primer débito es recién cuando termina la prueba.`
+              ? `Tenés todas las funciones hasta el ${fecha(estado.pruebaHasta)}; después seguís en el plan Gratis. Si te suscribís antes, el primer débito es recién cuando termina la prueba.`
               : estado.estado === 'ACTIVA'
                 ? 'El cobro es mensual, con débito automático por Mercado Pago. Podés cancelarlo cuando quieras desde tu cuenta de Mercado Pago.'
                 : 'Si querés cambiar de plan, escribinos.'}

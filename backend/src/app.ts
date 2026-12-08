@@ -18,7 +18,7 @@ import { renumerarSesionesPaciente, renumerarSesionesConsultorio } from './sesio
 import { cronWhatsappHandler } from './whatsappNotificaciones'
 import disponibilidadRoutes from './disponibilidadRoutes'
 import reservasPublicasRoutes from './reservasPublicasRoutes'
-import { excedeLimiteProfesionales, soloLecturaSiBloqueada, suscripcionRouter } from './suscripcion'
+import { consultorioTienePlanPago, excedeLimiteProfesionales, MENSAJE_PLAN_PAGO, requierePlanPago, suscripcionRouter } from './suscripcion'
 import { cronReservasHandler, mercadoPagoCallback, mercadoPagoRouter, mercadoPagoWebhook } from './mercadoPagoRoutes'
 import {
   ADMIN_DATA_ROLES,
@@ -132,13 +132,12 @@ app.get('/cron/reservas', cronReservasHandler)
 // parámetro enviado por el cliente.
 app.use('/api', requireAuth)
 // Prueba vencida o suscripción suspendida: solo lectura (ver suscripcion.ts).
-app.use('/api', soloLecturaSiBloqueada)
 app.use('/api/suscripcion', suscripcionRouter)
 
 // ESTADÍSTICAS
 // Módulo aislado (ruta + servicio de agregación en archivos propios) para no
 // seguir haciendo crecer este archivo — ver estadisticasRoutes.ts/estadisticasService.ts.
-app.use('/api/estadisticas', estadisticasRoutes)
+app.use('/api/estadisticas', requierePlanPago, estadisticasRoutes)
 
 // Horarios de reserva online (Configuración → Reservas online).
 app.use('/api/disponibilidad', disponibilidadRoutes)
@@ -206,6 +205,7 @@ app.patch('/api/consultorio', requireRole(RolUsuario.ADMINISTRADOR), async (req,
     const previo = await prisma.consultorio.findUnique({ where: { id: consultorioId }, select: { diasCortePack: true, senaMonto: true } })
     // Cobrar seña exige una cuenta de Mercado Pago conectada y un monto.
     if (allowed.senaActiva === true) {
+      if (!(await consultorioTienePlanPago(consultorioId))) return res.status(402).json({ error: MENSAJE_PLAN_PAGO, code: 'PLAN_REQUERIDO' })
       const cuenta = await prisma.mercadoPagoCuenta.findUnique({ where: { consultorioId }, select: { id: true } })
       if (!cuenta) return res.status(400).json({ error: 'Conectá tu cuenta de Mercado Pago antes de activar el cobro de señas.' })
       const monto = 'senaMonto' in allowed ? allowed.senaMonto : previo?.senaMonto

@@ -43,36 +43,55 @@ export default function DayListView({ turnos, selectedTurnoId, specialtyColor, o
           <section key={time} className="day-list-group">
             <span className="day-list-time">{time}</span>
             <div className="day-list-items">
-              {items.map((turno) => {
-                const session = sessionLabel(turno)
-                const meta = [turno.specialtyName, turno.professionalDisplayCompact].filter(Boolean).join(' · ')
+              {(() => {
+                // Línea gris del horario (como la referencia): especialidad y
+                // profesional del primer turno; una fila que difiere muestra
+                // la suya debajo del nombre.
+                const metaDe = (t: TurnosPageItem) => [t.specialtyName, t.professionalDisplayCompact].filter(Boolean).join(' · ')
+                const metaGrupo = metaDe(items[0])
                 return (
-                  <button
-                    key={turno.id}
-                    type="button"
-                    className={`day-list-item turno-card--estado-${statusClass(turno.status)} ${turno.id === selectedTurnoId ? 'selected' : ''}`}
-                    onClick={(event) => onSelectTurno(turno, event.clientX, event.clientY)}
-                    onContextMenu={(event) => {
-                      event.preventDefault()
-                      onContextMenuTurno(turno, event.clientX, event.clientY)
-                    }}
-                  >
-                    <span className="day-list-dot" style={{ backgroundColor: specialtyColor(turno) }} aria-hidden="true" />
-                    <span className="day-list-main">
-                      <strong>{turno.patientDisplay}</strong>
-                      {meta ? <small>{meta}</small> : null}
-                    </span>
-                    <span className="day-list-side">
-                      {turno.status !== 'Asignado' ? (
-                        <span className={`turnos-status-pill turnos-status-pill--${statusClass(turno.status)}`}>{turno.status}</span>
-                      ) : null}
-                      {session ? (
-                        <span className={`day-list-session ${turno.sessionNumber === 1 && !turno.esSesionConsulta ? 'day-list-session--first' : ''}`}>{session}</span>
-                      ) : null}
-                    </span>
-                  </button>
+                  <>
+                    {metaGrupo ? (
+                      <p className="day-list-meta">
+                        <span className="day-list-dot" style={{ backgroundColor: specialtyColor(items[0]) }} aria-hidden="true" />
+                        {metaGrupo}
+                      </p>
+                    ) : null}
+                    {items.map((turno) => {
+                      const session = sessionLabel(turno)
+                      const meta = metaDe(turno)
+                      return (
+                        <button
+                          key={turno.id}
+                          type="button"
+                          className={`day-list-item turno-card--estado-${statusClass(turno.status)} ${turno.id === selectedTurnoId ? 'selected' : ''}`}
+                          onClick={(event) => onSelectTurno(turno, event.clientX, event.clientY)}
+                          onContextMenu={(event) => {
+                            event.preventDefault()
+                            onContextMenuTurno(turno, event.clientX, event.clientY)
+                          }}
+                        >
+                          <span className="day-list-main">
+                            <strong>{turno.patientDisplay}</strong>
+                            {meta && meta !== metaGrupo ? <small>{meta}</small> : null}
+                          </span>
+                          <span className="day-list-side">
+                            {turno.status !== 'Asignado' ? (
+                              <>
+                                <span className={`turnos-status-pill turnos-status-pill--${statusClass(turno.status)}`}>{turno.status}</span>
+                                <span className={`day-list-status-dot turno-card-status-dot--${statusClass(turno.status)}`} title={turno.status} aria-label={turno.status} />
+                              </>
+                            ) : null}
+                            {session ? (
+                              <span className={`day-list-session ${turno.sessionNumber === 1 && !turno.esSesionConsulta ? 'day-list-session--first' : ''}`}>{session}</span>
+                            ) : null}
+                          </span>
+                        </button>
+                      )
+                    })}
+                  </>
                 )
-              })}
+              })()}
             </div>
           </section>
         ))}

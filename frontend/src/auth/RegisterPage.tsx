@@ -66,7 +66,7 @@ export default function RegisterPage({ onSwitchToLogin }: RegisterPageProps) {
 
         <div className="login-header">
           <h1>Creá tu consultorio</h1>
-          <p className="login-subtitle">Probá Kineq completo gratis durante 3 meses. Sin tarjeta y sin permanencia.</p>
+          <p className="login-subtitle">Empezá gratis, para siempre. Sin tarjeta. Sumá un plan pago solo cuando lo necesites.</p>
         </div>
 
         <form className="login-form" onSubmit={handleSubmit} noValidate>

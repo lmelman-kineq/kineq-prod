@@ -739,6 +739,12 @@ function Dashboard() {
   const [configTab, setConfigTab] = useState<string | undefined>(undefined)
   const [configKey, setConfigKey] = useState(0)
   const [suscripcionVersion, setSuscripcionVersion] = useState(0)
+  // ¿Plan pago? Solo para la 👑 del menú; cada función paga se valida en el backend.
+  const [planPago, setPlanPago] = useState(true)
+  useEffect(() => {
+    if (!user) return
+    api.getSuscripcion().then((s) => setPlanPago(s.pago)).catch(() => undefined)
+  }, [user, suscripcionVersion])
   const refrescarSuscripcion = useCallback(() => setSuscripcionVersion((n) => n + 1), [])
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   // Sidebar comprimida a solo íconos (desktop): en vez de tooltips CSS
@@ -1566,6 +1572,8 @@ function Dashboard() {
       customRecurrence: null,
     })
   }
+
+  const irAPlanes = () => { setConfigTab('plan'); setConfigKey((k) => k + 1); setActivePage('configuracion') }
 
   const openPatientDetail = (patientId: number, tab?: string) => {
     if (activePage !== 'paciente-detalle') setPatientReturnPage(activePage)
@@ -2713,7 +2721,7 @@ function Dashboard() {
               <span className="nav-icon" aria-hidden="true">
                 <item.Icon focusable="false" />
               </span>
-              <span className="nav-label">{item.label}</span>
+              <span className="nav-label">{item.label}{item.page === 'estadisticas' && !planPago ? ' 👑' : ''}</span>
             </button>
           ))}
         </nav>
@@ -2778,7 +2786,7 @@ function Dashboard() {
       >
         <SuscripcionBanner
           version={suscripcionVersion}
-          onElegirPlan={() => { setConfigTab('plan'); setConfigKey((k) => k + 1); setActivePage('configuracion') }}
+          onElegirPlan={irAPlanes}
         />
         {activePage === 'home' ? (
           <>
@@ -3271,7 +3279,7 @@ function Dashboard() {
             onUpdateEstado={updateTurnoEstado}
           />
         ) : activePage === 'estadisticas' ? (
-          <EstadisticasPage />
+          <EstadisticasPage onVerPlanes={user?.rol === 'ADMINISTRADOR' ? irAPlanes : undefined} />
         ) : activePage === 'configuracion' ? (
           <ConfiguracionPage
             key={configKey}

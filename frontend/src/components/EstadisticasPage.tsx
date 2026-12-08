@@ -14,6 +14,7 @@ import {
 } from './EstadisticasCharts'
 import { SkeletonCards } from './Skeleton'
 import MobileSectionSelect from './MobileSectionSelect'
+import PlanPagoAviso from './PlanPagoAviso'
 import { useIsMobile } from '../hooks/useIsMobile'
 
 function getErrorMessage(error: unknown, fallback: string) {
@@ -35,7 +36,7 @@ function formatPct(pct: number | null): string {
   return pct === null ? '—' : `${pct.toString().replace('.', ',')} %`
 }
 
-export default function EstadisticasPage() {
+export default function EstadisticasPage({ onVerPlanes }: { onVerPlanes?: () => void } = {}) {
   const { user } = useAuth()
   const esProfesional = user?.rol === 'PROFESIONAL'
   const sinAcceso = user?.rol === 'RECEPCION'
@@ -52,6 +53,8 @@ export default function EstadisticasPage() {
   const [resumen, setResumen] = useState<EstadisticasResumen | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  // 402 del backend: estadísticas es una función 👑 (planes pagos).
+  const [sinPlan, setSinPlan] = useState(false)
   const [reloadKey, setReloadKey] = useState(0)
 
   const rango = useMemo(() => {
@@ -102,7 +105,9 @@ export default function EstadisticasPage() {
         })
         if (!cancelled) setResumen(result)
       } catch (err) {
-        if (!cancelled) setError(getErrorMessage(err, 'No se pudieron cargar las estadísticas.'))
+        if (cancelled) return
+        if (err instanceof api.ApiError && err.status === 402) setSinPlan(true)
+        else setError(getErrorMessage(err, 'No se pudieron cargar las estadísticas.'))
       } finally {
         if (!cancelled) setLoading(false)
       }
@@ -119,6 +124,19 @@ export default function EstadisticasPage() {
         <section className="patients-table-card">
           <p className="turnos-table-message"><strong>No tenés acceso a esta sección.</strong></p>
         </section>
+      </div>
+    )
+  }
+
+  if (sinPlan) {
+    return (
+      <div className="patients-page">
+        <div className="patients-page-header"><h1>Estadísticas</h1></div>
+        <PlanPagoAviso
+          titulo="Estadísticas del consultorio"
+          texto="Turnos, asistencia, ausentismo, pacientes nuevos y rendimiento por profesional. Disponible en los planes pagos."
+          onVerPlanes={onVerPlanes}
+        />
       </div>
     )
   }

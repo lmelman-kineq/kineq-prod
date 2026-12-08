@@ -110,12 +110,13 @@ export class ApiError extends Error {
 export const EVENTO_SUSCRIPCION = 'kineq:suscripcion'
 
 export type SuscripcionEstado = {
-  estado: 'CORTESIA' | 'PRUEBA' | 'ACTIVA' | 'SUSPENDIDA'
+  estado: 'CORTESIA' | 'PRUEBA' | 'ACTIVA' | 'SUSPENDIDA' | 'GRATIS'
   plan: 'ESENCIAL' | 'CONSULTORIO' | 'INSTITUCIONAL' | null
   pruebaHasta: string | null
+  /** Días que le quedan a una prueba legado (cuentas previas al freemium). */
   diasPrueba: number | null
-  /** true = solo lectura hasta elegir un plan. */
-  bloqueada: boolean
+  /** true = tiene las funciones 👑 de los planes pagos. */
+  pago: boolean
   /** false = el cobro de planes todavía no está configurado (MP_ACCESS_TOKEN). */
   disponible: boolean
   profesionalesActivos: number

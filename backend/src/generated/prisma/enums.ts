@@ -151,7 +151,8 @@ export const EstadoCuenta = {
   CORTESIA: 'CORTESIA',
   PRUEBA: 'PRUEBA',
   ACTIVA: 'ACTIVA',
-  SUSPENDIDA: 'SUSPENDIDA'
+  SUSPENDIDA: 'SUSPENDIDA',
+  GRATIS: 'GRATIS'
 } as const
 
 export type EstadoCuenta = (typeof EstadoCuenta)[keyof typeof EstadoCuenta]

@@ -981,11 +981,15 @@ model FechaBloqueada {
   @@index([consultorioId, desde])
 }
 
+// Freemium: GRATIS no vence (funciones básicas, 1 profesional). PRUEBA es
+// legado (cuentas registradas antes del freemium): plan pago hasta pruebaHasta,
+// después se comporta como GRATIS. SUSPENDIDA (legado) también = GRATIS.
 enum EstadoCuenta {
   CORTESIA
   PRUEBA
   ACTIVA
   SUSPENDIDA
+  GRATIS
 }
 
 enum PlanKineq {

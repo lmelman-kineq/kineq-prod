@@ -77,10 +77,11 @@ Includes:
 - Custom implementation
 - Management dashboards
 - Dedicated support
-## Registro, prueba y suscripción (implementado)
+## Freemium: registro, plan Gratis y suscripción (implementado)
 
-- El registro público (`/auth/register`, pantalla "Creá tu consultorio"; desde la landing `app.kineqpro.com/?registro`) crea el consultorio en `PRUEBA` por 3 meses.
-- Estados de cuenta (`Consultorio.estadoCuenta`): `CORTESIA` (consultorios previos al registro público; nunca se bloquean, plan asignado a mano), `PRUEBA`, `ACTIVA`, `SUSPENDIDA`.
-- Prueba vencida o suspendida: la app queda en **solo lectura** (402 `SUSCRIPCION_REQUERIDA` en toda escritura de `/api`, salvo `/api/suscripcion`) y la página pública de reservas deja de estar disponible. Los datos siempre se pueden ver y exportar.
-- Suscripción: Configuración → Plan. Débito automático mensual con Mercado Pago (preapproval) cobrado en la cuenta de Kineq (`MP_ACCESS_TOKEN`). Si se suscribe durante la prueba, el primer débito es al terminarla. El webhook `subscription_preapproval` (o la vuelta con `preapproval_id`) verifica referencia, monto y moneda y activa el plan; `paused`/`cancelled` suspende.
-- Límites: Esencial hasta 3 profesionales activos, Consultorio hasta 10, Institucional sin límite (se activa a mano). Solo aplican con plan `ACTIVA`. Precios y límites en `backend/src/suscripcion.ts` (`PLANES`).
+- El registro público (`/auth/register`, pantalla "Creá tu consultorio"; desde la landing `app.kineqpro.com/?registro`) crea el consultorio en `GRATIS`: no vence y nunca se bloquea.
+- Estados de cuenta (`Consultorio.estadoCuenta`): `GRATIS`, `ACTIVA` (plan pago vigente), `CORTESIA` (consultorios previos al registro público: todas las funciones, sin límite), y legados `PRUEBA` (registros previos al freemium: funciones pagas hasta `pruebaHasta`, después = Gratis) y `SUSPENDIDA` (= Gratis).
+- "Plan pago" = `tienePlanPago()` en `backend/src/suscripcion.ts`: CORTESIA, ACTIVA o PRUEBA vigente.
+- Funciones 👑 (solo plan pago), validadas en el backend con 402 `PLAN_REQUERIDO`: estadísticas (`/api/estadisticas`), cobro de señas (activar `senaActiva`; sin plan pago la reserva online sigue, sin seña) y más de 1 profesional activo (409 `LIMITE_PLAN`). Pendientes de gatear: recordatorios por WhatsApp, recepción/usuarios adicionales, roles avanzados; IA y seguridad avanzada aún no existen.
+- Suscripción: Configuración → Plan. Débito automático mensual con Mercado Pago (preapproval) cobrado en la cuenta de Kineq (`MP_ACCESS_TOKEN`). El webhook `subscription_preapproval` (o la vuelta con `preapproval_id`) verifica referencia, monto y moneda y activa el plan; `paused`/`cancelled` vuelve a `GRATIS`.
+- Límites de profesionales activos: Gratis 1, Esencial 3, Consultorio 10, Institucional sin límite (se activa a mano). Precios y límites en `backend/src/suscripcion.ts` (`PLANES`, `GRATIS_MAX_PROFESIONALES`).

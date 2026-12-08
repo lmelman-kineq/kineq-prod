@@ -5,7 +5,7 @@ process.env.MP_ACCESS_TOKEN = 'TEST-kineq-token'
 
 import app from './app'
 import prisma from './prisma'
-import { cuentaBloqueada, limiteProfesionales, sincronizarSuscripcion } from './suscripcion'
+import { limiteProfesionales, sincronizarSuscripcion, tienePlanPago } from './suscripcion'
 
 const RUN_ID = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`
 const DIA = 86_400_000
@@ -31,22 +31,24 @@ function mockPreapprovals(preapprovals: Record<string, object>) {
 
 describe('reglas de la cuenta', () => {
   const ahora = new Date('2027-01-01T12:00:00Z')
-  it('bloquea solo prueba vencida o suspendida', () => {
-    expect(cuentaBloqueada({ estadoCuenta: 'CORTESIA', plan: null, pruebaHasta: null }, ahora)).toBe(false)
-    expect(cuentaBloqueada({ estadoCuenta: 'ACTIVA', plan: 'ESENCIAL', pruebaHasta: null }, ahora)).toBe(false)
-    expect(cuentaBloqueada({ estadoCuenta: 'PRUEBA', plan: null, pruebaHasta: new Date(ahora.getTime() + DIA) }, ahora)).toBe(false)
-    expect(cuentaBloqueada({ estadoCuenta: 'PRUEBA', plan: null, pruebaHasta: new Date(ahora.getTime() - 1) }, ahora)).toBe(true)
-    expect(cuentaBloqueada({ estadoCuenta: 'SUSPENDIDA', plan: 'ESENCIAL', pruebaHasta: null }, ahora)).toBe(true)
+  it('plan pago: cortesía, activa o prueba legado vigente', () => {
+    expect(tienePlanPago({ estadoCuenta: 'CORTESIA', plan: null, pruebaHasta: null }, ahora)).toBe(true)
+    expect(tienePlanPago({ estadoCuenta: 'ACTIVA', plan: 'ESENCIAL', pruebaHasta: null }, ahora)).toBe(true)
+    expect(tienePlanPago({ estadoCuenta: 'PRUEBA', plan: null, pruebaHasta: new Date(ahora.getTime() + DIA) }, ahora)).toBe(true)
+    expect(tienePlanPago({ estadoCuenta: 'PRUEBA', plan: null, pruebaHasta: new Date(ahora.getTime() - 1) }, ahora)).toBe(false)
+    expect(tienePlanPago({ estadoCuenta: 'SUSPENDIDA', plan: 'ESENCIAL', pruebaHasta: null }, ahora)).toBe(false)
+    expect(tienePlanPago({ estadoCuenta: 'GRATIS', plan: null, pruebaHasta: null }, ahora)).toBe(false)
   })
-  it('límite de profesionales solo con plan pago activo', () => {
-    expect(limiteProfesionales({ estadoCuenta: 'PRUEBA', plan: null, pruebaHasta: ahora })).toBeNull()
-    expect(limiteProfesionales({ estadoCuenta: 'CORTESIA', plan: 'ESENCIAL', pruebaHasta: null })).toBeNull()
-    expect(limiteProfesionales({ estadoCuenta: 'ACTIVA', plan: 'ESENCIAL', pruebaHasta: null })).toBe(3)
-    expect(limiteProfesionales({ estadoCuenta: 'ACTIVA', plan: 'INSTITUCIONAL', pruebaHasta: null })).toBeNull()
+  it('límite de profesionales: 1 en Gratis, el del plan si está activo', () => {
+    expect(limiteProfesionales({ estadoCuenta: 'GRATIS', plan: null, pruebaHasta: null }, ahora)).toBe(1)
+    expect(limiteProfesionales({ estadoCuenta: 'PRUEBA', plan: null, pruebaHasta: new Date(ahora.getTime() + DIA) }, ahora)).toBeNull()
+    expect(limiteProfesionales({ estadoCuenta: 'CORTESIA', plan: 'ESENCIAL', pruebaHasta: null }, ahora)).toBeNull()
+    expect(limiteProfesionales({ estadoCuenta: 'ACTIVA', plan: 'ESENCIAL', pruebaHasta: null }, ahora)).toBe(3)
+    expect(limiteProfesionales({ estadoCuenta: 'ACTIVA', plan: 'INSTITUCIONAL', pruebaHasta: null }, ahora)).toBeNull()
   })
 })
 
-describe('registro, prueba y suscripción', () => {
+describe('registro gratis y suscripción', () => {
   const email = `susc-${RUN_ID}@test.local`
   let cookie = ''
   let consultorioId = 0
@@ -68,26 +70,27 @@ describe('registro, prueba y suscripción', () => {
     await prisma.consultorio.deleteMany({ where: { id: consultorioId } })
   })
 
-  it('el registro arranca una prueba de 3 meses', async () => {
+  it('el registro crea una cuenta Gratis, sin vencimiento', async () => {
     const c = await prisma.consultorio.findUniqueOrThrow({ where: { id: consultorioId } })
-    expect(c.estadoCuenta).toBe('PRUEBA')
-    const dias = (c.pruebaHasta!.getTime() - Date.now()) / DIA
-    expect(dias).toBeGreaterThan(88)
-    expect(dias).toBeLessThan(93)
+    expect(c).toMatchObject({ estadoCuenta: 'GRATIS', pruebaHasta: null })
     const res = await request(app).get('/api/suscripcion').set('Cookie', cookie)
-    expect(res.body).toMatchObject({ estado: 'PRUEBA', bloqueada: false, disponible: true })
+    expect(res.body).toMatchObject({ estado: 'GRATIS', pago: false, disponible: true })
   })
 
-  it('prueba vencida: solo lectura (402 al escribir, lectura ok)', async () => {
-    await prisma.consultorio.update({ where: { id: consultorioId }, data: { pruebaHasta: new Date(Date.now() - DIA) } })
-    const alta = await request(app).post('/api/profesionales').set('Cookie', cookie).send({ nombre: 'Bloqueado' })
-    expect(alta.status).toBe(402)
-    expect(alta.body.code).toBe('SUSCRIPCION_REQUERIDA')
-    expect((await request(app).get('/api/profesionales').set('Cookie', cookie)).status).toBe(200)
-    expect((await request(app).get('/api/suscripcion').set('Cookie', cookie)).body.bloqueada).toBe(true)
+  it('Gratis: escribe normal, 1 profesional, sin estadísticas ni seña', async () => {
+    expect((await request(app).post('/api/profesionales').set('Cookie', cookie).send({ nombre: 'Único' })).status).toBe(201)
+    const segundo = await request(app).post('/api/profesionales').set('Cookie', cookie).send({ nombre: 'Segundo' })
+    expect(segundo.status).toBe(409)
+    expect(segundo.body.code).toBe('LIMITE_PLAN')
+    const stats = await request(app).get('/api/estadisticas/resumen').set('Cookie', cookie)
+    expect(stats.status).toBe(402)
+    expect(stats.body.code).toBe('PLAN_REQUERIDO')
+    const sena = await request(app).patch('/api/consultorio').set('Cookie', cookie).send({ senaActiva: true, senaMonto: 5000 })
+    expect(sena.status).toBe(402)
+    await prisma.profesional.deleteMany({ where: { consultorioId } })
   })
 
-  it('suscribirse devuelve el link de Mercado Pago (permitido aun bloqueado)', async () => {
+  it('suscribirse devuelve el link de Mercado Pago', async () => {
     const llamadas = mockPreapprovals({})
     const res = await request(app).post('/api/suscripcion').set('Cookie', cookie).send({ plan: 'ESENCIAL' })
     expect(res.status).toBe(200)
@@ -105,7 +108,7 @@ describe('registro, prueba y suscripción', () => {
     })
     expect(await sincronizarSuscripcion('barata')).toBe('no_corresponde')
     expect(await sincronizarSuscripcion('ajena', consultorioId)).toBe('no_corresponde')
-    expect((await prisma.consultorio.findUniqueOrThrow({ where: { id: consultorioId } })).estadoCuenta).toBe('PRUEBA')
+    expect((await prisma.consultorio.findUniqueOrThrow({ where: { id: consultorioId } })).estadoCuenta).toBe('GRATIS')
   })
 
   it('webhook de suscripción autorizada desbloquea y aplica el límite del plan', async () => {
@@ -121,10 +124,10 @@ describe('registro, prueba y suscripción', () => {
     expect(cuarto.body.code).toBe('LIMITE_PLAN')
   })
 
-  it('suscripción cancelada después de la prueba: suspendida', async () => {
+  it('suscripción cancelada: vuelve al plan Gratis', async () => {
     mockPreapprovals({ 'pre-ok': { status: 'cancelled', external_reference: `kineq:${consultorioId}:ESENCIAL`, auto_recurring: { transaction_amount: 49900, currency_id: 'ARS' } } })
     expect(await sincronizarSuscripcion('pre-ok')).toBe('suspendida')
     const c = await prisma.consultorio.findUniqueOrThrow({ where: { id: consultorioId } })
-    expect(c).toMatchObject({ estadoCuenta: 'SUSPENDIDA', mpPreapprovalId: null })
+    expect(c).toMatchObject({ estadoCuenta: 'GRATIS', mpPreapprovalId: null })
   })
 })

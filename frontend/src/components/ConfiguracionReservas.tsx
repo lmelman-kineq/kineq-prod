@@ -4,6 +4,7 @@ import * as api from '../services/api'
 import type { Consultorio, FechaBloqueada, FranjaDisponibilidad, ModalidadAtencion, Profesional } from '../types/domain'
 import ConfigSectionHeader from './ConfigSectionHeader'
 import KineqLoader from './KineqLoader'
+import PlanPagoAviso from './PlanPagoAviso'
 import { professionalName } from '../utils/professional'
 
 // Configuración → Reservas online: agenda (duración, intervalo, anticipación,
@@ -174,7 +175,7 @@ const SECCIONES: { key: Seccion; texto: string; detalle: string }[] = [
   { key: 'turnos', texto: 'Turnos', detalle: 'Duración y anticipación' },
   { key: 'disponibilidad', texto: 'Disponibilidad', detalle: 'Días, horarios y profesionales' },
   { key: 'bloqueos', texto: 'Fechas bloqueadas', detalle: 'Feriados y vacaciones' },
-  { key: 'senas', texto: 'Cobro de señas', detalle: 'Mercado Pago' },
+  { key: 'senas', texto: 'Cobro de señas 👑', detalle: 'Mercado Pago' },
 ]
 
 function fechaCorta(fecha: string) {
@@ -311,7 +312,13 @@ function formatoPesos(monto: number) {
   return new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 }).format(monto)
 }
 
-export default function ConfiguracionReservas() {
+export default function ConfiguracionReservas({ onVerPlanes }: { onVerPlanes?: () => void } = {}) {
+  // El cobro de señas es función 👑: sin plan pago se muestra el aviso y el
+  // interruptor queda deshabilitado (el backend igual lo rechaza con 402).
+  const [planPago, setPlanPago] = useState(true)
+  useEffect(() => {
+    api.getSuscripcion().then((s) => setPlanPago(s.pago)).catch(() => undefined)
+  }, [])
   const [seccion, setSeccion] = useState<Seccion>(RESULTADO_MP ? 'senas' : 'general')
   const [mp, setMp] = useState<api.MercadoPagoEstado | null>(null)
   const [mpCargando, setMpCargando] = useState(false)
@@ -621,6 +628,13 @@ export default function ConfiguracionReservas() {
 
           {seccion === 'senas' ? (
             <>
+              {!planPago ? (
+                <PlanPagoAviso
+                  titulo="Cobro de señas con Mercado Pago"
+                  texto="Tus pacientes pagan una seña al reservar online y el turno queda confirmado. Disponible en los planes pagos; las reservas online siguen siendo gratis."
+                  onVerPlanes={onVerPlanes}
+                />
+              ) : null}
               {mpAviso === 'conectado' ? <p className="kq-notice kq-notice--ok">✓ Tu cuenta de Mercado Pago quedó conectada.</p> : null}
               {mpAviso === 'error' ? <p className="kq-notice kq-notice--error">No se pudo conectar Mercado Pago. Probá de nuevo.</p> : null}
 
@@ -685,7 +699,7 @@ export default function ConfiguracionReservas() {
                   <small className="ficha-saving-hint">El mismo monto para cualquier turno reservado online.</small>
                 </label>
               </div>
-              <div className={`kq-option-row${mp?.conectada ? '' : ' kq-option-row--disabled'}`}>
+              <div className={`kq-option-row${mp?.conectada && planPago ? '' : ' kq-option-row--disabled'}`}>
                 <div>
                   <strong>Cobrar seña al reservar</strong>
                   <p>
@@ -696,7 +710,7 @@ export default function ConfiguracionReservas() {
                 <Interruptor
                   activo={form.senaActiva}
                   etiqueta="Cobrar seña al reservar"
-                  disabled={!mp?.conectada}
+                  disabled={!mp?.conectada || !planPago}
                   onChange={(v) => update({ senaActiva: v })}
                 />
               </div>

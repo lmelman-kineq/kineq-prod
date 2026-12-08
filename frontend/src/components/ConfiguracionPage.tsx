@@ -44,7 +44,7 @@ export default function ConfiguracionPage({ onRequestConfirm, onProfesionalesCha
     // Se monta al abrirla (las pestañas quedan montadas aunque estén ocultas):
     // así trae profesionales y horarios al día, incluidos los recién cargados
     // en la pestaña Profesionales.
-    reservas: activeTab === 'reservas' ? <ConfiguracionReservas /> : null,
+    reservas: activeTab === 'reservas' ? <ConfiguracionReservas onVerPlanes={() => setActiveTab('plan')} /> : null,
     plan: activeTab === 'plan' ? <PlanSuscripcion onCambio={onSuscripcionCambio} /> : null,
   }
 
