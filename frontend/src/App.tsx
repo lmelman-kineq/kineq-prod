@@ -42,6 +42,7 @@ import { patientFullName } from './utils/patient'
 import { professionalName } from './utils/professional'
 import { utcIsoToZonedParts, zonedTimeToUtcIso, todayInTimeZone, todayDateInTimeZone } from './utils/timezone'
 import { buildSerieFechasInicio, buildMonthlySerieFechasInicio, buildCustomSerieFechasInicio, type CustomRecurrenceUnit } from './utils/recurrence'
+import DayListView from './components/DayListView'
 import { getWeekDates, getMonthGridDates, getYearMonths, navigateDate, type CalendarView } from './utils/calendarRange'
 import { useIsMobile } from './hooks/useIsMobile'
 import { useSwipeNavigation } from './hooks/useSwipeNavigation'
@@ -52,6 +53,7 @@ import { especialidadAjustada, especialidadesPermitidas } from './utils/turnoEsp
 const CALENDAR_VIEW_STORAGE_KEY = 'kineq-calendar-view'
 const CALENDAR_VIEW_TITLES: Record<CalendarView, string> = {
   day: 'Calendario del día',
+  list: 'Turnos del día',
   week: 'Calendario semanal',
   month: 'Calendario mensual',
   year: 'Calendario anual',
@@ -92,7 +94,10 @@ export type ConfirmDialogOptions = {
   confirmLabel: string
   cancelLabel: string
   destructive: boolean
-  onConfirm: () => void
+  // Campo de texto opcional dentro del diálogo (ej. Justificación al
+  // reprogramar); su valor llega a onConfirm.
+  textField?: { label: string; placeholder?: string; maxLength?: number }
+  onConfirm: (text: string) => void
 }
 
 type ConfirmDialogState = ConfirmDialogOptions | null
@@ -134,6 +139,7 @@ const TURNO_MENU_ICON_PATHS: Record<string, string[]> = {
   editar: ['M12 20h9', 'M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z'],
   estado: ['M20 11a8 8 0 0 0-14.9-3.9L4 8', 'M4 4v4h4', 'M4 13a8 8 0 0 0 14.9 3.9L20 16', 'M20 20v-4h-4'],
   'en-espera': ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z', 'M12 7v5l3 2'],
+  reprogramar: ['M5 5h14a1 1 0 0 1 1 1v6', 'M4 10h16', 'M8 3v4', 'M16 3v4', 'M4 6v13a1 1 0 0 0 1 1h6', 'M15 18a3 3 0 1 0 3-3h-2', 'M17 13l-1.5 2 2 1.5'],
   ausente: ['M10 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z', 'M3 20a7 7 0 0 1 12-4.9', 'M17 15l4 4', 'M21 15l-4 4'],
   cancelar: ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z', 'M15 9l-6 6', 'M9 9l6 6'],
   iniciar: ['M7 4l13 8-13 8z'],
@@ -303,7 +309,7 @@ function formatShortDate(value: string): string {
 
 /** Título del período según la vista activa — ver "Header según vista" en docs/modules/dashboard.md. */
 function formatPeriodLabel(dateStr: string, view: CalendarView): string {
-  if (view === 'day') return formatDateLabel(dateStr)
+  if (view === 'day' || view === 'list') return formatDateLabel(dateStr)
   if (view === 'week') {
     const dates = getWeekDates(dateStr)
     return `${formatShortDate(dates[0])} – ${formatShortDate(dates[6])} ${dates[6].split('-')[0]}`
@@ -441,7 +447,7 @@ function WeekView({
               <button
                 key={turno.id}
                 type="button"
-                className={`turno-card turno-card--narrow ${turno.id === selectedTurnoId ? 'selected' : ''} short-turno`}
+                className={`turno-card turno-card--narrow turno-card--estado-${statusClass(turno.status)} ${turno.id === selectedTurnoId ? 'selected' : ''} short-turno`}
                 style={{ top: `${top}px`, height: `${renderedHeight}px`, left, width, backgroundColor: bgColor, color: textColorOn(bgColor) }}
                 onClick={(event) => {
                   event.stopPropagation()
@@ -810,7 +816,7 @@ function Dashboard() {
   const [calendarView, setCalendarView] = useState<CalendarView>(() => {
     try {
       const stored = localStorage.getItem(CALENDAR_VIEW_STORAGE_KEY)
-      if (stored === 'day' || stored === 'week' || stored === 'month' || stored === 'year') return stored
+      if (stored === 'day' || stored === 'list' || stored === 'week' || stored === 'month' || stored === 'year') return stored
     } catch {
       // localStorage puede no estar disponible (modo privado, etc.) — "day" por default.
     }
@@ -916,6 +922,7 @@ function Dashboard() {
   // `estados`: submenú "Cambiar estado" abierto (se resetea solo al abrir otro menú).
   const [contextMenu, setContextMenu] = useState<{ turnoId: number; x: number; y: number; estados?: boolean } | null>(null)
   const [confirmDialog, setConfirmDialog] = useState<ConfirmDialogState>(null)
+  const [confirmText, setConfirmText] = useState('')
   const [serieScopeDialog, setSerieScopeDialog] = useState<SerieScopeDialogState>(null)
   const [serieScopeChoice, setSerieScopeChoice] = useState<'unico' | 'siguientes'>('unico')
   // Único flag para las 4 rutas de guardado del modal de turno (individual,
@@ -1940,9 +1947,9 @@ function Dashboard() {
 
   // Transición genérica de estado (En Espera / Atendiendo / Finalizado / Ausente).
   // El backend registra automáticamente el timestamp correspondiente al transicionar.
-  const updateTurnoEstado = async (turnoId: number, nextEstado: EstadoTurno) => {
+  const updateTurnoEstado = async (turnoId: number, nextEstado: EstadoTurno, motivoReprogramacion?: string) => {
     try {
-      const updated = await api.patchTurno(turnoId, { estado: nextEstado })
+      const updated = await api.patchTurno(turnoId, motivoReprogramacion === undefined ? { estado: nextEstado } : { estado: nextEstado, motivoReprogramacion })
       const mapped = mapApiTurnoToUi(updated)
       setTurnosState((currentTurnos) =>
         currentTurnos.map((item) => (item.id === mapped.id ? mapped : item)),
@@ -1968,6 +1975,26 @@ function Dashboard() {
       cancelLabel: 'Volver',
       destructive: true,
       onConfirm: () => { void updateTurnoEstado(turnoId, 'AUSENTE') },
+    })
+  }
+
+  // Reprogramar desde el menú del turno: pide la justificación en el mismo
+  // diálogo, sin pasar por Editar Turno. La nueva fecha se carga aparte.
+  const reprogramarTurno = (turnoId: number) => {
+    setContextMenu(null)
+    setConfirmText('')
+    setConfirmDialog({
+      title: 'Reprogramar turno',
+      description: 'El turno quedará marcado como reprogramado y no consumirá sesión.',
+      confirmLabel: 'Reprogramar',
+      cancelLabel: 'Volver',
+      destructive: false,
+      textField: {
+        label: 'Justificación (opcional)',
+        placeholder: 'Ej.: el paciente pidió cambiar el día por un viaje',
+        maxLength: 1000,
+      },
+      onConfirm: (text) => { void updateTurnoEstado(turnoId, 'REPROGRAMADO', text) },
     })
   }
 
@@ -2041,12 +2068,14 @@ function Dashboard() {
     if (status === 'Asignado') {
       actions = [
         { key: 'en-espera', label: 'Marcar en espera', tone: 'primary', onClick: () => { void updateTurnoEstado(turnoId, 'EN_ESPERA') } },
+        { key: 'reprogramar', label: 'Reprogramar', tone: 'warning', onClick: () => reprogramarTurno(turnoId) },
         { key: 'ausente', label: 'Marcar ausente', tone: 'warning', onClick: () => marcarAusente(turnoId) },
         { key: 'cancelar', label: 'Cancelar turno', tone: 'danger', onClick: () => handleCancelTurno(turnoId) },
       ]
     } else if (status === 'En Espera') {
       actions = [
         { key: 'iniciar', label: 'Iniciar atención', tone: 'primary', onClick: () => { void iniciarAtencion(turnoId) } },
+        { key: 'reprogramar', label: 'Reprogramar', tone: 'warning', onClick: () => reprogramarTurno(turnoId) },
         { key: 'ausente', label: 'Marcar ausente', tone: 'warning', onClick: () => marcarAusente(turnoId) },
         { key: 'cancelar', label: 'Cancelar turno', tone: 'danger', onClick: () => handleCancelTurno(turnoId) },
       ]
@@ -2312,6 +2341,19 @@ function Dashboard() {
   // vuelve al período que contiene la fecha actual sin cambiar de vista —
   // excepto en mobile, donde además cambia a Día (pedido explícito: "Hoy"
   // ahí siempre debe mostrar el calendario diario de hoy).
+  // Menú de acciones de un turno anclado al punto del click (Semana y Lista;
+  // en mobile el CSS lo vuelve bottom sheet).
+  const openTurnoContextMenu = (turno: Turno, x: number, y: number) => {
+    const actions = getTurnoQuickActions(turno)
+    const menuWidth = 190
+    const menuHeight = (actions.length + 2) * 40 + 12
+    setContextMenu({
+      turnoId: turno.id,
+      x: Math.max(8, Math.min(x, window.innerWidth - menuWidth - 8)),
+      y: Math.max(8, Math.min(y, window.innerHeight - menuHeight - 8)),
+    })
+  }
+
   const goToPreviousPeriod = () => setSelectedDate((current) => navigateDate(current, calendarView, -1))
   const goToNextPeriod = () => setSelectedDate((current) => navigateDate(current, calendarView, 1))
   const goToToday = () => {
@@ -2785,7 +2827,7 @@ function Dashboard() {
         ) : null}
 
         <section className="schedule-panel">
-            <div className={`schedule-header schedule-header--${calendarView}`}>
+            <div className={`schedule-header schedule-header--${calendarView === 'list' ? 'day' : calendarView}`}>
               <div className="calendar-nav">
                 <button type="button" className="secondary-button calendar-nav-today" onClick={goToToday}>
                   Hoy
@@ -2804,6 +2846,7 @@ function Dashboard() {
                   <span className="sr-only">Vista del calendario</span>
                   <select value={calendarView} onChange={(event) => setCalendarView(event.target.value as CalendarView)}>
                     <option value="day">Día</option>
+                    <option value="list">Lista</option>
                     <option value="week">Semana</option>
                     <option value="month">Mes</option>
                     <option value="year">Año</option>
@@ -2926,7 +2969,7 @@ function Dashboard() {
             </div>
 
           <div className="calendar-swipe-area" onTouchStart={calendarSwipeHandlers.onTouchStart} onTouchEnd={calendarSwipeHandlers.onTouchEnd}>
-          {calendarView === 'day' && turnosLoading ? (
+          {(calendarView === 'day' || calendarView === 'list') && turnosLoading ? (
             <KineqLoader size="small" label="Cargando turnos" />
           ) : null}
 
@@ -2936,7 +2979,7 @@ function Dashboard() {
             </p>
           ) : null}
 
-          {calendarView === 'day' ? (
+          {calendarView === 'day' || calendarView === 'list' ? (
             // Mobile únicamente (ver .day-grid-mobile-header en App.css) —
             // mismo bloque "VIE / 4 sep" que ya usa el header de columna de
             // Semana (`.week-day-header`), reemplazando el título "Calendario
@@ -2974,7 +3017,7 @@ function Dashboard() {
             </div>
           ) : null}
 
-          {calendarView === 'day' && feriados.has(selectedDate) ? (
+          {(calendarView === 'day' || calendarView === 'list') && feriados.has(selectedDate) ? (
             <p className="calendar-feriado-banner">Feriado · {feriados.get(selectedDate)}</p>
           ) : null}
 
@@ -3021,7 +3064,7 @@ function Dashboard() {
                   <button
                     key={turno.id}
                     type="button"
-                    className={`turno-card ${turno.id === selectedTurnoId ? 'selected' : ''} ${turno.duration < 60 ? 'short-turno' : ''} ${columns > 1 ? 'turno-card--narrow' : ''} ${dragActiveTurnoId === turno.id ? 'turno-card--drag-active' : ''}`}
+                    className={`turno-card turno-card--estado-${statusClass(turno.status)} ${turno.id === selectedTurnoId ? 'selected' : ''} ${turno.duration < 60 ? 'short-turno' : ''} ${columns > 1 ? 'turno-card--narrow' : ''} ${dragActiveTurnoId === turno.id ? 'turno-card--drag-active' : ''}`}
                     style={{
                       top: `${top}px`,
                       height: `${renderedHeight}px`,
@@ -3123,6 +3166,20 @@ function Dashboard() {
               })() : null}
             </div>
           </div>
+          ) : calendarView === 'list' ? (
+            <DayListView
+              turnos={dayTurnos}
+              selectedTurnoId={selectedTurnoId}
+              specialtyColor={(turno) => specialtiesState.find((s) => s.id === turno.specialtyId)?.color ?? turno.color}
+              onSelectTurno={(turno, x, y) => {
+                setSelectedTurnoId(turno.id)
+                // Mismo criterio que Día: en mobile el tap abre el menú de
+                // acciones; en desktop, Editar Turno.
+                if (isMobile) openTurnoContextMenu(turno, x, y)
+                else openTurnoDetails(turno)
+              }}
+              onContextMenuTurno={openTurnoContextMenu}
+            />
           ) : calendarView === 'week' ? (
             <WeekView
               feriados={feriados}
@@ -3133,16 +3190,7 @@ function Dashboard() {
               specialtiesState={specialtiesState}
               selectedTurnoId={selectedTurnoId}
               onSelectTurno={(turno) => { setSelectedTurnoId(turno.id); openTurnoDetails(turno) }}
-              onContextMenuTurno={(turno, x, y) => {
-                const actions = getTurnoQuickActions(turno)
-                const menuWidth = 190
-                const menuHeight = (actions.length + 2) * 40 + 12
-                setContextMenu({
-                  turnoId: turno.id,
-                  x: Math.max(8, Math.min(x, window.innerWidth - menuWidth - 8)),
-                  y: Math.max(8, Math.min(y, window.innerHeight - menuHeight - 8)),
-                })
-              }}
+              onContextMenuTurno={openTurnoContextMenu}
               onCreateSlot={(date, time) => openNewTurnoModal(date, time)}
               onSelectDate={setSelectedDate}
               canCreate={puedeCrearTurnos}
@@ -3491,7 +3539,7 @@ function Dashboard() {
           // item "Cambiar estado" con submenú (al costado en desktop, debajo
           // en el bottom sheet mobile); Iniciar/Continuar/Finalizar quedan
           // a la vista porque son la acción principal del turno.
-          const estadoKeys = ['en-espera', 'ausente', 'cancelar']
+          const estadoKeys = ['en-espera', 'reprogramar', 'ausente', 'cancelar']
           const estadoActions = allActions.filter((action) => estadoKeys.includes(action.key))
           const stateActions = allActions.filter((action) => action.key !== 'eliminar' && !estadoKeys.includes(action.key))
           const eliminarAction = allActions.find((action) => action.key === 'eliminar')
@@ -3637,6 +3685,19 @@ function Dashboard() {
             <div className="confirm-dialog" ref={confirmDialogRef}>
               <h3>{confirmDialog.title}</h3>
               <p>{confirmDialog.description}</p>
+              {confirmDialog.textField ? (
+                <label className="ficha-field confirm-dialog-field">
+                  <span>{confirmDialog.textField.label}</span>
+                  <textarea
+                    rows={3}
+                    autoFocus
+                    maxLength={confirmDialog.textField.maxLength}
+                    placeholder={confirmDialog.textField.placeholder}
+                    value={confirmText}
+                    onChange={(event) => setConfirmText(event.target.value)}
+                  />
+                </label>
+              ) : null}
               <div className="confirm-dialog-actions">
                 <button
                   type="button"
@@ -3649,7 +3710,7 @@ function Dashboard() {
                   type="button"
                   className={`primary-button ${confirmDialog.destructive ? 'primary-button--danger' : ''}`}
                   onClick={() => {
-                    confirmDialog.onConfirm()
+                    confirmDialog.onConfirm(confirmText.trim())
                     setConfirmDialog(null)
                   }}
                 >

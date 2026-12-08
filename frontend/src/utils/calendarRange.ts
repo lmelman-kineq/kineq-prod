@@ -3,7 +3,8 @@ import { addDaysToDateString } from './recurrence'
 // Vistas del calendario de Home — ver docs/modules/dashboard.md, "Vistas
 // Día/Semana/Mes/Año". Toda la aritmética acá es de calendario puro (nunca
 // suma milisegundos fijos), misma convención que utils/recurrence.ts.
-export type CalendarView = 'day' | 'week' | 'month' | 'year'
+// 'list': mismo día que 'day', mostrado como lista agrupada por horario.
+export type CalendarView = 'day' | 'list' | 'week' | 'month' | 'year'
 
 function weekdayOf(dateStr: string): number {
   return new Date(`${dateStr}T00:00:00Z`).getUTCDay()
@@ -81,7 +82,7 @@ export function getYearMonths(dateStr: string): { year: number; month: number }[
 
 /** Avanza/retrocede `dateStr` según la vista activa — 1 unidad de esa vista. */
 export function navigateDate(dateStr: string, view: CalendarView, direction: 1 | -1): string {
-  if (view === 'day') return addDaysToDateString(dateStr, direction)
+  if (view === 'day' || view === 'list') return addDaysToDateString(dateStr, direction)
   if (view === 'week') return addDaysToDateString(dateStr, direction * 7)
   if (view === 'month') return addMonthsToDateString(dateStr, direction)
   return addMonthsToDateString(dateStr, direction * 12)

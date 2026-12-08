@@ -4,9 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Kineq · Software para kinesiología</title>
-<meta name="description" content="Agenda, historia clínica, evoluciones, reservas online y recordatorios por WhatsApp para kinesiólogos y consultorios de rehabilitación. Probalo gratis 3 meses." />
+<meta name="description" content="Agenda, historia clínica, evoluciones, reservas online y recordatorios por WhatsApp para kinesiólogos y consultorios de rehabilitación. Empezá gratis, para siempre." />
 <meta property="og:title" content="Kineq · Software para kinesiología" />
-<meta property="og:description" content="Agenda, evoluciones, reservas online y recordatorios por WhatsApp. 3 meses sin cargo, sin permanencia." />
+<meta property="og:description" content="Agenda, evoluciones, reservas online y recordatorios por WhatsApp. Gratis para empezar, sin tarjeta." />
 <meta property="og:type" content="website" />
 <meta name="theme-color" content="#602de6" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -125,15 +125,23 @@
   /* Planes */
   .promo { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; margin: -20px auto 44px; padding: 14px 22px; width: fit-content; max-width: 100%; border-radius: 999px; background: var(--v50); border: 1px solid var(--v100); color: var(--v900); font-weight: 600; text-align: center; }
   .promo b { color: var(--v600); }
-  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
-  .plan { position: relative; display: flex; flex-direction: column; padding: 34px 30px; border-radius: 24px; background: #fff; border: 1px solid var(--border); }
+  .plans { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; align-items: stretch; }
+  .plan.free { background: var(--v50); border-color: var(--v100); }
+  .pro-badge { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 14px; padding: 4px 10px; border-radius: 999px; background: #fef3c7; color: #92400e; font-size: 12px; font-weight: 700; }
+  .feat .pro-badge { position: absolute; top: 22px; right: 22px; margin: 0; }
+  .feat { position: relative; }
+  .plan li.pro::before { content: "👑"; font-size: 13px; }
+  .soon { margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: var(--v100); color: var(--v700); font-size: 11px; font-weight: 700; white-space: nowrap; align-self: center; }
+  .plan.star .soon { background: rgba(167,139,250,.2); color: #c4b5fd; }
+  .legend { text-align: center; margin: -24px 0 36px; color: var(--muted); font-size: 14px; }
+  .plan { position: relative; display: flex; flex-direction: column; padding: 32px 24px; border-radius: 24px; background: #fff; border: 1px solid var(--border); }
   .plan.star { background: linear-gradient(180deg, var(--navy), #13205a); color: #d8dcf0; border-color: transparent; box-shadow: 0 40px 80px -40px rgba(49,22,117,.8); transform: translateY(-10px); }
   .plan.star h3, .plan.star .price { color: #fff; }
   .badge { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: linear-gradient(90deg, var(--v600), #8b5cf6); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 6px 14px; border-radius: 999px; white-space: nowrap; }
   .plan h3 { font-size: 22px; }
   .plan .for { margin-top: 6px; font-size: 15px; color: var(--muted); }
   .plan.star .for { color: #aab1d6; }
-  .price { margin: 26px 0 4px; font-size: 42px; font-weight: 800; color: var(--navy); letter-spacing: -0.03em; }
+  .price { margin: 26px 0 4px; font-size: 36px; font-weight: 800; color: var(--navy); letter-spacing: -0.03em; }
   .price span { font-size: 16px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
   .plan.star .price span { color: #aab1d6; }
   .price-note { font-size: 14px; color: var(--ok); font-weight: 600; min-height: 22px; }
@@ -177,10 +185,14 @@
   .reveal.in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
 
+  @media (max-width: 1180px) and (min-width: 981px) {
+    .plans { grid-template-columns: 1fr 1fr; }
+  }
   @media (max-width: 980px) {
     .hero-grid, .split { grid-template-columns: 1fr; gap: 48px; }
     .features, .steps { grid-template-columns: 1fr 1fr; }
     .plans { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+    .legend { margin-top: 0; }
     .plan.star { transform: none; }
     .nav-links a:not(.btn) { display: none; }
     .f-wa { left: 8px; } .f-pay { right: 8px; }
@@ -211,7 +223,7 @@
       <a href="#planes">Planes</a>
       <a href="#preguntas">Preguntas</a>
       <a href="https://app.kineqpro.com" class="btn btn-ghost">Ingresar</a>
-      <a href="https://app.kineqpro.com/?registro" class="btn btn-primary">Probar gratis</a>
+      <a href="https://app.kineqpro.com/?registro" class="btn btn-primary">Empezar gratis</a>
     </nav>
   </div>
 </header>
@@ -224,10 +236,10 @@
         <h1>El consultorio de kinesiología, <em>en orden y en un solo lugar.</em></h1>
         <p class="lead">Agenda, historia clínica, evoluciones por sesión, reservas online y recordatorios por WhatsApp. Pensado para kinesiólogos, no adaptado de una agenda médica genérica.</p>
         <div class="hero-cta">
-          <a href="https://app.kineqpro.com/?registro" class="btn btn-primary">Probar 3 meses gratis →</a>
+          <a href="https://app.kineqpro.com/?registro" class="btn btn-primary">Empezar gratis →</a>
           <a href="#planes" class="btn btn-ghost">Ver planes</a>
         </div>
-        <div class="hero-note"><span>Sin tarjeta</span><span>Sin permanencia</span><span>Desde el celular o la compu</span></div>
+        <div class="hero-note"><span>Gratis para siempre</span><span>Sin tarjeta</span><span>Desde el celular o la compu</span></div>
       </div>
 
       <div class="mock" aria-hidden="true">
@@ -283,6 +295,7 @@
         </article>
         <article class="feat reveal">
           <div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div>
+          <span class="pro-badge">👑 Planes pagos</span>
           <h3>Recordatorios por WhatsApp</h3>
           <p>Avisos automáticos 24 h y 2 h antes del turno. Menos ausencias, menos huecos en la agenda.</p>
         </article>
@@ -293,8 +306,26 @@
         </article>
         <article class="feat reveal">
           <div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg></div>
+          <span class="pro-badge">👑 Planes pagos</span>
           <h3>Equipo, roles y permisos</h3>
           <p>Profesionales, recepción y coordinación, cada uno ve lo que le corresponde. La historia clínica, solo quien atiende.</p>
+        </article>
+        <article class="feat reveal">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div>
+          <span class="pro-badge">👑 Planes pagos</span>
+          <h3>Asistente con IA</h3>
+          <p>Redactá evoluciones más rápido y obtené resúmenes del tratamiento de cada paciente en segundos.</p>
+        </article>
+        <article class="feat reveal">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.4 8.3-8 9-4.6-.7-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <span class="pro-badge">👑 Planes pagos</span>
+          <h3>Seguridad avanzada</h3>
+          <p>Doble factor de autenticación, registro de actividad y permisos detallados por usuario para cuidar los datos de salud.</p>
+        </article>
+        <article class="feat reveal">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg></div>
+          <h3>Tus datos, siempre tuyos</h3>
+          <p>Exportá pacientes, turnos y evoluciones cuando quieras. Sin ataduras, en cualquier plan.</p>
         </article>
       </div>
     </div>
@@ -329,7 +360,7 @@
         <h2>Tu consultorio funcionando en un día.</h2>
       </div>
       <div class="steps">
-        <div class="step reveal"><h3>Creás tu cuenta</h3><p>Registrás tu consultorio en un minuto y arranca la prueba de 3 meses. Sin instalar nada.</p></div>
+        <div class="step reveal"><h3>Creás tu cuenta</h3><p>Registrás tu consultorio en un minuto, gratis. Sin tarjeta y sin instalar nada.</p></div>
         <div class="step reveal"><h3>Configurás tu agenda</h3><p>Profesionales, especialidades, horarios de atención y obras sociales.</p></div>
         <div class="step reveal"><h3>¡Ya estás atendiendo!</h3><p>Compartí tu link de reservas y empezá a cargar turnos y evoluciones.</p></div>
       </div>
@@ -340,29 +371,45 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="eyebrow">Planes</span>
-        <h2>Un precio claro, para todo el consultorio.</h2>
-        <p>Sin costos por paciente ni por turno. Cambiá de plan cuando lo necesites.</p>
+        <h2>Empezá gratis. Crecé cuando lo necesites.</h2>
+        <p>Kineq es gratis para siempre. Los planes pagos suman más usuarios, recordatorios por WhatsApp, IA y seguridad avanzada.</p>
       </div>
-      <div class="promo reveal">🎁 <span><b>Primeros 3 meses sin cargo</b> en cualquier plan · Sin permanencia</span></div>
+      <div class="promo reveal">🎁 <span><b>Plan Gratis para siempre</b> · Sin tarjeta · Pasate a un plan pago solo si lo necesitás</span></div>
+      <p class="legend reveal">👑 = función de los planes pagos</p>
 
       <div class="plans">
+        <article class="plan free reveal">
+          <h3>Kineq Gratis</h3>
+          <p class="for">Para empezar hoy, sin pagar nada.</p>
+          <p class="price">$0</p>
+          <p class="price-note">Gratis para siempre</p>
+          <a href="https://app.kineqpro.com/?registro" class="btn btn-ghost">Crear cuenta gratis</a>
+          <ul>
+            <li class="lead">1 profesional</li>
+            <li>Agenda y turnos recurrentes</li>
+            <li>Pacientes e historia clínica</li>
+            <li>Evoluciones por sesión</li>
+            <li>Reservas online con link y QR</li>
+            <li>Especialidades y obras sociales</li>
+            <li>Uso desde el celular</li>
+            <li>Exportá tus datos</li>
+          </ul>
+        </article>
+
         <article class="plan reveal">
           <h3>Kineq Esencial</h3>
           <p class="for">Para profesionales y consultorios chicos.</p>
           <p class="price">$49.900 <span>/mes</span></p>
-          <p class="price-note">3 meses sin cargo</p>
+          <p class="price-note">Sin permanencia</p>
           <a href="https://app.kineqpro.com/?registro" class="btn btn-ghost">Empezar gratis</a>
           <ul>
             <li class="lead">Hasta 3 profesionales</li>
-            <li>Agenda y calendario</li>
-            <li>Turnos recurrentes</li>
-            <li>Pacientes e historia clínica</li>
-            <li>Evoluciones por sesión</li>
-            <li>Estudios y archivos</li>
-            <li>Especialidades y obras sociales</li>
-            <li>Usuarios y roles básicos</li>
-            <li>Estadísticas y exportaciones</li>
-            <li>Uso desde el celular</li>
+            <li class="lead">Todo lo de Gratis, más:</li>
+            <li class="pro">Recepción y usuarios adicionales</li>
+            <li class="pro">Recordatorios por WhatsApp</li>
+            <li class="pro">Asistente con IA <span class="soon">Pronto</span></li>
+            <li class="pro">Estudios y archivos adjuntos</li>
+            <li class="pro">Estadísticas completas</li>
             <li>Soporte</li>
           </ul>
         </article>
@@ -372,18 +419,17 @@
           <h3>Kineq Consultorio</h3>
           <p class="for">Para equipos con profesionales y recepción.</p>
           <p class="price">$99.900 <span>/mes</span></p>
-          <p class="price-note">3 meses sin cargo</p>
+          <p class="price-note">Sin permanencia</p>
           <a href="https://app.kineqpro.com/?registro" class="btn btn-primary">Empezar gratis</a>
           <ul>
             <li class="lead">Hasta 10 profesionales</li>
             <li class="lead">Todo lo de Esencial, más:</li>
-            <li>Recepción y múltiples usuarios</li>
-            <li>Roles y permisos</li>
-            <li>Gestión integral del equipo</li>
-            <li>Recordatorios por WhatsApp</li>
-            <li>Estadísticas y reportes completos</li>
-            <li>Mayor almacenamiento</li>
-            <li>Más configuración del consultorio</li>
+            <li class="pro">Roles y permisos avanzados</li>
+            <li class="pro">Seguridad avanzada: doble factor <span class="soon">Pronto</span></li>
+            <li class="pro">Registro de actividad <span class="soon">Pronto</span></li>
+            <li class="pro">IA con mayor uso mensual <span class="soon">Pronto</span></li>
+            <li class="pro">Reportes por profesional</li>
+            <li class="pro">Mayor almacenamiento</li>
             <li>Soporte prioritario</li>
           </ul>
         </article>
@@ -397,17 +443,16 @@
           <ul>
             <li class="lead">Más de 10 profesionales</li>
             <li class="lead">Todo lo de Consultorio, más:</li>
-            <li>Onboarding personalizado</li>
-            <li>Migración de datos</li>
-            <li>Integraciones</li>
+            <li class="pro">Permisos y políticas de seguridad a medida</li>
+            <li class="pro">Múltiples sedes</li>
+            <li class="pro">Integraciones</li>
+            <li>Onboarding y migración de datos</li>
             <li>Alto volumen de turnos</li>
-            <li>Configuración especial</li>
-            <li>Múltiples sedes</li>
             <li>Soporte prioritario dedicado</li>
           </ul>
         </article>
       </div>
-      <p class="plans-foot">Precios en pesos argentinos. Podés cancelar cuando quieras.</p>
+      <p class="plans-foot">Precios en pesos argentinos. Planes pagos con débito automático por Mercado Pago; cancelás cuando quieras.</p>
     </div>
   </section>
 
@@ -418,12 +463,13 @@
         <h2>Lo que nos suelen preguntar</h2>
       </div>
       <div class="faq">
-        <details class="reveal"><summary>¿Cómo funcionan los 3 meses sin cargo?</summary><p>Te registrás y usás Kineq completo durante 3 meses sin pagar nada ni cargar tarjeta. Al terminar, elegís un plan para seguir cargando datos; si no seguís, tu información queda disponible para consultarla y exportarla. No hay permanencia.</p></details>
+        <details class="reveal"><summary>¿Kineq es gratis de verdad?</summary><p>Sí. El plan Gratis no vence y no te pide tarjeta: agenda, pacientes, historia clínica, evoluciones y reservas online para un profesional. Pagás solo si querés sumar funciones de los planes pagos.</p></details>
+        <details class="reveal"><summary>¿Qué incluyen los planes pagos?</summary><p>Más profesionales y usuarios de recepción, recordatorios por WhatsApp, asistente con IA, estadísticas completas, y permisos y seguridad avanzados. En la app, esas funciones están marcadas con una 👑.</p></details>
         <details class="reveal"><summary>¿Tengo que instalar algo?</summary><p>No. Kineq funciona en el navegador, en la computadora, la tablet o el celular. Tus datos quedan guardados en la nube.</p></details>
         <details class="reveal"><summary>¿Quién puede ver la historia clínica de los pacientes?</summary><p>Solo los profesionales. La recepción gestiona turnos y pacientes, pero no accede a las evoluciones ni a la historia clínica. Cada usuario tiene su rol y sus permisos.</p></details>
         <details class="reveal"><summary>¿Cómo reservan turnos mis pacientes?</summary><p>Con tu link de reservas (o el QR del consultorio) eligen especialidad, profesional, día y horario. El turno entra directo a tu agenda. Si querés, podés cobrar una seña por Mercado Pago para confirmarlo; la plata va directo a tu cuenta.</p></details>
         <details class="reveal"><summary>¿Puedo pasar mis pacientes desde otro sistema o planilla?</summary><p>Sí. Te ayudamos a importar tus pacientes. En el plan Institucional incluimos la migración completa de datos.</p></details>
-        <details class="reveal"><summary>¿Puedo cambiar de plan más adelante?</summary><p>Sí, cuando quieras. Si tu equipo crece, pasás al plan siguiente sin perder nada de tu información.</p></details>
+        <details class="reveal"><summary>¿Puedo cambiar de plan más adelante?</summary><p>Sí, cuando quieras. Si tu equipo crece, pasás al plan siguiente sin perder nada de tu información. Y si dejás un plan pago, volvés al Gratis con todos tus datos.</p></details>
       </div>
     </div>
   </section>
@@ -431,8 +477,8 @@
   <section class="cta" id="empezar">
     <div class="wrap">
       <div class="cta-box reveal">
-        <h2>Probá Kineq gratis durante 3 meses.</h2>
-        <p>Creá la cuenta de tu consultorio en un minuto y empezá a usarlo hoy. Sin tarjeta y sin permanencia.</p>
+        <h2>Empezá a usar Kineq gratis, hoy.</h2>
+        <p>Creá la cuenta de tu consultorio en un minuto. Gratis para siempre, sin tarjeta. Sumá un plan pago solo cuando lo necesites.</p>
         <div class="hero-cta" style="justify-content:center">
           <a href="https://app.kineqpro.com/?registro" class="btn btn-primary">Crear mi cuenta gratis</a>
           <a href="#planes" class="btn btn-ghost">Ver planes</a>
