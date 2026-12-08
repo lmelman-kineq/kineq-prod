@@ -9342,3 +9342,29 @@ select:disabled {
   font-size: 12px;
   font-weight: 700;
 }
+
+/* Celular, estilo Google Calendar: menos margen a los costados. Antes había
+   tres cajas anidadas (shell 12px + main-area 12px + schedule-panel 16px,
+   ~40px por lado); ahora queda una sola tarjeta con 8px y el panel del
+   calendario se aplana (sin fondo, borde ni padding propios). */
+@media (max-width: 820px) {
+  .dashboard-shell {
+    padding: 8px 6px;
+  }
+
+  .main-area {
+    padding: 10px 8px;
+    border-radius: 18px;
+  }
+
+  .schedule-panel {
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .day-list-card {
+    border-radius: 12px;
+  }
+}
