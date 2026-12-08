@@ -71,7 +71,7 @@ type Theme = 'light' | 'dark'
 export type TurnoQuickAction = {
   key: string
   label: string
-  tone: 'primary' | 'warning' | 'danger'
+  tone: 'primary' | 'warning' | 'danger' | 'muted'
   onClick: () => void
 }
 
@@ -2076,14 +2076,14 @@ function Dashboard() {
     if (status === 'Asignado') {
       actions = [
         { key: 'en-espera', label: 'Marcar en espera', tone: 'primary', onClick: () => { void updateTurnoEstado(turnoId, 'EN_ESPERA') } },
-        { key: 'reprogramar', label: 'Reprogramar', tone: 'warning', onClick: () => reprogramarTurno(turnoId) },
+        { key: 'reprogramar', label: 'Reprogramar', tone: 'muted', onClick: () => reprogramarTurno(turnoId) },
         { key: 'ausente', label: 'Marcar ausente', tone: 'warning', onClick: () => marcarAusente(turnoId) },
         { key: 'cancelar', label: 'Cancelar turno', tone: 'danger', onClick: () => handleCancelTurno(turnoId) },
       ]
     } else if (status === 'En Espera') {
       actions = [
         { key: 'iniciar', label: 'Iniciar atención', tone: 'primary', onClick: () => { void iniciarAtencion(turnoId) } },
-        { key: 'reprogramar', label: 'Reprogramar', tone: 'warning', onClick: () => reprogramarTurno(turnoId) },
+        { key: 'reprogramar', label: 'Reprogramar', tone: 'muted', onClick: () => reprogramarTurno(turnoId) },
         { key: 'ausente', label: 'Marcar ausente', tone: 'warning', onClick: () => marcarAusente(turnoId) },
         { key: 'cancelar', label: 'Cancelar turno', tone: 'danger', onClick: () => handleCancelTurno(turnoId) },
       ]

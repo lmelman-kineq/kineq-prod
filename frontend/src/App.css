@@ -3061,6 +3061,11 @@ select:disabled {
   color: var(--color-danger);
 }
 
+.context-menu-item--muted {
+  color: var(--color-text-muted);
+}
+
+
 .context-menu-item--danger:hover {
   background: color-mix(in srgb, var(--color-danger) 12%, transparent);
 }
@@ -3275,6 +3280,13 @@ select:disabled {
 .turno-quick-action--danger:hover {
   background: color-mix(in srgb, var(--color-danger) 22%, transparent);
 }
+
+.turno-quick-action--muted {
+  border-color: var(--color-border);
+  background: var(--color-surface-muted);
+  color: var(--color-text-muted);
+}
+
 
 /* =========================================================
    12. PANEL LATERAL Y CALENDARIO MENSUAL
@@ -9122,12 +9134,25 @@ select:disabled {
 .turno-card--estado-cancelado,
 .turno-card--estado-reprogramado {
   opacity: 0.6;
+  box-shadow: none;
+}
+
+/* Las rayas claras toman el color del estado: grises si está reprogramado,
+   rojas si está cancelado (el color de especialidad queda entre rayas). */
+.turno-card--estado-reprogramado {
   background-image: repeating-linear-gradient(
     -45deg,
-    rgba(255, 255, 255, 0.28) 0 6px,
+    color-mix(in srgb, #9ca3af 70%, transparent) 0 6px,
     transparent 6px 14px
   );
-  box-shadow: none;
+}
+
+.turno-card--estado-cancelado {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--color-danger) 85%, transparent) 0 6px,
+    transparent 6px 14px
+  );
 }
 
 .turno-card--estado-cancelado strong {
@@ -9366,5 +9391,22 @@ select:disabled {
 
   .day-list-card {
     border-radius: 12px;
+  }
+}
+
+/* Celular: `.dashboard-shell` es una grilla con `min-height: 100vh`; con
+   poco contenido (ej. Lista con 4 turnos) el alto sobrante se repartía
+   entre las filas y la barra superior se estiraba a ~180px. La barra mide
+   lo suyo y el sobrante va al área principal. */
+@media (max-width: 820px) {
+  .dashboard-shell {
+    grid-template-rows: auto minmax(0, 1fr);
+    align-content: start;
+  }
+
+  .mobile-topbar {
+    align-self: start;
+    min-height: 0;
+    padding: 8px 12px;
   }
 }
