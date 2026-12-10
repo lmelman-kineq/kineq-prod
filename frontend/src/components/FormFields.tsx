@@ -915,7 +915,7 @@ export function TurnoFormFields({
                 type="number"
                 title="Se calcula automáticamente según el pack de sesiones del diagnóstico"
                 value={value.sessionNumber ?? ''}
-                placeholder="Auto"
+                placeholder="Nro. de sesión (Auto)"
                 readOnly
                 disabled={disabled}
               />

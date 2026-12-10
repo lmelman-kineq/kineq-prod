@@ -9441,3 +9441,15 @@ select:disabled {
   gap: 12px;
   text-align: center;
 }
+
+/* Alta rápida (computadora): los checkboxes de Sesión de consulta / Comienzo
+   de módulo tenían el mismo 8px de separación que los inputs y quedaban
+   pegados a Especialidad y al Nro. de sesión. Más aire arriba y abajo. */
+.quick-session-row {
+  row-gap: 18px;
+  padding-block: 6px 2px;
+}
+
+.quick-session-number input {
+  width: 200px;
+}
