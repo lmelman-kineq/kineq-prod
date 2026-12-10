@@ -290,6 +290,7 @@ export type UsuarioWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Usuario"> | Date | string
   consultorio?: Prisma.XOR<Prisma.ConsultorioScalarRelationFilter, Prisma.ConsultorioWhereInput>
   profesional?: Prisma.XOR<Prisma.ProfesionalNullableScalarRelationFilter, Prisma.ProfesionalWhereInput> | null
+  resetTokens?: Prisma.PasswordResetTokenListRelationFilter
 }
 
 export type UsuarioOrderByWithRelationInput = {
@@ -308,6 +309,7 @@ export type UsuarioOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   consultorio?: Prisma.ConsultorioOrderByWithRelationInput
   profesional?: Prisma.ProfesionalOrderByWithRelationInput
+  resetTokens?: Prisma.PasswordResetTokenOrderByRelationAggregateInput
   _relevance?: Prisma.UsuarioOrderByRelevanceInput
 }
 
@@ -330,6 +332,7 @@ export type UsuarioWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Usuario"> | Date | string
   consultorio?: Prisma.XOR<Prisma.ConsultorioScalarRelationFilter, Prisma.ConsultorioWhereInput>
   profesional?: Prisma.XOR<Prisma.ProfesionalNullableScalarRelationFilter, Prisma.ProfesionalWhereInput> | null
+  resetTokens?: Prisma.PasswordResetTokenListRelationFilter
 }, "id" | "email" | "profesionalId">
 
 export type UsuarioOrderByWithAggregationInput = {
@@ -385,6 +388,7 @@ export type UsuarioCreateInput = {
   updatedAt?: Date | string
   consultorio: Prisma.ConsultorioCreateNestedOneWithoutUsuariosInput
   profesional?: Prisma.ProfesionalCreateNestedOneWithoutUsuarioInput
+  resetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUsuarioInput
 }
 
 export type UsuarioUncheckedCreateInput = {
@@ -401,6 +405,7 @@ export type UsuarioUncheckedCreateInput = {
   fotoMimeType?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  resetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUsuarioInput
 }
 
 export type UsuarioUpdateInput = {
@@ -416,6 +421,7 @@ export type UsuarioUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   consultorio?: Prisma.ConsultorioUpdateOneRequiredWithoutUsuariosNestedInput
   profesional?: Prisma.ProfesionalUpdateOneWithoutUsuarioNestedInput
+  resetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUsuarioNestedInput
 }
 
 export type UsuarioUncheckedUpdateInput = {
@@ -432,6 +438,7 @@ export type UsuarioUncheckedUpdateInput = {
   fotoMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  resetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUsuarioNestedInput
 }
 
 export type UsuarioCreateManyInput = {
@@ -555,6 +562,11 @@ export type UsuarioSumOrderByAggregateInput = {
   profesionalId?: Prisma.SortOrder
 }
 
+export type UsuarioScalarRelationFilter = {
+  is?: Prisma.UsuarioWhereInput
+  isNot?: Prisma.UsuarioWhereInput
+}
+
 export type UsuarioNullableScalarRelationFilter = {
   is?: Prisma.UsuarioWhereInput | null
   isNot?: Prisma.UsuarioWhereInput | null
@@ -606,6 +618,20 @@ export type EnumRolUsuarioFieldUpdateOperationsInput = {
   set?: $Enums.RolUsuario
 }
 
+export type UsuarioCreateNestedOneWithoutResetTokensInput = {
+  create?: Prisma.XOR<Prisma.UsuarioCreateWithoutResetTokensInput, Prisma.UsuarioUncheckedCreateWithoutResetTokensInput>
+  connectOrCreate?: Prisma.UsuarioCreateOrConnectWithoutResetTokensInput
+  connect?: Prisma.UsuarioWhereUniqueInput
+}
+
+export type UsuarioUpdateOneRequiredWithoutResetTokensNestedInput = {
+  create?: Prisma.XOR<Prisma.UsuarioCreateWithoutResetTokensInput, Prisma.UsuarioUncheckedCreateWithoutResetTokensInput>
+  connectOrCreate?: Prisma.UsuarioCreateOrConnectWithoutResetTokensInput
+  upsert?: Prisma.UsuarioUpsertWithoutResetTokensInput
+  connect?: Prisma.UsuarioWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UsuarioUpdateToOneWithWhereWithoutResetTokensInput, Prisma.UsuarioUpdateWithoutResetTokensInput>, Prisma.UsuarioUncheckedUpdateWithoutResetTokensInput>
+}
+
 export type UsuarioCreateNestedOneWithoutProfesionalInput = {
   create?: Prisma.XOR<Prisma.UsuarioCreateWithoutProfesionalInput, Prisma.UsuarioUncheckedCreateWithoutProfesionalInput>
   connectOrCreate?: Prisma.UsuarioCreateOrConnectWithoutProfesionalInput
@@ -650,6 +676,7 @@ export type UsuarioCreateWithoutConsultorioInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   profesional?: Prisma.ProfesionalCreateNestedOneWithoutUsuarioInput
+  resetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUsuarioInput
 }
 
 export type UsuarioUncheckedCreateWithoutConsultorioInput = {
@@ -665,6 +692,7 @@ export type UsuarioUncheckedCreateWithoutConsultorioInput = {
   fotoMimeType?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  resetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUsuarioInput
 }
 
 export type UsuarioCreateOrConnectWithoutConsultorioInput = {
@@ -712,6 +740,84 @@ export type UsuarioScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Usuario"> | Date | string
 }
 
+export type UsuarioCreateWithoutResetTokensInput = {
+  nombre: string
+  apellido: string
+  email: string
+  passwordHash: string
+  rol: $Enums.RolUsuario
+  activo?: boolean
+  fotoPathname?: string | null
+  fotoMimeType?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  consultorio: Prisma.ConsultorioCreateNestedOneWithoutUsuariosInput
+  profesional?: Prisma.ProfesionalCreateNestedOneWithoutUsuarioInput
+}
+
+export type UsuarioUncheckedCreateWithoutResetTokensInput = {
+  id?: number
+  consultorioId: number
+  nombre: string
+  apellido: string
+  email: string
+  passwordHash: string
+  rol: $Enums.RolUsuario
+  activo?: boolean
+  profesionalId?: number | null
+  fotoPathname?: string | null
+  fotoMimeType?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type UsuarioCreateOrConnectWithoutResetTokensInput = {
+  where: Prisma.UsuarioWhereUniqueInput
+  create: Prisma.XOR<Prisma.UsuarioCreateWithoutResetTokensInput, Prisma.UsuarioUncheckedCreateWithoutResetTokensInput>
+}
+
+export type UsuarioUpsertWithoutResetTokensInput = {
+  update: Prisma.XOR<Prisma.UsuarioUpdateWithoutResetTokensInput, Prisma.UsuarioUncheckedUpdateWithoutResetTokensInput>
+  create: Prisma.XOR<Prisma.UsuarioCreateWithoutResetTokensInput, Prisma.UsuarioUncheckedCreateWithoutResetTokensInput>
+  where?: Prisma.UsuarioWhereInput
+}
+
+export type UsuarioUpdateToOneWithWhereWithoutResetTokensInput = {
+  where?: Prisma.UsuarioWhereInput
+  data: Prisma.XOR<Prisma.UsuarioUpdateWithoutResetTokensInput, Prisma.UsuarioUncheckedUpdateWithoutResetTokensInput>
+}
+
+export type UsuarioUpdateWithoutResetTokensInput = {
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  apellido?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  rol?: Prisma.EnumRolUsuarioFieldUpdateOperationsInput | $Enums.RolUsuario
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  fotoPathname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fotoMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  consultorio?: Prisma.ConsultorioUpdateOneRequiredWithoutUsuariosNestedInput
+  profesional?: Prisma.ProfesionalUpdateOneWithoutUsuarioNestedInput
+}
+
+export type UsuarioUncheckedUpdateWithoutResetTokensInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  consultorioId?: Prisma.IntFieldUpdateOperationsInput | number
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  apellido?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  rol?: Prisma.EnumRolUsuarioFieldUpdateOperationsInput | $Enums.RolUsuario
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  profesionalId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  fotoPathname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fotoMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type UsuarioCreateWithoutProfesionalInput = {
   nombre: string
   apellido: string
@@ -724,6 +830,7 @@ export type UsuarioCreateWithoutProfesionalInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   consultorio: Prisma.ConsultorioCreateNestedOneWithoutUsuariosInput
+  resetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUsuarioInput
 }
 
 export type UsuarioUncheckedCreateWithoutProfesionalInput = {
@@ -739,6 +846,7 @@ export type UsuarioUncheckedCreateWithoutProfesionalInput = {
   fotoMimeType?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  resetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUsuarioInput
 }
 
 export type UsuarioCreateOrConnectWithoutProfesionalInput = {
@@ -769,6 +877,7 @@ export type UsuarioUpdateWithoutProfesionalInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   consultorio?: Prisma.ConsultorioUpdateOneRequiredWithoutUsuariosNestedInput
+  resetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUsuarioNestedInput
 }
 
 export type UsuarioUncheckedUpdateWithoutProfesionalInput = {
@@ -784,6 +893,7 @@ export type UsuarioUncheckedUpdateWithoutProfesionalInput = {
   fotoMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  resetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUsuarioNestedInput
 }
 
 export type UsuarioCreateManyConsultorioInput = {
@@ -813,6 +923,7 @@ export type UsuarioUpdateWithoutConsultorioInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   profesional?: Prisma.ProfesionalUpdateOneWithoutUsuarioNestedInput
+  resetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUsuarioNestedInput
 }
 
 export type UsuarioUncheckedUpdateWithoutConsultorioInput = {
@@ -828,6 +939,7 @@ export type UsuarioUncheckedUpdateWithoutConsultorioInput = {
   fotoMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  resetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUsuarioNestedInput
 }
 
 export type UsuarioUncheckedUpdateManyWithoutConsultorioInput = {
@@ -846,6 +958,35 @@ export type UsuarioUncheckedUpdateManyWithoutConsultorioInput = {
 }
 
 
+/**
+ * Count Type UsuarioCountOutputType
+ */
+
+export type UsuarioCountOutputType = {
+  resetTokens: number
+}
+
+export type UsuarioCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  resetTokens?: boolean | UsuarioCountOutputTypeCountResetTokensArgs
+}
+
+/**
+ * UsuarioCountOutputType without action
+ */
+export type UsuarioCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UsuarioCountOutputType
+   */
+  select?: Prisma.UsuarioCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * UsuarioCountOutputType without action
+ */
+export type UsuarioCountOutputTypeCountResetTokensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PasswordResetTokenWhereInput
+}
+
 
 export type UsuarioSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -863,6 +1004,8 @@ export type UsuarioSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   updatedAt?: boolean
   consultorio?: boolean | Prisma.ConsultorioDefaultArgs<ExtArgs>
   profesional?: boolean | Prisma.Usuario$profesionalArgs<ExtArgs>
+  resetTokens?: boolean | Prisma.Usuario$resetTokensArgs<ExtArgs>
+  _count?: boolean | Prisma.UsuarioCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["usuario"]>
 
 
@@ -887,6 +1030,8 @@ export type UsuarioOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
 export type UsuarioInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   consultorio?: boolean | Prisma.ConsultorioDefaultArgs<ExtArgs>
   profesional?: boolean | Prisma.Usuario$profesionalArgs<ExtArgs>
+  resetTokens?: boolean | Prisma.Usuario$resetTokensArgs<ExtArgs>
+  _count?: boolean | Prisma.UsuarioCountOutputTypeDefaultArgs<ExtArgs>
 }
 
 export type $UsuarioPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -894,6 +1039,7 @@ export type $UsuarioPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   objects: {
     consultorio: Prisma.$ConsultorioPayload<ExtArgs>
     profesional: Prisma.$ProfesionalPayload<ExtArgs> | null
+    resetTokens: Prisma.$PasswordResetTokenPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1251,6 +1397,7 @@ export interface Prisma__UsuarioClient<T, Null = never, ExtArgs extends runtime.
   readonly [Symbol.toStringTag]: "PrismaPromise"
   consultorio<T extends Prisma.ConsultorioDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ConsultorioDefaultArgs<ExtArgs>>): Prisma.Prisma__ConsultorioClient<runtime.Types.Result.GetResult<Prisma.$ConsultorioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   profesional<T extends Prisma.Usuario$profesionalArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Usuario$profesionalArgs<ExtArgs>>): Prisma.Prisma__ProfesionalClient<runtime.Types.Result.GetResult<Prisma.$ProfesionalPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  resetTokens<T extends Prisma.Usuario$resetTokensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Usuario$resetTokensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PasswordResetTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1657,6 +1804,30 @@ export type Usuario$profesionalArgs<ExtArgs extends runtime.Types.Extensions.Int
    */
   include?: Prisma.ProfesionalInclude<ExtArgs> | null
   where?: Prisma.ProfesionalWhereInput
+}
+
+/**
+ * Usuario.resetTokens
+ */
+export type Usuario$resetTokensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PasswordResetToken
+   */
+  select?: Prisma.PasswordResetTokenSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PasswordResetToken
+   */
+  omit?: Prisma.PasswordResetTokenOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PasswordResetTokenInclude<ExtArgs> | null
+  where?: Prisma.PasswordResetTokenWhereInput
+  orderBy?: Prisma.PasswordResetTokenOrderByWithRelationInput | Prisma.PasswordResetTokenOrderByWithRelationInput[]
+  cursor?: Prisma.PasswordResetTokenWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PasswordResetTokenScalarFieldEnum | Prisma.PasswordResetTokenScalarFieldEnum[]
 }
 
 /**

@@ -30,6 +30,7 @@ import type { Turno as ApiTurno, Paciente, Profesional, Especialidad, ObraSocial
 import { useAuth } from './auth/AuthContext'
 import LoginPage from './auth/LoginPage'
 import RegisterPage from './auth/RegisterPage'
+import ResetPasswordPage from './auth/ResetPasswordPage'
 import KineqIsologo from './assets/branding/KineqIsologo'
 import BootScreen from './components/BootScreen'
 import { useBootPhase } from './components/useBootPhase'
@@ -722,6 +723,21 @@ const EMPTY_HOME_FILTERS = {
   statuses: [] as string[],
 }
 
+// "¡Lo quiero!" de la landing: app.kineqpro.com/?registro&plan=ESENCIAL. El
+// plan queda pendiente en memoria (la SPA no recarga entre registro/login y
+// el Dashboard) y, con sesión de administrador, se abre directo el pago en
+// Mercado Pago; la vuelta (?suscripcion=volver) activa el plan como siempre.
+let planPendiente: string | null = (() => {
+  const params = new URLSearchParams(window.location.search)
+  const plan = params.get('plan')?.toUpperCase()
+  if (!params.has('plan')) return null
+  // Se saca de la URL para que recargar la página no vuelva a abrir el pago.
+  params.delete('plan')
+  const resto = params.toString()
+  window.history.replaceState(null, '', `${window.location.pathname}${resto ? `?${resto.replace('registro=', 'registro')}` : ''}`)
+  return plan === 'ESENCIAL' || plan === 'CONSULTORIO' ? plan : null
+})()
+
 function Dashboard() {
   const { user, logout, refreshUser } = useAuth()
   const esRolProfesional = user?.rol === 'PROFESIONAL'
@@ -739,6 +755,24 @@ function Dashboard() {
   const [configTab, setConfigTab] = useState<string | undefined>(undefined)
   const [configKey, setConfigKey] = useState(0)
   const [suscripcionVersion, setSuscripcionVersion] = useState(0)
+  const [abriendoPago, setAbriendoPago] = useState(() => planPendiente !== null && user?.rol === 'ADMINISTRADOR')
+  useEffect(() => {
+    const plan = planPendiente
+    planPendiente = null
+    if (!plan || user?.rol !== 'ADMINISTRADOR') return
+    api.crearSuscripcion(plan, user.email)
+      .then(({ url }) => { window.location.href = url })
+      .catch(() => {
+        // Ej. pagos no habilitados o más profesionales que el plan: se
+        // muestra Configuración → Plan, que explica el motivo.
+        setAbriendoPago(false)
+        setConfigTab('plan')
+        setConfigKey((k) => k + 1)
+        setActivePage('configuracion')
+      })
+    // Solo al entrar: el plan pendiente se consume una vez.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
   // ¿Plan pago? Solo para la 👑 del menú; cada función paga se valida en el backend.
   const [planPago, setPlanPago] = useState(true)
   useEffect(() => {
@@ -2784,6 +2818,14 @@ function Dashboard() {
           activePage !== 'home' ? 'turnos-main-area' : ''
         }`}
       >
+        {abriendoPago ? (
+          <div className="modal-overlay confirm-dialog-overlay">
+            <div className="confirm-dialog kq-pago-redirect">
+              <KineqLoader size="small" label="Abriendo Mercado Pago" />
+              <p>Te llevamos a Mercado Pago para activar tu plan…</p>
+            </div>
+          </div>
+        ) : null}
         <SuscripcionBanner
           version={suscripcionVersion}
           onElegirPlan={irAPlanes}
@@ -3919,16 +3961,31 @@ function Dashboard() {
   )
 }
 
+// Link del correo de "Olvidé mi contraseña": app.kineqpro.com/?reset=TOKEN.
+// Se lee una vez y se saca de la URL (que no quede en el historial).
+const resetToken = (() => {
+  const params = new URLSearchParams(window.location.search)
+  const token = params.get('reset')
+  if (!token) return null
+  params.delete('reset')
+  const resto = params.toString()
+  window.history.replaceState(null, '', `${window.location.pathname}${resto ? `?${resto}` : ''}`)
+  return token
+})()
+
 function App() {
   const { user, loading, loginBootTrigger } = useAuth()
   // Desde la landing ("Probar gratis") se llega con ?registro.
-  const [authView, setAuthView] = useState<'login' | 'registro'>(() => (new URLSearchParams(window.location.search).has('registro') ? 'registro' : 'login'))
+  const [authView, setAuthView] = useState<'login' | 'registro' | 'reset'>(() =>
+    resetToken ? 'reset' : new URLSearchParams(window.location.search).has('registro') ? 'registro' : 'login',
+  )
   const bootPhase = useBootPhase(loading, loginBootTrigger)
 
   if (!user) {
     // Sin sesión: nada que precargar todavía, se mantiene el comportamiento
     // previo (el splash tapa la restauración de sesión y da paso a Login).
     if (bootPhase !== 'hidden') return <BootScreen fading={bootPhase === 'fading'} />
+    if (authView === 'reset' && resetToken) return <ResetPasswordPage token={resetToken} onDone={() => setAuthView('login')} />
     return authView === 'login' ? (
       <LoginPage onSwitchToRegister={() => setAuthView('registro')} />
     ) : (

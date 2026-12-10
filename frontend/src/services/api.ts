@@ -270,6 +270,14 @@ export function getMe(): Promise<Usuario> {
   return request('/auth/me')
 }
 
+export function forgotPassword(email: string): Promise<{ ok: true }> {
+  return request('/auth/forgot-password', { method: 'POST', body: JSON.stringify({ email }) })
+}
+
+export function resetPassword(token: string, password: string, confirmPassword: string): Promise<void> {
+  return request('/auth/reset-password', { method: 'POST', body: JSON.stringify({ token, password, confirmPassword }) })
+}
+
 export function register(data: {
   nombreConsultorio: string
   nombre: string

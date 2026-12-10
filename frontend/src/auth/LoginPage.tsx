@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import './LoginPage.css'
 import { useAuth } from './AuthContext'
-import { ApiError } from '../services/api'
+import { ApiError, forgotPassword } from '../services/api'
 import KineqIsologotipo from '../assets/branding/KineqIsologotipo'
 import { EyeIcon, EyeOffIcon, ErrorIcon, ForgotIcon } from './AuthIcons'
 
@@ -26,6 +26,27 @@ export default function LoginPage({ onSwitchToRegister }: LoginPageProps) {
   const [error, setError] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
   const [view, setView] = useState<'login' | 'forgot'>('login')
+  const [forgotSent, setForgotSent] = useState(false)
+
+  const handleForgot = async (event: FormEvent) => {
+    event.preventDefault()
+    setError(null)
+    setSubmitting(true)
+    try {
+      await forgotPassword(email)
+      setForgotSent(true)
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : 'No se pudo conectar con el servidor.')
+    } finally {
+      setSubmitting(false)
+    }
+  }
+
+  const backToLogin = () => {
+    setView('login')
+    setForgotSent(false)
+    setError(null)
+  }
 
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault()
@@ -85,7 +106,7 @@ export default function LoginPage({ onSwitchToRegister }: LoginPageProps) {
               <div className="login-field">
                 <div className="login-field-label-row">
                   <label htmlFor="login-password">Contraseña</label>
-                  <button type="button" className="login-forgot-link" onClick={() => setView('forgot')}>
+                  <button type="button" className="login-forgot-link" onClick={() => { setError(null); setView('forgot') }}>
                     ¿Olvidaste tu contraseña?
                   </button>
                 </div>
@@ -132,13 +153,51 @@ export default function LoginPage({ onSwitchToRegister }: LoginPageProps) {
             <div className="login-header">
               <h1>Recuperar contraseña</h1>
             </div>
-            <p className="login-forgot-text">
-              Esta función todavía no está disponible. Mientras tanto, pedile a un administrador de tu consultorio que
-              restablezca tu acceso.
-            </p>
-            <button type="button" className="login-back-button" onClick={() => setView('login')}>
-              Volver a iniciar sesión
-            </button>
+            {forgotSent ? (
+              <>
+                <p className="login-forgot-text">
+                  Si <strong>{email}</strong> tiene una cuenta en Kineq, te enviamos un link para elegir una nueva contraseña. Revisá
+                  tu bandeja de entrada (y la de spam). El link vence en 1 hora.
+                </p>
+                <button type="button" className="login-back-button" onClick={backToLogin}>
+                  Volver a iniciar sesión
+                </button>
+              </>
+            ) : (
+              <>
+                <p className="login-forgot-text">Ingresá el email de tu cuenta y te mandamos un link para elegir una nueva contraseña.</p>
+                <form className="login-form" onSubmit={handleForgot} noValidate>
+                  {error ? (
+                    <p className="login-error" role="alert">
+                      <ErrorIcon />
+                      {error}
+                    </p>
+                  ) : null}
+                  <div className="login-field">
+                    <label htmlFor="forgot-email">Email</label>
+                    <input
+                      id="forgot-email"
+                      className="login-input"
+                      type="email"
+                      required
+                      autoComplete="username"
+                      value={email}
+                      onChange={(event) => setEmail(event.target.value)}
+                      disabled={submitting}
+                    />
+                  </div>
+                  <button type="submit" className="login-submit" disabled={submitting || !email.trim()}>
+                    {submitting ? <span className="login-spinner" aria-hidden="true" /> : null}
+                    {submitting ? 'Enviando…' : 'Enviarme el link'}
+                  </button>
+                </form>
+                <p className="login-footer">
+                  <button type="button" onClick={backToLogin}>
+                    Volver a iniciar sesión
+                  </button>
+                </p>
+              </>
+            )}
           </>
         )}
       </div>

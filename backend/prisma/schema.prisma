@@ -190,8 +190,24 @@ model Usuario {
 
   consultorio Consultorio  @relation(fields: [consultorioId], references: [id])
   profesional Profesional? @relation(fields: [profesionalId], references: [id])
+  resetTokens PasswordResetToken[]
 
   @@index([consultorioId])
+}
+
+// Link de "Olvidé mi contraseña": se guarda solo el SHA-256 del token (el
+// token en claro viaja únicamente en el correo). Un solo uso, vence en 1 hora.
+model PasswordResetToken {
+  id        Int       @id @default(autoincrement())
+  usuarioId Int
+  tokenHash String    @unique @db.Char(64)
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  usuario Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  @@index([usuarioId])
 }
 
 model Paciente {

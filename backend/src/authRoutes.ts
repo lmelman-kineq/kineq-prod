@@ -1,3 +1,4 @@
+import { createHash, randomBytes } from 'node:crypto'
 import { Router } from 'express'
 import prisma from './prisma'
 import { RolUsuario } from './generated/prisma/client'
@@ -11,6 +12,7 @@ import {
   signSessionToken,
   verifyPassword,
 } from './auth'
+import { APP_URL, enviarCorreo, plantillaCorreo } from './email'
 
 const router = Router()
 
@@ -115,6 +117,76 @@ router.post('/login', async (req, res) => {
   } catch (err) {
     console.error('failed to login', err)
     res.status(500).json({ error: 'No se pudo iniciar sesión. Volvé a intentar.' })
+  }
+})
+
+// ---- Olvidé mi contraseña ----------------------------------------------
+const RESET_VIGENCIA_MS = 60 * 60 * 1000
+const RESET_MAX_POR_HORA = 3
+const hashToken = (token: string) => createHash('sha256').update(token).digest('hex')
+
+// Respuesta idéntica exista o no el email (no revela qué cuentas existen).
+router.post('/forgot-password', async (req, res) => {
+  const { email } = req.body ?? {}
+  if (!email || typeof email !== 'string') {
+    return res.status(400).json({ error: 'Ingresá tu email' })
+  }
+  try {
+    const usuario = await prisma.usuario.findUnique({ where: { email: normalizeEmail(email) } })
+    if (usuario?.activo) {
+      const recientes = await prisma.passwordResetToken.count({
+        where: { usuarioId: usuario.id, createdAt: { gt: new Date(Date.now() - RESET_VIGENCIA_MS) } },
+      })
+      if (recientes < RESET_MAX_POR_HORA) {
+        const token = randomBytes(32).toString('base64url')
+        // Un link nuevo invalida los anteriores sin usar.
+        await prisma.passwordResetToken.updateMany({ where: { usuarioId: usuario.id, usedAt: null }, data: { usedAt: new Date() } })
+        await prisma.passwordResetToken.create({
+          data: { usuarioId: usuario.id, tokenHash: hashToken(token), expiresAt: new Date(Date.now() + RESET_VIGENCIA_MS) },
+        })
+        const url = `${APP_URL}/?reset=${token}`
+        await enviarCorreo({
+          to: usuario.email,
+          subject: 'Restablecé tu contraseña de Kineq',
+          html: plantillaCorreo({
+            titulo: 'Restablecé tu contraseña',
+            parrafos: [`Hola ${usuario.nombre}, recibimos un pedido para cambiar la contraseña de tu cuenta de Kineq.`, 'Tocá el botón para elegir una nueva. El link vence en 1 hora y sirve una sola vez.'],
+            boton: { texto: 'Elegir nueva contraseña', url },
+            pie: 'Si no fuiste vos, ignorá este correo: tu contraseña no cambia.',
+          }),
+          text: `Hola ${usuario.nombre}, para elegir una nueva contraseña de Kineq entrá a: ${url}\nEl link vence en 1 hora. Si no fuiste vos, ignorá este correo.`,
+        })
+      }
+    }
+    res.json({ ok: true })
+  } catch (err) {
+    console.error('failed forgot-password', err)
+    res.status(500).json({ error: 'No se pudo procesar el pedido. Volvé a intentar.' })
+  }
+})
+
+router.post('/reset-password', async (req, res) => {
+  const { token, password, confirmPassword } = req.body ?? {}
+  if (!token || typeof token !== 'string') return res.status(400).json({ error: 'El link no es válido' })
+  if (typeof password !== 'string' || password.length < MIN_PASSWORD_LENGTH) {
+    return res.status(400).json({ error: `La contraseña debe tener al menos ${MIN_PASSWORD_LENGTH} caracteres` })
+  }
+  if (password !== confirmPassword) return res.status(400).json({ error: 'Las contraseñas no coinciden' })
+
+  try {
+    const registro = await prisma.passwordResetToken.findUnique({ where: { tokenHash: hashToken(token) }, include: { usuario: true } })
+    if (!registro || registro.usedAt || registro.expiresAt < new Date() || !registro.usuario.activo) {
+      return res.status(400).json({ error: 'El link venció o ya se usó. Pedí uno nuevo.' })
+    }
+    // Marcar usado de forma atómica: si dos requests llegan a la vez, solo una gana.
+    const marcado = await prisma.passwordResetToken.updateMany({ where: { id: registro.id, usedAt: null }, data: { usedAt: new Date() } })
+    if (marcado.count === 0) return res.status(400).json({ error: 'El link venció o ya se usó. Pedí uno nuevo.' })
+
+    await prisma.usuario.update({ where: { id: registro.usuarioId }, data: { passwordHash: await hashPassword(password) } })
+    res.status(204).end()
+  } catch (err) {
+    console.error('failed reset-password', err)
+    res.status(500).json({ error: 'No se pudo cambiar la contraseña. Volvé a intentar.' })
   }
 })
 

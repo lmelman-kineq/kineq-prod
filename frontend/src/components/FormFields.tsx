@@ -31,6 +31,15 @@ function ProfessionalFieldIcon(props: SVGProps<SVGSVGElement>) {
   )
 }
 
+function SpecialtyFieldIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" {...props}>
+      <path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.5 1.5 0 0 1 0 2.1l-6.2 6.2a1.5 1.5 0 0 1-2.1 0z" />
+      <circle cx="8" cy="8" r="1.4" />
+    </svg>
+  )
+}
+
 function HashFieldIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" {...props}>
@@ -838,6 +847,7 @@ export function TurnoFormFields({
       ) : null}
 
       <div className={`dropdown-field ${compact ? 'dropdown-field--compact' : ''} ${invalidFields?.has('specialty') ? 'field-invalid' : ''}`}>
+        {compact ? <SpecialtyFieldIcon className="quick-field-icon" aria-hidden="true" /> : null}
         <label className={compact ? 'sr-only' : 'field-label-mobile-hide'} htmlFor={specialtyFieldLabelId}>Especialidad</label>
         <div
           className="dropdown-input-row"
@@ -854,14 +864,9 @@ export function TurnoFormFields({
             }
           }}
         >
-          {/* El punto de color siempre se muestra cuando hay una especialidad
-              elegida (compact y full); sin selección, en compact ocupa el
-              mismo lugar el ícono genérico de la fila para no perder la
-              alineación con Paciente/Profesional. */}
+          {/* Punto con el color de la especialidad elegida. */}
           {selectedSpecialty ? (
             <span className="turnos-specialty-dot" style={{ backgroundColor: selectedSpecialty.color }} aria-hidden="true" />
-          ) : compact ? (
-            <span className="turnos-specialty-dot turnos-specialty-dot--empty" aria-hidden="true" />
           ) : null}
           <input id={specialtyFieldLabelId} readOnly placeholder="Buscar especialidad..." value={selectedSpecialty?.name ?? ''} disabled={disabled} />
           {!disabled && value.specialtyId !== 0 ? (

@@ -1843,13 +1843,6 @@ body,
   min-width: 0;
 }
 
-/* Especialidad sin elegir todavía, en modo compacto: mismo tamaño que el
-   punto de color real para no correr el resto de la fila cuando se elige una. */
-.turnos-specialty-dot--empty {
-  border: 1.5px solid var(--color-border);
-  background: transparent !important;
-}
-
 .quick-session-row {
   justify-content: space-between;
 }
@@ -3830,6 +3823,24 @@ select:disabled {
 .patient-turnos-table th:nth-child(6),
 .patient-turnos-table td:nth-child(6) {
   width: 110px;
+}
+
+/* Lápiz de cada turno (editar directo; tocar la fila abre la vista). */
+.patient-turnos-table th:nth-child(7),
+.patient-turnos-table td:nth-child(7) {
+  width: 52px;
+  padding-left: 0;
+  padding-right: 8px;
+}
+
+.patient-turnos-edit-button {
+  width: 34px;
+  height: 34px;
+}
+
+.patient-turnos-edit-button svg {
+  width: 16px;
+  height: 16px;
 }
 
 .patient-turnos-cell-truncate {
@@ -7306,6 +7317,18 @@ select:disabled {
     display: none;
   }
 
+  /* Lápiz de editar: arriba a la derecha de la card, en la línea de la fecha. */
+  .patient-turnos-table tr {
+    position: relative;
+  }
+
+  .turnos-table td.patient-turnos-edit-cell {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    padding: 0;
+  }
+
   /* Mismo bug, mismo fix, en el listado principal de Turnos (`TurnosPage`):
      `.turnos-table-col-sesion` fija `width: 1%` para achicar la columna
      "Sesión" en desktop — en mobile, donde cada <td> es su propia fila
@@ -9409,4 +9432,12 @@ select:disabled {
     min-height: 0;
     padding: 8px 12px;
   }
+}
+
+/* "¡Lo quiero!" desde la landing: aviso mientras se abre el pago. */
+.kq-pago-redirect {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
 }

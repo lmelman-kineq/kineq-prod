@@ -50,6 +50,11 @@ export type Consultorio = Prisma.ConsultorioModel
  */
 export type Usuario = Prisma.UsuarioModel
 /**
+ * Model PasswordResetToken
+ * 
+ */
+export type PasswordResetToken = Prisma.PasswordResetTokenModel
+/**
  * Model Paciente
  * 
  */

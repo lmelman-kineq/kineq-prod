@@ -5,6 +5,9 @@ import { mapEstadoToStatus, statusClass } from '../utils/turnoStatus'
 
 type PatientAppointmentsTableProps = {
   turnos: Turno[]
+  /** Tocar la fila: ver el turno (solo lectura). */
+  onViewTurno?: (turno: Turno) => void
+  /** Lápiz de la fila: editar directo. Sin permiso, no se muestra. */
   onEditTurno?: (turno: Turno) => void
 }
 
@@ -13,7 +16,7 @@ function formatMonto(monto: number | null | undefined): string {
   return `$${monto.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 }
 
-export default function PatientAppointmentsTable({ turnos, onEditTurno }: PatientAppointmentsTableProps) {
+export default function PatientAppointmentsTable({ turnos, onViewTurno, onEditTurno }: PatientAppointmentsTableProps) {
   if (turnos.length === 0) {
     return (
       <div className="turnos-table-message">
@@ -36,18 +39,19 @@ export default function PatientAppointmentsTable({ turnos, onEditTurno }: Patien
             <th>Sesión</th>
             <th>Monto</th>
             <th>Estado</th>
+            {onEditTurno ? <th aria-label="Acciones" /> : null}
           </tr>
         </thead>
         <tbody>
           {sorted.map((turno) => (
             <tr
               key={turno.id}
-              tabIndex={onEditTurno ? 0 : undefined}
-              onClick={() => onEditTurno?.(turno)}
+              tabIndex={onViewTurno ? 0 : undefined}
+              onClick={() => onViewTurno?.(turno)}
               onKeyDown={(event) => {
-                if (onEditTurno && (event.key === 'Enter' || event.key === ' ')) {
+                if (onViewTurno && (event.key === 'Enter' || event.key === ' ')) {
                   event.preventDefault()
-                  onEditTurno(turno)
+                  onViewTurno(turno)
                 }
               }}
             >
@@ -71,6 +75,23 @@ export default function PatientAppointmentsTable({ turnos, onEditTurno }: Patien
                   {mapEstadoToStatus(turno.estado)}
                 </span>
               </td>
+              {onEditTurno ? (
+                <td className="turnos-actions-cell patient-turnos-edit-cell">
+                  <button
+                    type="button"
+                    className="icon-button patient-turnos-edit-button"
+                    aria-label="Editar turno"
+                    title="Editar turno"
+                    onClick={(event) => { event.stopPropagation(); onEditTurno(turno) }}
+                    onKeyDown={(event) => event.stopPropagation()}
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 20h9" />
+                      <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                    </svg>
+                  </button>
+                </td>
+              ) : null}
             </tr>
           ))}
         </tbody>

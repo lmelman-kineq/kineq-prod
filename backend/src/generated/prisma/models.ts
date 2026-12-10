@@ -10,6 +10,7 @@
  */
 export type * from './models/Consultorio'
 export type * from './models/Usuario'
+export type * from './models/PasswordResetToken'
 export type * from './models/Paciente'
 export type * from './models/Profesional'
 export type * from './models/Especialidad'

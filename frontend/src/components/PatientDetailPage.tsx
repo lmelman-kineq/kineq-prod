@@ -16,6 +16,7 @@ import PlantillaFormModal from './PlantillaFormModal'
 import DiagnosticoSelect from './DiagnosticoSelect'
 import InitialAssessmentPanel from './InitialAssessmentPanel'
 import PatientAppointmentsTable from './PatientAppointmentsTable'
+import TurnoViewModal from './TurnoViewModal'
 import FichaEstudiosTab from './FichaEstudiosTab'
 import PatientFormModal from './PatientFormModal'
 import PatientViewModal from './PatientViewModal'
@@ -88,6 +89,8 @@ export default function PatientDetailPage({
   const [activeTab, setActiveTab] = useState(() => tabInicial ?? (canEditClinical ? 'evoluciones' : 'turnos'))
   const [editPatientOpen, setEditPatientOpen] = useState(false)
   const [viewPatientOpen, setViewPatientOpen] = useState(false)
+  // Turno abierto en solo lectura (tab Turnos); el lápiz del modal pasa a Editar.
+  const [viewTurno, setViewTurno] = useState<Turno | null>(null)
   const [deleting, setDeleting] = useState(false)
   const [finalizing, setFinalizing] = useState(false)
 
@@ -971,7 +974,7 @@ export default function PatientDetailPage({
             Exportar plan de sesiones
           </button>
         </div>
-        <PatientAppointmentsTable turnos={turnos} onEditTurno={onEditTurno} />
+        <PatientAppointmentsTable turnos={turnos} onViewTurno={setViewTurno} onEditTurno={onEditTurno} />
       </>
     ),
     estudios: <FichaEstudiosTab fichaHook={fichaHook} navTarget={navTarget} onNavTargetHandled={() => setNavTarget(null)} />,
@@ -1207,6 +1210,13 @@ export default function PatientDetailPage({
           turnos={turnos}
           patientName={patientFullName(patient)}
           onClose={() => setExportPlanOpen(false)}
+        />
+      ) : null}
+      {viewTurno ? (
+        <TurnoViewModal
+          turno={viewTurno}
+          onClose={() => setViewTurno(null)}
+          onEdit={onEditTurno ? (turno) => { setViewTurno(null); onEditTurno(turno) } : undefined}
         />
       ) : null}
     </div>
